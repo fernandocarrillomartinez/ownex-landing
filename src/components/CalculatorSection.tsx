@@ -7,18 +7,16 @@ import { AnimatedNumber } from "./ui/AnimatedNumber";
 import { ModeSwitch, type ModeOption } from "./ui/ModeSwitch";
 import { CapitalCostChart } from "./CapitalCostChart";
 import {
-  FIXED_COST_HIGH,
-  FIXED_COST_LOW,
+  PERMANENCIA_MINIMA_ANIOS,
   estimateCapital,
+  quiebrosDeEmision,
   roundToThousand,
 } from "../lib/capitalEstimate";
 import {
   CUPON_FIJO_POR_DEFECTO,
   CUPON_VARIABLE_POR_DEFECTO,
-  DEBT_FIXED_COST_HIGH,
-  DEBT_FIXED_COST_LOW,
   PLAZO_POR_DEFECTO,
-  QUIEBRO_MANTENIMIENTO,
+  quiebrosDeuda,
   TRAMOS_PLAZO,
   TRAMOS_CUPON_FIJO,
   TRAMOS_CUPON_VARIABLE,
@@ -192,6 +190,9 @@ type Copy = {
   /* La preposicion del plazo: "en 3 años" / "over 3 years". */
   repayIn: string;
   repayAfter: string;
+  /* La linea del coste anual en equity: "Después, X al año de ..., con un mínimo de N años." */
+  annualBefore: string;
+  annualAfter: string;
   investors: string;
   investorsHint: string;
   investorsPresets: string;
@@ -268,6 +269,8 @@ const COPY: Localized<Copy> = {
     repayBefore: "Devolverás",
     repayIn: "en",
     repayAfter: ", principal incluido.",
+    annualBefore: "Después,",
+    annualAfter: "al año de cuota de la plataforma y registro digital, con un mínimo de",
     investors: "Inversores estimados",
     investorsHint: "Clientes de tu base que estimas que suscribirían.",
     investorsPresets: "Número de inversores sugerido",
@@ -287,7 +290,7 @@ const COPY: Localized<Copy> = {
     chartDebtCard: "Coste total",
     chartDebtConcept: "coste total de la financiación durante el plazo",
     disclaimerDebt:
-      "Estimación orientativa. La gráfica representa los euros pagados a lo largo del plazo. El coste efectivo anual es la tasa que iguala el importe neto realmente percibido con el valor actual de los pagos comprometidos: el cupón al inversor, el mantenimiento del registro digital y los gastos de emisión. El extremo inferior de la horquilla contempla únicamente el cupón fijo; el superior incorpora además el componente variable. Esta información no constituye un compromiso de captación ni una oferta de valores.",
+      "Estimación orientativa. La gráfica representa los euros pagados a lo largo del plazo. El coste efectivo anual es la tasa que iguala el importe neto realmente percibido con el valor actual de los pagos comprometidos: el cupón al inversor, la cuota de la plataforma, el mantenimiento del registro digital y los gastos de emisión. El extremo inferior de la horquilla contempla únicamente el cupón fijo; el superior incorpora además el componente variable. Esta información no constituye un compromiso de captación ni una oferta de valores.",
     disclaimerEquity:
       "Estimación orientativa basada en los supuestos introducidos. No constituye un compromiso de captación ni una oferta de valores.",
     emailInvalid: "Introduce una dirección de correo válida.",
@@ -325,6 +328,8 @@ const COPY: Localized<Copy> = {
     repayBefore: "You will repay",
     repayIn: "over",
     repayAfter: ", principal included.",
+    annualBefore: "Then",
+    annualAfter: "a year for the platform fee and the digital registry, for at least",
     investors: "Estimated investors",
     investorsHint: "Customers in your base you expect would subscribe.",
     investorsPresets: "Suggested number of investors",
@@ -344,7 +349,7 @@ const COPY: Localized<Copy> = {
     chartDebtCard: "Total cost",
     chartDebtConcept: "total cost of the financing over the term",
     disclaimerDebt:
-      "Indicative estimate. The chart shows the euros paid over the term. The effective annual cost is the rate that equates the net amount actually received with the present value of the committed payments: the coupon paid to the investor, the maintenance of the digital register and the issuance costs. The lower end of the range assumes only the fixed coupon is paid; the upper end also includes the variable component. This information is not a fundraising commitment or an offer of securities.",
+      "Indicative estimate. The chart shows the euros paid over the term. The effective annual cost is the rate that equates the net amount actually received with the present value of the committed payments: the coupon paid to the investor, the platform fee, the maintenance of the digital register and the issuance costs. The lower end of the range assumes only the fixed coupon is paid; the upper end also includes the variable component. This information is not a fundraising commitment or an offer of securities.",
     disclaimerEquity:
       "Indicative estimate based on the assumptions entered. It is not a fundraising commitment or an offer of securities.",
     emailInvalid: "Enter a valid email address.",
@@ -579,8 +584,8 @@ export function CalculatorSection() {
     cada render, el trazo se rearmaria continuamente.
   */
   const bandaDeuda = useCallback(
-    (g: number) => totalCostRangeForGross(g, { couponFixed, couponVariable, years }),
-    [couponFixed, couponVariable, years],
+    (g: number) => totalCostRangeForGross(g, { couponFixed, couponVariable, years }, avgTicket),
+    [couponFixed, couponVariable, years, avgTicket],
   );
 
   /*
@@ -673,9 +678,8 @@ export function CalculatorSection() {
           `fixed coupon ${f.percent(couponFixed)} a year plus a variable component of ` +
           `${f.percent(couponVariable)}, term ${enAnios(years)}. ` +
           `Raisable capital: ${f.euros(deuda.gross)}. ` +
-          `Issuance costs: ${f.euros(deuda.setupLow)} to ${f.euros(deuda.setupHigh)} ` +
-          `(fixed floor of ${f.euros(DEBT_FIXED_COST_LOW)} to ${f.euros(DEBT_FIXED_COST_HIGH)} ` +
-          `plus a success fee on the capital raised). ` +
+          `Issuance costs: ${f.euros(deuda.setupLow)} ` +
+          `(third-party costs plus Ownex's success fee on the capital raised). ` +
           `Fixed coupon over the term: ${f.euros(deuda.interestFixed)}` +
           (couponVariable > 0
             ? `, plus up to ${f.euros(deuda.interestVariable)} of variable component`
@@ -693,9 +697,8 @@ export function CalculatorSection() {
         `cupón fijo ${f.percent(couponFixed)} anual más tramo variable ` +
         `${f.percent(couponVariable)}, plazo ${enAnios(years)}. ` +
         `Capital captable: ${f.euros(deuda.gross)}. ` +
-        `Gastos de emisión: ${f.euros(deuda.setupLow)} a ${f.euros(deuda.setupHigh)} ` +
-        `(suelo fijo de ${f.euros(DEBT_FIXED_COST_LOW)} a ${f.euros(DEBT_FIXED_COST_HIGH)} ` +
-        `más comisión de éxito sobre el capital captado). ` +
+        `Gastos de emisión: ${f.euros(deuda.setupLow)} ` +
+        `(costes de terceros más la comisión de éxito de Ownex sobre el capital captado). ` +
         `Cupón fijo a lo largo del plazo: ${f.euros(deuda.interestFixed)}` +
         (couponVariable > 0
           ? `, más hasta ${f.euros(deuda.interestVariable)} de tramo variable`
@@ -714,9 +717,10 @@ export function CalculatorSection() {
         `${f.int(investors)} investors, average ticket ${f.euros(avgTicket)}, ` +
         `pre-money valuation ${f.euros(preMoney)}. ` +
         `Raisable capital: ${f.euros(result.gross)}. ` +
-        `Issuance costs: ${f.euros(result.costLow)} to ${f.euros(result.costHigh)} ` +
-        `(fixed floor of ${f.euros(FIXED_COST_LOW)} to ${f.euros(FIXED_COST_HIGH)} ` +
-        `plus a success fee on the capital raised). ` +
+        `Issuance costs: ${f.euros(result.costLow)} ` +
+        `(third-party costs plus Ownex's success fee on the capital raised). ` +
+        `Then ${f.euros(result.annualCost)} a year for the platform fee and the digital registry, ` +
+        `for at least ${enAnios(PERMANENCIA_MINIMA_ANIOS)}. ` +
         (preMoney > 0 ? `Dilution: ${f.percentDecimal(result.dilution)}.` : "")
       );
     }
@@ -726,9 +730,10 @@ export function CalculatorSection() {
       `${f.int(investors)} inversores, ticket medio ${f.euros(avgTicket)}, ` +
       `valoración pre-money ${f.euros(preMoney)}. ` +
       `Capital captable: ${f.euros(result.gross)}. ` +
-      `Gastos de emisión: ${f.euros(result.costLow)} a ${f.euros(result.costHigh)} ` +
-      `(suelo fijo de ${f.euros(FIXED_COST_LOW)} a ${f.euros(FIXED_COST_HIGH)} ` +
-      `más comisión de éxito sobre el capital captado). ` +
+      `Gastos de emisión: ${f.euros(result.costLow)} ` +
+      `(costes de terceros más la comisión de éxito de Ownex sobre el capital captado). ` +
+      `Después, ${f.euros(result.annualCost)} al año de cuota de la plataforma y registro digital, ` +
+      `con un mínimo de ${enAnios(PERMANENCIA_MINIMA_ANIOS)}. ` +
       (preMoney > 0 ? `Dilución: ${f.percentDecimal(result.dilution)}.` : "")
     );
   };
@@ -787,10 +792,14 @@ export function CalculatorSection() {
   const bruto = esDeuda ? deuda.gross : result.gross;
   const costeBajo = esDeuda ? deuda.setupLow : result.costLow;
   const costeAlto = esDeuda ? deuda.setupHigh : result.costHigh;
+  /* Sin horquilla en los terceros, los dos extremos coinciden y se pinta una sola cifra. */
+  const costeUnico = roundToThousand(costeBajo) === roundToThousand(costeAlto);
   const costShare =
-    bruto > 0
-      ? `${f.percentDecimal((costeBajo / bruto) * 100).replace(/\s*%$/, "")} ${t.to}${f.percentDecimal((costeAlto / bruto) * 100)}`
-      : "";
+    bruto <= 0
+      ? ""
+      : costeUnico
+        ? f.percentDecimal((costeBajo / bruto) * 100)
+        : `${f.percentDecimal((costeBajo / bruto) * 100).replace(/\s*%$/, "")} ${t.to}${f.percentDecimal((costeAlto / bruto) * 100)}`;
 
   return (
     /*
@@ -1068,14 +1077,19 @@ export function CalculatorSection() {
                           value={roundToThousand(esDeuda ? deuda.setupLow : result.costLow)}
                           format={f.euros}
                         />
-                      </span>{" "}
-                      <span className="whitespace-nowrap">
-                        <span className="font-normal text-text-tertiary">{t.to}</span>
-                        <AnimatedNumber
-                          value={roundToThousand(esDeuda ? deuda.setupHigh : result.costHigh)}
-                          format={f.euros}
-                        />
                       </span>
+                      {costeUnico ? null : (
+                        <>
+                          {" "}
+                          <span className="whitespace-nowrap">
+                            <span className="font-normal text-text-tertiary">{t.to}</span>
+                            <AnimatedNumber
+                              value={roundToThousand(esDeuda ? deuda.setupHigh : result.costHigh)}
+                              format={f.euros}
+                            />
+                          </span>
+                        </>
+                      )}
                     </dd>
                     {/* El coste, tambien como parte de lo captado: es la medida que se compara. */}
                     {costShare ? (
@@ -1141,7 +1155,15 @@ export function CalculatorSection() {
                     {` ${t.repayIn} ${enAnios(years)}`}
                     {t.repayAfter}
                   </p>
-                ) : null}
+                ) : (
+                  <p className="mt-4 text-caption text-text-secondary">
+                    {t.annualBefore}{" "}
+                    <span className="tabular font-medium text-foreground">
+                      {f.euros(roundToThousand(result.annualCost))}
+                    </span>{" "}
+                    {t.annualAfter} {enAnios(PERMANENCIA_MINIMA_ANIOS)}.
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -1474,7 +1496,7 @@ export function CalculatorSection() {
                       coste total deja de ser una recta y dobla en ese punto. El gráfico
                       necesita saber dónde para no dibujar la banda saltándose el codo.
                     */
-                    quiebros={[QUIEBRO_MANTENIMIENTO]}
+                    quiebros={quiebrosDeuda(avgTicket)}
                     titulo={t.chartDebtTitle}
                     tituloCorto={t.chartDebtShort}
                     tituloEjeY={t.chartDebtAxisY}
@@ -1482,7 +1504,7 @@ export function CalculatorSection() {
                     concepto={t.chartDebtConcept}
                   />
                 ) : (
-                  <CapitalCostChart gross={result.gross} />
+                  <CapitalCostChart gross={result.gross} quiebros={quiebrosDeEmision()} />
                 )}
                 {/*
                   EL AVISO SE ANCLA AL PIE DE LA COLUMNA - 04/09/2026.
