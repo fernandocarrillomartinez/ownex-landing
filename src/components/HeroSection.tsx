@@ -136,6 +136,7 @@ const COPY = {
     primary: "Agendar una llamada",
     secondary: "Calcular mi ronda",
     cards: "Qué gana tu negocio",
+    disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
   },
   en: {
     eyebrow: "Infrastructure for growing businesses",
@@ -152,6 +153,7 @@ const COPY = {
     primary: "Book a call",
     secondary: "Calculate my round",
     cards: "What your business gains",
+    disclaimer: "Ownex does not provide financial services or investment services.",
   },
 };
 
@@ -375,6 +377,19 @@ export function HeroSection() {
                 <ArrowDown aria-hidden="true" size={16} />
               </ButtonLink>
             </div>
+
+            {/*
+              AVISO EN LA PRIMERA PANTALLA - 06/12/2026, peticion de Jaime. El del
+              pie ya dice que la web no es oferta ni asesoramiento, pero casi nadie
+              llega alli. Este va bajo los botones, en gris y pequeño: se lee justo
+              despues de la llamada a la accion sin competir con ella.
+            */}
+            <p
+              className="hero-in mt-4 max-w-2xl text-caption text-text-secondary sm:mt-5"
+              style={{ "--seq": "200ms" } as React.CSSProperties}
+            >
+              {t.disclaimer}
+            </p>
 
             {/*
               EL CEBO DE LA CALCULADORA SE RETIRA - 31/08/2026, decision de Jaime.
