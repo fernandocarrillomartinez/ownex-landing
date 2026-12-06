@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Landmark, Repeat, Share2 } from "lucide-react";
+import { ArrowDown, ArrowRight, Info, Landmark, Repeat, Share2 } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { HeroLiveStrip, HeroPanelMockup } from "./ProductMockups";
@@ -382,13 +382,16 @@ export function HeroSection() {
               AVISO EN LA PRIMERA PANTALLA - 06/12/2026, peticion de Jaime. El del
               pie ya dice que la web no es oferta ni asesoramiento, pero casi nadie
               llega alli. Este va bajo los botones, en gris y pequeño: se lee justo
-              despues de la llamada a la accion sin competir con ella.
+              despues de la llamada a la accion sin competir con ella. Con filete
+              fino encima e icono de informacion, para que se lea como aviso y no
+              como una linea mas del argumento.
             */}
             <p
-              className="hero-in mt-4 max-w-2xl text-caption text-text-secondary sm:mt-5"
+              className="hero-in mt-6 flex max-w-md items-start gap-2 border-t border-border pt-4 text-caption text-text-secondary sm:mt-8"
               style={{ "--seq": "200ms" } as React.CSSProperties}
             >
-              {t.disclaimer}
+              <Info aria-hidden="true" size={14} className="mt-[3px] shrink-0" />
+              <span>{t.disclaimer}</span>
             </p>
 
             {/*
