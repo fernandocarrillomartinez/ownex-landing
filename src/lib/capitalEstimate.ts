@@ -108,11 +108,19 @@ export function quiebrosDeEmision(): number[] {
   return [finAlta, ...TRAMOS_COMISION.map((t) => t.hasta).filter(Number.isFinite)];
 }
 
+/**
+ * Margen del extremo alto sobre el bajo en los gastos de emisión de equity.
+ * Desde el 06/12/2026, a petición de Jaime: el coste se enseña como rango y no
+ * como una cifra fija. El extremo bajo es el cálculo de este archivo; el alto,
+ * un veinte por ciento más. Multiplicar por una constante mantiene la función lineal a trozos
+ * con los mismos quiebros, que es lo que necesita el gráfico.
+ */
+export const MARGEN_RANGO_EQUITY = 0.2;
+
 /** Los dos extremos de los gastos de emisión en equity para un capital dado. */
 export function costRangeForGross(gross: number): { low: number; high: number } {
-  const fee = comisionExito(gross);
-  const terceros = tercerosDeEmision(gross);
-  return { low: terceros + fee, high: terceros + fee };
+  const low = tercerosDeEmision(gross) + comisionExito(gross);
+  return { low, high: low * (1 + MARGEN_RANGO_EQUITY) };
 }
 
 export type CapitalEstimateInput = {

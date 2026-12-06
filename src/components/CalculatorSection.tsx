@@ -290,7 +290,7 @@ const COPY: Localized<Copy> = {
     chartDebtCard: "Coste total",
     chartDebtConcept: "coste total de la financiación durante el plazo",
     disclaimerDebt:
-      "Estimación orientativa. La gráfica representa los euros pagados a lo largo del plazo. El coste efectivo anual es la tasa que iguala el importe neto realmente percibido con el valor actual de los pagos comprometidos: el cupón al inversor, la cuota de la plataforma, el mantenimiento del registro digital y los gastos de emisión. El extremo inferior de la horquilla contempla únicamente el cupón fijo; el superior incorpora además el componente variable. Esta información no constituye un compromiso de captación ni una oferta de valores.",
+      "Estimación orientativa. La gráfica representa los euros pagados a lo largo del plazo. El coste efectivo anual es la tasa que iguala el importe neto realmente percibido con el valor actual de los pagos comprometidos: el cupón al inversor, la cuota de la plataforma, el mantenimiento del registro digital, el comisario del sindicato de obligacionistas y los gastos de emisión. El extremo inferior de la horquilla contempla únicamente el cupón fijo; el superior incorpora además el componente variable. Esta información no constituye un compromiso de captación ni una oferta de valores.",
     disclaimerEquity:
       "Estimación orientativa basada en los supuestos introducidos. No constituye un compromiso de captación ni una oferta de valores.",
     emailInvalid: "Introduce una dirección de correo válida.",
@@ -349,7 +349,7 @@ const COPY: Localized<Copy> = {
     chartDebtCard: "Total cost",
     chartDebtConcept: "total cost of the financing over the term",
     disclaimerDebt:
-      "Indicative estimate. The chart shows the euros paid over the term. The effective annual cost is the rate that equates the net amount actually received with the present value of the committed payments: the coupon paid to the investor, the platform fee, the maintenance of the digital register and the issuance costs. The lower end of the range assumes only the fixed coupon is paid; the upper end also includes the variable component. This information is not a fundraising commitment or an offer of securities.",
+      "Indicative estimate. The chart shows the euros paid over the term. The effective annual cost is the rate that equates the net amount actually received with the present value of the committed payments: the coupon paid to the investor, the platform fee, the maintenance of the digital register, the bondholders' trustee and the issuance costs. The lower end of the range assumes only the fixed coupon is paid; the upper end also includes the variable component. This information is not a fundraising commitment or an offer of securities.",
     disclaimerEquity:
       "Indicative estimate based on the assumptions entered. It is not a fundraising commitment or an offer of securities.",
     emailInvalid: "Enter a valid email address.",
@@ -717,7 +717,7 @@ export function CalculatorSection() {
         `${f.int(investors)} investors, average ticket ${f.euros(avgTicket)}, ` +
         `pre-money valuation ${f.euros(preMoney)}. ` +
         `Raisable capital: ${f.euros(result.gross)}. ` +
-        `Issuance costs: ${f.euros(result.costLow)} ` +
+        `Issuance costs: ${f.euros(result.costLow)} to ${f.euros(result.costHigh)} ` +
         `(third-party costs plus Ownex's success fee on the capital raised). ` +
         `Then ${f.euros(result.annualCost)} a year for the platform fee and the digital registry, ` +
         `for at least ${enAnios(PERMANENCIA_MINIMA_ANIOS)}. ` +
@@ -730,7 +730,7 @@ export function CalculatorSection() {
       `${f.int(investors)} inversores, ticket medio ${f.euros(avgTicket)}, ` +
       `valoración pre-money ${f.euros(preMoney)}. ` +
       `Capital captable: ${f.euros(result.gross)}. ` +
-      `Gastos de emisión: ${f.euros(result.costLow)} ` +
+      `Gastos de emisión: ${f.euros(result.costLow)} a ${f.euros(result.costHigh)} ` +
       `(costes de terceros más la comisión de éxito de Ownex sobre el capital captado). ` +
       `Después, ${f.euros(result.annualCost)} al año de cuota de la plataforma y registro digital, ` +
       `con un mínimo de ${enAnios(PERMANENCIA_MINIMA_ANIOS)}. ` +

@@ -11,6 +11,12 @@
  *    iguala el neto recibido con el valor actual de todo lo que se paga.
  *
  * El extremo bajo paga solo el cupón fijo; el alto, también el variable.
+ *
+ * COMISARIO DEL SINDICATO (06/12/2026, a petición de Jaime). La deuda lleva sindicato de
+ * obligacionistas y su comisario cobra aparte, con la propuesta de DataBitlaw (Fernando
+ * Ramos, correos del 01/10/2026): 1.000 € fijos al emitir (`COMISARIO_FIJO`) y una cuota
+ * mensual por tramos del importe nominal de la emisión durante todo el plazo
+ * (`TRAMOS_COMISARIO`). Notaría del sindicato y descuentos por varias emisiones, fuera.
  */
 
 import {
@@ -28,9 +34,34 @@ import {
 
 export { ERIR_ANUAL_MINIMO, ERIR_ANUAL_RATE };
 
-/** Costes de terceros de una emisión de deuda, en euros: los mismos que en equity. */
-export const DEBT_FIXED_COST_LOW = TERCEROS;
-export const DEBT_FIXED_COST_HIGH = TERCEROS;
+/** Alta del comisario del sindicato de obligacionistas, en euros, al emitir. */
+export const COMISARIO_FIJO = 1000;
+
+/** Cuota mensual del comisario por tramos del importe nominal. `hasta` en euros. */
+export const TRAMOS_COMISARIO: ReadonlyArray<{ hasta: number; mensual: number }> = [
+  { hasta: 250_000, mensual: 100 },
+  { hasta: 2_000_000, mensual: 200 },
+  { hasta: 4_000_000, mensual: 300 },
+  { hasta: 8_000_000, mensual: 400 },
+  { hasta: Infinity, mensual: 500 },
+];
+
+/** Cuota anual del comisario para un importe emitido. */
+export function comisarioAnual(gross: number): number {
+  const g = Math.max(0, gross);
+  if (g <= 0) return 0;
+  const tramo = TRAMOS_COMISARIO.find((t) => g <= t.hasta) ?? TRAMOS_COMISARIO[TRAMOS_COMISARIO.length - 1];
+  return tramo.mensual * 12;
+}
+
+/** Coste anual de la deuda: el de equity más el comisario. */
+function costeAnualDeuda(gross: number, investors: number): number {
+  return costeAnual(gross, investors) + comisarioAnual(gross);
+}
+
+/** Costes de terceros de una emisión de deuda, en euros: los de equity más el comisario. */
+export const DEBT_FIXED_COST_LOW = TERCEROS + COMISARIO_FIJO;
+export const DEBT_FIXED_COST_HIGH = TERCEROS + COMISARIO_FIJO;
 
 /**
  * Valores del capital donde cambia la pendiente del coste total en deuda: los de los
@@ -40,6 +71,13 @@ export const DEBT_FIXED_COST_HIGH = TERCEROS;
 export function quiebrosDeuda(avgTicket: number): number[] {
   const q = [...quiebrosDeEmision(), ERIR_ANUAL_MINIMO / ERIR_ANUAL_RATE];
   if (avgTicket > 0) q.push(TITULARES_INCLUIDOS * avgTicket);
+  /*
+    La cuota del comisario salta al cambiar de tramo. Se dibuja como un escalón: un
+    vértice en el límite y otro un euro después, con la cuota del tramo siguiente.
+  */
+  for (const { hasta } of TRAMOS_COMISARIO) {
+    if (Number.isFinite(hasta)) q.push(hasta, hasta + 1);
+  }
   return q.sort((a, b) => a - b);
 }
 
@@ -114,7 +152,7 @@ export function totalCostRangeForGross(
   const fijo = g * (Math.max(0, couponFixed) / 100) * t;
   const variable = g * (Math.max(0, couponVariable) / 100) * t;
   const investors = avgTicket > 0 ? g / avgTicket : 0;
-  const anual = costeAnual(g, investors) * t + CUOTA_ANUAL * aniosCuotaExtra(t);
+  const anual = costeAnualDeuda(g, investors) * t + CUOTA_ANUAL * aniosCuotaExtra(t);
 
   return {
     low: setup.low + fijo + anual,
@@ -210,7 +248,7 @@ export function estimateDebt({
     bajos; la de arriba paga tambien el variable, con el mantenimiento y los gastos
     altos. Cada una tiene su propia tasa.
   */
-  const anual = costeAnual(gross, investors);
+  const anual = costeAnualDeuda(gross, investors);
   const finalExtra = CUOTA_ANUAL * aniosCuotaExtra(t);
   const tasaLow = tasaEfectiva(gross - setup.low, gross * fijo + anual, gross + finalExtra, t);
   const tasaHigh = tasaEfectiva(
