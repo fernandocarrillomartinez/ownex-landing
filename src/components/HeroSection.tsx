@@ -128,7 +128,7 @@ const valuePropIcons = [Landmark, Repeat, Share2];
 
 const COPY = {
   es: {
-    eyebrow: "Financiación alternativa tokenizada",
+    eyebrow: "Infraestructura para negocios en crecimiento",
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
     titleAccent: "accionistas.",
@@ -138,7 +138,7 @@ const COPY = {
     cards: "Qué gana tu negocio",
   },
   en: {
-    eyebrow: "Tokenised alternative financing",
+    eyebrow: "Infrastructure for growing businesses",
     titleTop: "Turn your community",
     titleIn: "into ",
     titleAccent: "shareholders.",
