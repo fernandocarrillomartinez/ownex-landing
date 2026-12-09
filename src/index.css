@@ -2283,3 +2283,17 @@ html:not(.js) .surface-panel + .surface-panel {
     transform: none;
   }
 }
+
+/*
+  BORRADOR 09/12/2026 - Mapa del ecosistema: la linea discontinua del dinero
+  avanza de la comunidad a la marca. Sin movimiento si se pide movimiento reducido.
+*/
+@keyframes eco-dash {
+  to { stroke-dashoffset: -24; }
+}
+.eco-money {
+  animation: eco-dash 1.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-money { animation: none; }
+}

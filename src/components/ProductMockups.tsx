@@ -210,7 +210,7 @@ const COPY = {
 */
 const RAIL = [LayoutGrid, Users, Gift, MessageSquare, FileText];
 
-function BrowserFrame({
+export function BrowserFrame({
   label,
   children,
   rail,

@@ -1,0 +1,421 @@
+import { useState } from "react";
+import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Minus, Scale, ScrollText, Store, Users } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { Reveal } from "./ui/Reveal";
+import { useCopy } from "../i18n/locale";
+
+/**
+ * Mapa del ecosistema - BORRADOR 09/12/2026 (rama `borrador`).
+ *
+ * Sustituye a `RegulationSection` y conserva su ancla (`#regulation`) y sus normas.
+ * Ownex en el centro, cada entidad alrededor con su papel. Al pulsar o enfocar un
+ * nodo, el panel cuenta que hace, bajo que regla, y que relacion tiene con Ownex.
+ *
+ * La linea discontinua es el recorrido del dinero: de la comunidad, por el
+ * proveedor de pagos, a la cuenta de la marca. Pasa POR DEBAJO de Ownex sin
+ * tocarlo, que es el mensaje de la seccion.
+ *
+ * Debajo, "Qué hacemos / Qué no hacemos": la frontera del servicio, dicha en
+ * claro. PENDIENTE DE REVISION LEGAL: los textos del panel describen funciones de
+ * terceros; que los valide el despacho antes de publicar.
+ */
+
+type NodeId = "ownex" | "brand" | "community" | "law" | "esi" | "erir" | "notary" | "kyc" | "payments";
+
+type NodeCopy = { name: string; short: string; does: string; rule: string; withOwnex: string };
+
+/** Posicion en % sobre el lienzo del diagrama (centro del nodo). */
+const LAYOUT: Record<NodeId, { x: number; y: number; icon: LucideIcon }> = {
+  ownex: { x: 50, y: 50, icon: Building2 },
+  brand: { x: 9, y: 50, icon: Store },
+  community: { x: 91, y: 50, icon: Users },
+  law: { x: 24, y: 20, icon: Scale },
+  esi: { x: 50, y: 16, icon: BadgeCheck },
+  erir: { x: 76, y: 20, icon: Landmark },
+  notary: { x: 31, y: 76, icon: ScrollText },
+  kyc: { x: 53, y: 79, icon: Fingerprint },
+  payments: { x: 77, y: 76, icon: Banknote },
+};
+
+const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc", "payments", "community"];
+
+const COPY = {
+  es: {
+    eyebrow: "Marco y ecosistema",
+    title: "Cada pieza, en manos de quien debe estar.",
+    body: "Ownex aporta la tecnología y coordina. Cada función regulada la presta una entidad autorizada, y el dinero nunca pasa por nosotros.",
+    hint: "Pulsa cada pieza para ver su papel.",
+    legendCoord: "Coordinación Ownex",
+    legendMoney: "Recorrido del dinero",
+    doesLabel: "Qué hace",
+    ruleLabel: "Marco",
+    withOwnexLabel: "Con Ownex",
+    nodes: {
+      ownex: {
+        name: "Ownex",
+        short: "Plataforma y coordinación",
+        does: "Aporta la plataforma: tu portal, tu panel y el registro de socios. Coordina a todas las demás piezas de principio a fin.",
+        rule: "Proveedor tecnológico. No presta servicios de inversión.",
+        withOwnex: "Es el punto de contacto de tu marca durante todo el proceso.",
+      },
+      brand: {
+        name: "Tu marca",
+        short: "Emisora",
+        does: "Emite sus participaciones, fija las condiciones y se relaciona con su comunidad. Recibe los fondos en su propia cuenta.",
+        rule: "Emite sin licencia propia, al amparo de la Ley 6/2023.",
+        withOwnex: "Contrata la plataforma y decide cada paso.",
+      },
+      community: {
+        name: "Tu comunidad",
+        short: "Clientes que invierten",
+        does: "Clientes y seguidores de tu marca que deciden invertir y pasan a ser socios, con sus ventajas.",
+        rule: "Invierten con la información validada por la entidad autorizada.",
+        withOwnex: "Usan el portal con tu marca. Ownex no los busca ni los asesora.",
+      },
+      law: {
+        name: "Despacho de abogados",
+        short: "Documentación legal",
+        does: "Redacta el acuerdo de emisión, la estructura del vehículo y el Documento de Oferta.",
+        rule: "Asesoramiento jurídico de la emisión.",
+        withOwnex: "Ownex coordina el calendario y la entrega de documentos.",
+      },
+      esi: {
+        name: "Entidad autorizada",
+        short: "ESI o EAF",
+        does: "Valida la información que recibe el inversor antes de abrir la emisión y supervisa cómo se comercializa.",
+        rule: "Entidad autorizada y supervisada por la CNMV.",
+        withOwnex: "Ownex le facilita el expediente; la validación es solo suya.",
+      },
+      erir: {
+        name: "Entidad del registro",
+        short: "ERIR",
+        does: "Inscribe a cada titular y expide su certificado de legitimación.",
+        rule: "Ley 6/2023; su designación consta en la CNMV.",
+        withOwnex: "La plataforma se integra con su registro de titulares.",
+      },
+      notary: {
+        name: "Notaría",
+        short: "Escritura pública",
+        does: "Eleva la emisión a escritura pública.",
+        rule: "Fe pública notarial.",
+        withOwnex: "Ownex prepara y coordina la firma.",
+      },
+      kyc: {
+        name: "Identidad y firma",
+        short: "Verificación del inversor",
+        does: "Comprueba la identidad de cada inversor y recoge su firma electrónica.",
+        rule: "Prevención del blanqueo de capitales, Ley 10/2010.",
+        withOwnex: "Integrado en el portal, con un proveedor especializado.",
+      },
+      payments: {
+        name: "Pagos",
+        short: "Del banco a tu cuenta",
+        does: "El inversor paga desde su banco directamente a la cuenta de tu emisión.",
+        rule: "Proveedor de pagos autorizado.",
+        withOwnex: "Ownex no recibe ni custodia fondos en ningún momento.",
+      },
+    } as Record<NodeId, NodeCopy>,
+    doTitle: "Qué hace Ownex",
+    dos: [
+      "Pone la plataforma: portal con tu marca, panel y registro de socios",
+      "Coordina al despacho, la entidad autorizada, el registro y la notaría",
+      "Integra la verificación de identidad, la firma y los pagos",
+      "Te da las herramientas para cuidar a tus socios después",
+    ],
+    dontTitle: "Qué no hace Ownex",
+    donts: [
+      "No recibe ni custodia el dinero de los inversores",
+      "No asesora a inversores ni recomienda invertir",
+      "No busca inversores ni promociona emisiones",
+      "No sustituye a la entidad autorizada ni al registro",
+    ],
+    normsLabel: "Normas aplicables",
+    norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
+  },
+  en: {
+    eyebrow: "Framework and ecosystem",
+    title: "Every piece, in the right hands.",
+    body: "Ownex provides the technology and coordinates. Every regulated function is carried out by an authorised entity, and the money never goes through us.",
+    hint: "Tap each piece to see its role.",
+    legendCoord: "Ownex coordination",
+    legendMoney: "Flow of money",
+    doesLabel: "What it does",
+    ruleLabel: "Framework",
+    withOwnexLabel: "With Ownex",
+    nodes: {
+      ownex: {
+        name: "Ownex",
+        short: "Platform and coordination",
+        does: "Provides the platform: your portal, your panel and the register of members. Coordinates every other piece from start to finish.",
+        rule: "Technology provider. Does not provide investment services.",
+        withOwnex: "Your brand's single point of contact throughout.",
+      },
+      brand: {
+        name: "Your brand",
+        short: "Issuer",
+        does: "Issues its shares, sets the terms and engages with its community. Receives the funds in its own account.",
+        rule: "Issues with no licence of its own, under Law 6/2023.",
+        withOwnex: "Hires the platform and decides every step.",
+      },
+      community: {
+        name: "Your community",
+        short: "Customers who invest",
+        does: "Customers and followers of your brand who choose to invest and become members, with their benefits.",
+        rule: "Invest with the information validated by the authorised firm.",
+        withOwnex: "Use the portal under your brand. Ownex neither finds nor advises them.",
+      },
+      law: {
+        name: "Law firm",
+        short: "Legal documentation",
+        does: "Drafts the issuance resolution, the vehicle structure and the Offering Document.",
+        rule: "Legal advice on the issuance.",
+        withOwnex: "Ownex coordinates the timeline and document delivery.",
+      },
+      esi: {
+        name: "Authorised firm",
+        short: "ESI or EAF",
+        does: "Validates the information the investor receives before the issuance opens and supervises how it is marketed.",
+        rule: "Authorised and supervised by the CNMV.",
+        withOwnex: "Ownex hands over the file; validation is theirs alone.",
+      },
+      erir: {
+        name: "Registry entity",
+        short: "ERIR",
+        does: "Records each holder and issues their legitimation certificate.",
+        rule: "Law 6/2023; its appointment is on record at the CNMV.",
+        withOwnex: "The platform integrates with its register of holders.",
+      },
+      notary: {
+        name: "Notary",
+        short: "Public deed",
+        does: "Executes the issuance as a public deed.",
+        rule: "Notarial attestation.",
+        withOwnex: "Ownex prepares and coordinates the signing.",
+      },
+      kyc: {
+        name: "Identity and signature",
+        short: "Investor verification",
+        does: "Verifies each investor's identity and collects their electronic signature.",
+        rule: "Anti-money-laundering, Law 10/2010.",
+        withOwnex: "Built into the portal, with a specialised provider.",
+      },
+      payments: {
+        name: "Payments",
+        short: "From the bank to your account",
+        does: "The investor pays from their bank straight into your issuance account.",
+        rule: "Authorised payment provider.",
+        withOwnex: "Ownex never receives or holds funds.",
+      },
+    } as Record<NodeId, NodeCopy>,
+    doTitle: "What Ownex does",
+    dos: [
+      "Provides the platform: portal under your brand, panel and register of members",
+      "Coordinates the law firm, the authorised firm, the registry and the notary",
+      "Integrates identity verification, signature and payments",
+      "Gives you the tools to look after your members afterwards",
+    ],
+    dontTitle: "What Ownex does not do",
+    donts: [
+      "Does not receive or hold investors' money",
+      "Does not advise investors or recommend investing",
+      "Does not find investors or promote issuances",
+      "Does not replace the authorised firm or the registry",
+    ],
+    normsLabel: "Applicable rules",
+    norms: ["Law 6/2023 (LMVSI)", "Royal Decree 814/2023", "Law 10/2010"],
+  },
+};
+
+/* Lineas del diagrama en el mismo sistema de % (viewBox 100x100, estirado). */
+const COORD_LINES: NodeId[] = ["brand", "community", "law", "esi", "erir", "notary", "kyc", "payments"];
+
+export function EcosystemSection() {
+  const t = useCopy(COPY);
+  const [selected, setSelected] = useState<NodeId>("ownex");
+  const node = t.nodes[selected];
+
+  const c = LAYOUT.ownex;
+
+  return (
+    <section id="regulation" aria-labelledby="regulation-title" className="section-padding bg-background theme-light">
+      <div className="shell">
+        <div className="mx-auto mb-10 max-w-[760px] text-center sm:mb-14">
+          <Reveal as="p" className="label-caps mb-4 sm:mb-5">
+            {t.eyebrow}
+          </Reveal>
+          <Reveal
+            as="h2"
+            id="regulation-title"
+            delay={60}
+            className="display-section mb-4 text-[32px] text-foreground sm:mb-6 sm:text-display md:text-display-lg"
+          >
+            {t.title}
+          </Reveal>
+          <Reveal as="p" delay={120} className="mx-auto max-w-reading text-body text-text-secondary sm:text-body-lg">
+            {t.body}
+          </Reveal>
+        </div>
+
+        <Reveal className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-8">
+          {/* ── Diagrama (desde md) ── */}
+          <div className="relative hidden aspect-[16/10] rounded-xl bg-mockup-raised/60 md:block">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
+              {COORD_LINES.map((id) => {
+                const n = LAYOUT[id];
+                const on = selected === id || selected === "ownex";
+                return (
+                  <line
+                    key={id}
+                    x1={c.x}
+                    y1={c.y}
+                    x2={n.x}
+                    y2={n.y}
+                    vectorEffect="non-scaling-stroke"
+                    className="transition-[stroke,stroke-width] duration-300"
+                    stroke={on ? "rgb(14 15 12 / 0.38)" : "rgb(14 15 12 / 0.12)"}
+                    strokeWidth={on ? 1.5 : 1}
+                  />
+                );
+              })}
+              {/* El dinero: comunidad → pagos → marca, por debajo de Ownex. */}
+              <path
+                d={`M ${LAYOUT.community.x} ${LAYOUT.community.y} C 91 66, 86 76, ${LAYOUT.payments.x} ${LAYOUT.payments.y} C 70 99, 20 101, ${LAYOUT.brand.x} ${LAYOUT.brand.y}`}
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                strokeWidth={2}
+                strokeDasharray="6 6"
+                className="eco-money stroke-emerald-400"
+              />
+            </svg>
+
+            {ORDER.map((id) => {
+              const pos = LAYOUT[id];
+              const Icon = pos.icon;
+              const on = selected === id;
+              const isCenter = id === "ownex";
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setSelected(id)}
+                  onMouseEnter={() => setSelected(id)}
+                  onFocus={() => setSelected(id)}
+                  aria-pressed={on}
+                  className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border text-left transition-[background-color,border-color,box-shadow,transform] duration-300 motion-reduce:transition-none ${
+                    isCenter ? "px-5 py-3" : "px-3 py-2"
+                  } ${
+                    on
+                      ? "scale-105 border-foreground bg-foreground text-background shadow-[0_12px_32px_-12px_rgb(14_15_12_/_0.45)]"
+                      : isCenter
+                        ? "border-emerald-400 bg-background text-foreground shadow-[0_8px_24px_-14px_rgb(14_15_12_/_0.35)]"
+                        : "border-border bg-background text-foreground hover:border-foreground/40"
+                  }`}
+                  style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                >
+                  <Icon aria-hidden="true" className={isCenter ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
+                  <span className={`whitespace-nowrap ${isCenter ? "text-body font-semibold" : "text-label"}`}>
+                    {t.nodes[id].name}
+                  </span>
+                </button>
+              );
+            })}
+
+            <div className="absolute left-4 top-3 flex items-center gap-4 text-caption text-text-tertiary">
+              <span className="flex items-center gap-2">
+                <span aria-hidden="true" className="h-px w-5 bg-foreground/40" />
+                {t.legendCoord}
+              </span>
+              <span className="flex items-center gap-2">
+                <span aria-hidden="true" className="w-5 border-t-2 border-dashed border-emerald-400" />
+                {t.legendMoney}
+              </span>
+            </div>
+          </div>
+
+          {/* ── Movil: lista de piezas ── */}
+          <ul className="grid grid-cols-2 gap-2 md:hidden">
+            {ORDER.map((id) => {
+              const Icon = LAYOUT[id].icon;
+              const on = selected === id;
+              return (
+                <li key={id} className={id === "ownex" ? "col-span-2" : undefined}>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(id)}
+                    aria-pressed={on}
+                    className={`flex min-h-touch w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-label transition-colors ${
+                      on ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground"
+                    }`}
+                  >
+                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    {t.nodes[id].name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* ── Panel de detalle ── */}
+          <div className="glass-card flex flex-col p-6" aria-live="polite">
+            <p className="label-caps mb-3">{node.short}</p>
+            <h3 className="mb-5 text-headline text-foreground">{node.name}</h3>
+            <dl className="space-y-4">
+              <div>
+                <dt className="mb-1 text-micro uppercase text-text-tertiary">{t.doesLabel}</dt>
+                <dd className="text-body text-text-secondary">{node.does}</dd>
+              </div>
+              <div>
+                <dt className="mb-1 text-micro uppercase text-text-tertiary">{t.ruleLabel}</dt>
+                <dd className="text-body text-text-secondary">{node.rule}</dd>
+              </div>
+              <div>
+                <dt className="mb-1 text-micro uppercase text-text-tertiary">{t.withOwnexLabel}</dt>
+                <dd className="text-body text-foreground">{node.withOwnex}</dd>
+              </div>
+            </dl>
+            <p className="mt-auto pt-6 text-caption text-text-tertiary">{t.hint}</p>
+          </div>
+        </Reveal>
+
+        {/* ── Qué hacemos / Qué no hacemos ── */}
+        <div className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2 md:gap-6">
+          <Reveal className="glass-card p-6 sm:p-8">
+            <h3 className="mb-5 text-title text-foreground">{t.doTitle}</h3>
+            <ul className="space-y-3">
+              {t.dos.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-body text-text-secondary">
+                  <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-on-accent-soft">
+                    <Check aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={80} className="glass-card p-6 sm:p-8">
+            <h3 className="mb-5 text-title text-foreground">{t.dontTitle}</h3>
+            <ul className="space-y-3">
+              {t.donts.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-body text-text-secondary">
+                  <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border text-text-tertiary">
+                    <Minus aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+
+        <p className="mt-8 text-center text-caption text-text-tertiary">
+          {t.normsLabel}: {t.norms.join(" · ")}
+        </p>
+      </div>
+    </section>
+  );
+}

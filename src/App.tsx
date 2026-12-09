@@ -5,10 +5,11 @@ import { HeroSection } from "./components/HeroSection";
 import { HeroMetrics } from "./components/HeroMetrics";
 import { ProblemSection } from "./components/ProblemSection";
 import { PrincipleSection } from "./components/PrincipleSection";
-import { SolutionSection } from "./components/SolutionSection";
+import { ProcessScroll } from "./components/ProcessScroll";
+import { PortalBuilder } from "./components/PortalBuilder";
 import { FrameworkSection } from "./components/FrameworkSection";
 import { CalculatorSection } from "./components/CalculatorSection";
-import { RegulationSection } from "./components/RegulationSection";
+import { EcosystemSection } from "./components/EcosystemSection";
 import { ExamplesSection } from "./components/ExamplesSection";
 import { ResourcesSection } from "./components/ResourcesSection";
 import { FAQSection } from "./components/FAQSection";
@@ -84,7 +85,9 @@ function Page() {
         <HeroMetrics />
         <ProblemSection />
         <PrincipleSection />
-        <SolutionSection />
+        {/* BORRADOR 09/12/2026: el proceso contado con scroll y la demo del portal. */}
+        <ProcessScroll />
+        <PortalBuilder />
         <FrameworkSection />
         {/*
           La calculadora se queda DETRAS de "Cómo funciona", como pidio Jaime el
@@ -96,7 +99,8 @@ function Page() {
           decia antes: el ancla lleva igual de bien estando la seccion abajo.
         */}
         <CalculatorSection />
-        <RegulationSection />
+        {/* BORRADOR 09/12/2026: el mapa del ecosistema sustituye al marco regulatorio. */}
+        <EcosystemSection />
         <ExamplesSection />
         <FAQSection />
         {/* Recursos baja detras de las FAQ (14/11/2026): sirve al SEO, no a la conversion. */}
