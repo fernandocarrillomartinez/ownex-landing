@@ -41,7 +41,7 @@ const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc"
 
 const COPY = {
   es: {
-    eyebrow: "Marco y ecosistema",
+    eyebrow: "Coordinación",
     title: "Cada pieza, en manos de quien debe estar.",
     body: "Ownex aporta la tecnología y coordina. Cada función regulada la presta una entidad autorizada, y el dinero nunca pasa por nosotros.",
     hint: "Pulsa cada pieza para ver su papel.",
@@ -133,7 +133,7 @@ const COPY = {
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
   },
   en: {
-    eyebrow: "Framework and ecosystem",
+    eyebrow: "Coordination",
     title: "Every piece, in the right hands.",
     body: "Ownex provides the technology and coordinates. Every regulated function is carried out by an authorised entity, and the money never goes through us.",
     hint: "Tap each piece to see its role.",
@@ -237,7 +237,7 @@ export function EcosystemSection() {
   const c = LAYOUT.ownex;
 
   return (
-    <section id="regulation" aria-labelledby="regulation-title" className="section-padding bg-background theme-light">
+    <section id="ecosystem" aria-labelledby="ecosystem-title" className="section-padding bg-background theme-light">
       <div className="shell">
         <div className="mx-auto mb-10 max-w-[760px] text-center sm:mb-14">
           <Reveal as="p" className="label-caps mb-4 sm:mb-5">
@@ -245,7 +245,7 @@ export function EcosystemSection() {
           </Reveal>
           <Reveal
             as="h2"
-            id="regulation-title"
+            id="ecosystem-title"
             delay={60}
             className="display-section mb-4 text-[32px] text-foreground sm:mb-6 sm:text-display md:text-display-lg"
           >

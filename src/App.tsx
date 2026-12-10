@@ -2,17 +2,13 @@ import { useEffect } from "react";
 import { Navbar } from "./components/Navbar";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { HeroSection } from "./components/HeroSection";
-import { HeroMetrics } from "./components/HeroMetrics";
 import { ProblemSection } from "./components/ProblemSection";
-import { PrincipleSection } from "./components/PrincipleSection";
 import { ProcessScroll } from "./components/ProcessScroll";
 import { PortalBuilder } from "./components/PortalBuilder";
-import { FrameworkSection } from "./components/FrameworkSection";
-import { CalculatorSection } from "./components/CalculatorSection";
 import { EcosystemSection } from "./components/EcosystemSection";
-import { ExamplesSection } from "./components/ExamplesSection";
-import { ResourcesSection } from "./components/ResourcesSection";
 import { FAQSection } from "./components/FAQSection";
+import { RegulationSection } from "./components/RegulationSection";
+import { ModelIntro, LegalIntro } from "./components/Chapters";
 import { FooterCTA } from "./components/FooterCTA";
 import { MobileCtaBar } from "./components/MobileCtaBar";
 import { ConsentBanner } from "./components/ConsentBanner";
@@ -81,30 +77,34 @@ function Page() {
       <Navbar />
 
       <main id="main" tabIndex={-1} className="outline-none">
-        <HeroSection />
-        <HeroMetrics />
-        <ProblemSection />
-        <PrincipleSection />
-        {/* BORRADOR 09/12/2026: el proceso contado con scroll y la demo del portal. */}
-        <ProcessScroll />
-        <PortalBuilder />
-        <FrameworkSection />
         {/*
-          La calculadora se queda DETRAS de "Cómo funciona", como pidio Jaime el
-          23-ago. Hubo un intento el 26-ago de subirla a la segunda posicion por
-          conversion (es el unico elemento interactivo de la pagina y estaba a
-          catorce pantallas del titular); Jaime lo descarto y vuelve aqui. El
-          segundo boton del hero sigue apuntando a esta seccion y sigue diciendo
-          "Calcular mi ronda", que es mejor gancho que el "Ver cómo funciona" que
-          decia antes: el ancla lleva igual de bien estando la seccion abajo.
+          WEB NUEVA - 10/12/2026. Tres capitulos, cada uno con su ancla en la barra:
+
+            01  #value  Propuesta de valor: que gana tu negocio, dicho en una pantalla.
+            02  #model  El modelo: Ownex coordina a todas las partes de la emision y
+                        da a cada empresa su plataforma.
+            03  #legal  Marco legal: quien hace que y bajo que norma.
+
+          La confianza no vive solo en el 03: cada capitulo la dice a su manera (la
+          fila del hero, el "que no hace Ownex" del mapa, las garantias). Fuera del
+          recorrido quedan, sin borrar, la calculadora, los casos de uso, la tesis,
+          las cifras y los recursos: los componentes siguen en el repositorio.
         */}
-        <CalculatorSection />
-        {/* BORRADOR 09/12/2026: el mapa del ecosistema sustituye al marco regulatorio. */}
-        <EcosystemSection />
-        <ExamplesSection />
-        <FAQSection />
-        {/* Recursos baja detras de las FAQ (14/11/2026): sirve al SEO, no a la conversion. */}
-        <ResourcesSection />
+        <div id="value">
+          <HeroSection />
+          <ProblemSection />
+        </div>
+        <div id="model">
+          <ModelIntro />
+          <EcosystemSection />
+          <PortalBuilder />
+          <ProcessScroll />
+        </div>
+        <div id="legal">
+          <LegalIntro />
+          <RegulationSection />
+          <FAQSection />
+        </div>
       </main>
 
       <FooterCTA />

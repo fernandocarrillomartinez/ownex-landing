@@ -2297,3 +2297,32 @@ html:not(.js) .surface-panel + .surface-panel {
 @media (prefers-reduced-motion: reduce) {
   .eco-money { animation: none; }
 }
+
+/*
+  APERTURAS DE CAPITULO - WEB NUEVA, 10/12/2026 (ver `ChapterIntro.tsx`).
+
+  El numero va en cifras grandes y finas, como el indice de una keynote, y el
+  resplandor es un degradado radial esmeralda muy bajo que da profundidad al
+  negro sin convertirlo en pantalla de mercado (por eso se queda en un catorce por ciento).
+*/
+.chapter-number {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--c-foreground));
+}
+
+.chapter-glow {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: min(900px, 90vw);
+  height: min(900px, 90vw);
+  background: radial-gradient(closest-side, rgb(16 185 129 / 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.chapter-intro > .shell {
+  z-index: 1;
+}
+

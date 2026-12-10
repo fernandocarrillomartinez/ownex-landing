@@ -94,7 +94,7 @@ const guaranteesCopy: Localized<Guarantee[]> = {
 
 const COPY = {
   es: {
-    eyebrow: "Marco regulatorio",
+    eyebrow: "Las garantías de tu emisión",
     title: "Cada emisión cumple con la normativa española de valores.",
     body: "Emites bajo la ley española de valores, con una entidad autorizada en cada función regulada. Ownex aporta la plataforma y las coordina.",
     listLabel: "Garantías de una emisión con Ownex",
@@ -102,7 +102,7 @@ const COPY = {
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
   },
   en: {
-    eyebrow: "Regulatory framework",
+    eyebrow: "Your issuance's guarantees",
     title: "Every issuance complies with Spanish securities regulation.",
     body: "You issue under Spanish securities law, with an authorised entity in every regulated function. Ownex provides the platform and coordinates them.",
     listLabel: "Guarantees of an issuance with Ownex",
@@ -119,7 +119,7 @@ export function RegulationSection() {
     <section
       id="regulation"
       aria-labelledby="regulation-title"
-      className="section-padding spotlight bg-background theme-light-alt"
+      className="section-padding spotlight bg-background theme-light"
     >
       <div className="shell">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">

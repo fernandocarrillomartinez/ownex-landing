@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Info, Landmark, Repeat, Share2 } from "lucide-react";
+import { ArrowDown, ArrowRight, Info, Landmark, Repeat, Share2, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { HeroLiveStrip, HeroPanelMockup } from "./ProductMockups";
@@ -132,9 +132,11 @@ const COPY = {
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
     titleAccent: "accionistas.",
-    lede: "Tu comunidad ya hace crecer tu negocio. Permítele invertir en él, con marco regulatorio y sin complicar tu cap table.",
+    lede: "Tu comunidad ya hace crecer tu negocio. Permítele invertir en él: Ownex pone la plataforma y coordina cada parte de la emisión, con marco regulatorio y sin complicar tu cap table.",
     primary: "Agendar una llamada",
-    secondary: "Calcular mi ronda",
+    secondary: "Ver cómo funciona",
+    trustLabel: "Por qué es seguro",
+    trust: ["Al amparo de la Ley 6/2023", "Entidades autorizadas en cada función regulada", "El dinero va directo a tu cuenta"],
     cards: "Qué gana tu negocio",
     disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
   },
@@ -149,9 +151,11 @@ const COPY = {
       en el mismo orden: son el motivo por el que Jaime devolvio esta redaccion el
       29/08, y sin ellas la linea mejora de ritmo y pierde el argumento.
     */
-    lede: "Your community already grows your business. Let them invest in it, within a proper regulatory framework and without complicating your cap table.",
+    lede: "Your community already grows your business. Let them invest in it: Ownex provides the platform and coordinates every party in the issuance, within a proper regulatory framework and without complicating your cap table.",
     primary: "Book a call",
-    secondary: "Calculate my round",
+    secondary: "See how it works",
+    trustLabel: "Why it is safe",
+    trust: ["Under Spanish Law 6/2023", "Authorised entities in every regulated function", "The money goes straight to your account"],
     cards: "What your business gains",
     disclaimer: "Ownex does not provide financial services or investment services.",
   },
@@ -368,15 +372,33 @@ export function HeroSection() {
               </ButtonLink>
 
               <ButtonLink
-                href="#calculator"
+                href="#model"
                 variant="cta-outline"
                 size="lg"
-                onClick={() => track("cta_click", { location: "hero", label: "Calcular mi ronda" })}
+                onClick={() => track("cta_click", { location: "hero", label: "Ver cómo funciona" })}
               >
                 {t.secondary}
                 <ArrowDown aria-hidden="true" size={16} />
               </ButtonLink>
             </div>
+
+            {/*
+              FILA DE CONFIANZA - WEB NUEVA, 10/12/2026. La seguridad se dice en
+              cada capitulo, y en el primero se dice aqui: tres hechos cortos
+              justo despues de los botones. El detalle vive en el capitulo 03.
+            */}
+            <ul
+              aria-label={t.trustLabel}
+              className="hero-in mt-6 flex flex-col gap-2 text-label text-text-secondary sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-x-6"
+              style={{ "--seq": "180ms" } as React.CSSProperties}
+            >
+              {t.trust.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <ShieldCheck aria-hidden="true" size={15} className="shrink-0 text-accent-ink" />
+                  {item}
+                </li>
+              ))}
+            </ul>
 
             {/*
               AVISO EN LA PRIMERA PANTALLA - 06/12/2026, peticion de Jaime. El del
@@ -387,7 +409,7 @@ export function HeroSection() {
               como una linea mas del argumento.
             */}
             <p
-              className="hero-in mt-6 flex max-w-md items-start gap-2 border-t border-border pt-4 text-caption text-text-secondary sm:mt-8"
+              className="hero-in mt-5 flex max-w-md items-start gap-2 border-t border-border pt-4 text-caption text-text-secondary"
               style={{ "--seq": "200ms" } as React.CSSProperties}
             >
               <Info aria-hidden="true" size={14} className="mt-[3px] shrink-0" />
