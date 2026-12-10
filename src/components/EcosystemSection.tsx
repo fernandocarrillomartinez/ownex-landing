@@ -41,9 +41,9 @@ const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc"
 
 const COPY = {
   es: {
-    eyebrow: "Coordinación",
-    title: "Cada pieza, en manos de quien debe estar.",
-    body: "Ownex aporta la tecnología y coordina. Cada función regulada la presta una entidad autorizada, y el dinero nunca pasa por nosotros.",
+    eyebrow: "La plataforma",
+    title: "Tu primera ronda con tu comunidad, en una sola plataforma.",
+    body: "Ownex permite que tu marca abra una ronda a sus clientes y seguidores: aportamos la tecnología y coordinamos a cada parte. Cada función regulada la presta una entidad autorizada, y el dinero nunca pasa por nosotros.",
     hint: "Pulsa cada pieza para ver su papel.",
     legendCoord: "Coordinación Ownex",
     legendMoney: "Recorrido del dinero",
@@ -133,9 +133,9 @@ const COPY = {
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
   },
   en: {
-    eyebrow: "Coordination",
-    title: "Every piece, in the right hands.",
-    body: "Ownex provides the technology and coordinates. Every regulated function is carried out by an authorised entity, and the money never goes through us.",
+    eyebrow: "The platform",
+    title: "Your first round with your community, on one platform.",
+    body: "Ownex lets your brand open a round to its customers and followers: we provide the technology and coordinate every party. Every regulated function is carried out by an authorised entity, and the money never goes through us.",
     hint: "Tap each piece to see its role.",
     legendCoord: "Ownex coordination",
     legendMoney: "Flow of money",

@@ -14,7 +14,7 @@ import { useCopy } from "../i18n/locale";
 
 const MODEL = {
   es: {
-    eyebrow: "El modelo Ownex",
+    eyebrow: "Cómo lo hacemos",
     title: "Muchas piezas. Un solo interlocutor.",
     lede: "Una emisión con tu comunidad necesita despacho, entidad autorizada, registro, notaría, verificación de identidad y pagos. Ownex coordina a todas las partes y te da la plataforma para gestionarlo todo con tu marca.",
     pillars: [
@@ -32,7 +32,7 @@ const MODEL = {
     trust: "Ownex no busca inversores, no asesora sobre la inversión y no custodia fondos: el dinero va directo a la cuenta de tu emisión.",
   },
   en: {
-    eyebrow: "The Ownex model",
+    eyebrow: "How we do it",
     title: "Many moving parts. One point of contact.",
     lede: "An issuance with your community needs a law firm, an authorised firm, a registry, a notary, identity checks and payments. Ownex coordinates every party and gives you the platform to run it all under your brand.",
     pillars: [
@@ -71,7 +71,6 @@ export function ModelIntro() {
   return (
     <ChapterIntro
       id="model"
-      number="02"
       eyebrow={t.eyebrow}
       title={t.title}
       lede={t.lede}
@@ -86,7 +85,6 @@ export function LegalIntro() {
   return (
     <ChapterIntro
       id="legal"
-      number="03"
       eyebrow={t.eyebrow}
       title={t.title}
       lede={t.lede}

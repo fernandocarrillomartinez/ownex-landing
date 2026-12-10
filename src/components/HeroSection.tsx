@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, Info, Landmark, Repeat, Share2, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
+import { GrowthCurve } from "./GrowthCurve";
 import { HeroLiveStrip, HeroPanelMockup } from "./ProductMockups";
 import { track } from "../lib/analytics";
 import { useCopy, type Localized } from "../i18n/locale";
@@ -569,6 +570,8 @@ export function HeroSection() {
             quitarlo pide JavaScript midiendo el ancho, y una parada de tabulador
             de mas al final del hero cuesta menos que esa maquinaria.
           */}
+          <GrowthCurve />
+
           <ul
             tabIndex={0}
             aria-label={t.cards}

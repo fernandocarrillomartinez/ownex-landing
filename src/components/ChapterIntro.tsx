@@ -33,7 +33,7 @@ export function ChapterIntro({
   tags,
 }: {
   id: string;
-  number: string;
+  number?: string;
   eyebrow: string;
   title: string;
   lede: string;
@@ -50,8 +50,12 @@ export function ChapterIntro({
       <div aria-hidden="true" className="chapter-glow" />
       <div className="shell relative">
         <Reveal as="p" className="mb-6 flex items-center gap-4 text-micro uppercase text-text-tertiary sm:mb-10">
-          <span className="chapter-number">{number}</span>
-          <span className="h-px w-10 bg-border" />
+          {number && (
+            <>
+              <span className="chapter-number">{number}</span>
+              <span className="h-px w-10 bg-border" />
+            </>
+          )}
           <span className="text-eyebrow">{eyebrow}</span>
         </Reveal>
 

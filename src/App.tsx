@@ -95,8 +95,9 @@ function Page() {
           <ProblemSection />
         </div>
         <div id="model">
-          <ModelIntro />
+          {/* 10/12/2026: el mapa abre el capitulo 02, justo despues de la propuesta (peticion de Fernando). */}
           <EcosystemSection />
+          <ModelIntro />
           <PortalBuilder />
           <ProcessScroll />
         </div>
