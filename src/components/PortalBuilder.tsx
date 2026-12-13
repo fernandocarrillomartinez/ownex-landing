@@ -64,7 +64,7 @@ const COPY = {
     } as Record<BenefitId, string>,
     reset: "Restablecer",
     cta: "Quiero mi portal",
-    ctaNote: "Tu portal se publica en tu propia web, con tu dominio.",
+    ctaNote: "Un portal a medida, con la imagen de tu marca, alojado en la plataforma de Ownex.",
     // Contenido del portal de ejemplo.
     navHome: "Inicio",
     navBenefits: "Ventajas",
@@ -114,7 +114,7 @@ const COPY = {
     } as Record<BenefitId, string>,
     reset: "Reset",
     cta: "I want my portal",
-    ctaNote: "Your portal lives on your own website, under your domain.",
+    ctaNote: "A bespoke portal, with your brand's look and feel, hosted on the Ownex platform.",
     navHome: "Home",
     navBenefits: "Benefits",
     navDocs: "Documents",
@@ -179,7 +179,7 @@ export function PortalBuilder() {
 
   const brand = name.trim() || t.defaultName;
   const ink = useMemo(() => inkOn(color), [color]);
-  const domain = `socios.${slugOf(name, slugOf(t.defaultName, "marca"))}.com`;
+  const domain = `${slugOf(name, slugOf(t.defaultName, "marca"))}.ownex.co`;
 
   const onLogo = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
