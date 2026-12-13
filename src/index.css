@@ -2471,3 +2471,30 @@ html:not(.js) .surface-panel + .surface-panel {
 @media (prefers-reduced-motion: reduce) {
   .phase-fill, .phase-swap { animation: none; }
 }
+
+/*
+  MOVIL MAS COMPACTO - 14/12/2026.
+
+  En telefono todo se veia grande. Solo por debajo de `sm` (640px):
+    - la raiz baja de 16px a 15px, y con ella todos los espacios en rem
+      (rellenos, huecos, margenes), un 6 por ciento;
+    - la escala de letra baja un punto por escalon, y los titulares unos cuatro.
+  Va al final del archivo y fuera de capas para ganar a las utilidades sin
+  prefijo. Las variantes `sm:` no se ven afectadas: a partir de 640px no aplica.
+*/
+@media (max-width: 639px) {
+  html { font-size: 15px; }
+
+  .text-caption-lg { font-size: 13px; line-height: 20px; }
+  .text-label { font-size: 12px; line-height: 17px; }
+  .text-body { font-size: 14px; line-height: 22px; }
+  .text-body-lg { font-size: 15px; line-height: 24px; }
+  .text-title { font-size: 17px; line-height: 23px; }
+  .text-headline { font-size: 24px; line-height: 28px; }
+  .text-display { font-size: 34px; line-height: 38px; }
+
+  .text-\[28px\] { font-size: 25px; }
+  .text-\[32px\] { font-size: 28px; }
+  .text-\[40px\] { font-size: 34px; }
+  .text-\[42px\] { font-size: 36px; }
+}
