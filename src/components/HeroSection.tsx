@@ -133,11 +133,11 @@ const COPY = {
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
     titleAccent: "accionistas.",
-    lede: "Tu comunidad ya hace crecer tu negocio. Permítele invertir en él: Ownex pone la plataforma y coordina cada parte de la emisión, con marco regulatorio y sin complicar tu cap table.",
-    primary: "Agendar una llamada",
+    lede: "Permite que tus clientes inviertan en tu marca. Ownex pone la plataforma y te acompaña en todo el proceso legal.",
+    primary: "Solicitar información",
     secondary: "Ver cómo funciona",
     trustLabel: "Por qué es seguro",
-    trust: ["Al amparo de la Ley 6/2023", "Entidades autorizadas en cada función regulada", "El dinero va directo a tu cuenta"],
+    trust: ["Legal y regulado por la Ley 6/2023", "Entidad autorizada por la CNMV en cada emisión", "Validación jurídica de Ramón y Cajal Abogados"],
     cards: "Qué gana tu negocio",
     disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
   },
@@ -152,11 +152,11 @@ const COPY = {
       en el mismo orden: son el motivo por el que Jaime devolvio esta redaccion el
       29/08, y sin ellas la linea mejora de ritmo y pierde el argumento.
     */
-    lede: "Your community already grows your business. Let them invest in it: Ownex provides the platform and coordinates every party in the issuance, within a proper regulatory framework and without complicating your cap table.",
-    primary: "Book a call",
+    lede: "Let your customers invest in your brand. Ownex provides the platform and guides you through the whole legal process.",
+    primary: "Request information",
     secondary: "See how it works",
     trustLabel: "Why it is safe",
-    trust: ["Under Spanish Law 6/2023", "Authorised entities in every regulated function", "The money goes straight to your account"],
+    trust: ["Legal and regulated under Law 6/2023", "A CNMV-authorised firm in every issuance", "Legal review by Ramón y Cajal Abogados"],
     cards: "What your business gains",
     disclaimer: "Ownex does not provide financial services or investment services.",
   },
@@ -373,7 +373,7 @@ export function HeroSection() {
               </ButtonLink>
 
               <ButtonLink
-                href="#model"
+                href="#how"
                 variant="cta-outline"
                 size="lg"
                 onClick={() => track("cta_click", { location: "hero", label: "Ver cómo funciona" })}

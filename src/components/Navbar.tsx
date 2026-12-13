@@ -20,18 +20,18 @@ import { useCopy, type Localized } from "../i18n/locale";
 */
 const NAV: Localized<{ label: string; href: string }[]> = {
   es: [
-    { label: "Propuesta", href: "#value" },
-    { label: "El modelo", href: "#model" },
-    { label: "Marco legal", href: "#legal" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contacto", href: "#contact" },
+    { label: "Cómo funciona", href: "#how" },
+    { label: "Regulación", href: "#legal" },
+    { label: "Plataforma", href: "#platform" },
+    { label: "Planes", href: "#pricing" },
+    { label: "Recursos", href: "#resources" },
   ],
   en: [
-    { label: "Value", href: "#value" },
-    { label: "The model", href: "#model" },
-    { label: "Legal framework", href: "#legal" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#contact" },
+    { label: "How it works", href: "#how" },
+    { label: "Regulation", href: "#legal" },
+    { label: "Platform", href: "#platform" },
+    { label: "Plans", href: "#pricing" },
+    { label: "Resources", href: "#resources" },
   ],
 };
 
@@ -39,14 +39,14 @@ const COPY = {
   es: {
     nav: "Principal",
     home: "Ownex, ir al inicio",
-    cta: "Agendar una llamada",
+    cta: "Solicitar información",
     open: "Abrir el menú",
     close: "Cerrar el menú",
   },
   en: {
     nav: "Main",
     home: "Ownex, back to the top",
-    cta: "Book a call",
+    cta: "Request information",
     open: "Open menu",
     close: "Close menu",
   },

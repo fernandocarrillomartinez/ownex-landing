@@ -2,13 +2,16 @@ import { useEffect } from "react";
 import { Navbar } from "./components/Navbar";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { HeroSection } from "./components/HeroSection";
-import { ProblemSection } from "./components/ProblemSection";
 import { ProcessScroll } from "./components/ProcessScroll";
 import { PortalBuilder } from "./components/PortalBuilder";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FAQSection } from "./components/FAQSection";
 import { RegulationSection } from "./components/RegulationSection";
-import { ModelIntro, LegalIntro } from "./components/Chapters";
+import { LegalStrip } from "./components/LegalStrip";
+import { ExamplesSection } from "./components/ExamplesSection";
+import { PricingSection } from "./components/PricingSection";
+import { ResourcesSection } from "./components/ResourcesSection";
+import { RequestModal } from "./components/RequestModal";
 import { FooterCTA } from "./components/FooterCTA";
 import { MobileCtaBar } from "./components/MobileCtaBar";
 import { ConsentBanner } from "./components/ConsentBanner";
@@ -78,38 +81,45 @@ function Page() {
 
       <main id="main" tabIndex={-1} className="outline-none">
         {/*
-          WEB NUEVA - 10/12/2026. Tres capitulos, cada uno con su ancla en la barra:
+          WEB NUEVA - estructura acordada el 13/12/2026 (doc del proyecto
+          "estructura-web-ownex.md"). Los <div> con id son las anclas del menu:
 
-            01  #value  Propuesta de valor: que gana tu negocio, dicho en una pantalla.
-            02  #model  El modelo: Ownex coordina a todas las partes de la emision y
-                        da a cada empresa su plataforma.
-            03  #legal  Marco legal: quien hace que y bajo que norma.
+            portada + franja legal             (#value)
+            Como funciona: rol y proceso       (#how)
+            Regulacion: estructura juridica    (#legal)
+            Plataforma: portal y casos         (#platform)
+            Planes: precios y calculadora      (#pricing)
+            Recursos: preguntas y guias        (#resources)
 
-          La confianza no vive solo en el 03: cada capitulo la dice a su manera (la
-          fila del hero, el "que no hace Ownex" del mapa, las garantias). Fuera del
-          recorrido quedan, sin borrar, la calculadora, los casos de uso, la tesis,
-          las cifras y los recursos: los componentes siguen en el repositorio.
+          El formulario se abre en ventana desde cualquier enlace a #contact
+          (ver RequestModal). Fuera del recorrido, sin borrar: el desajuste, la
+          tesis, las cifras, el marco de producto y la calculadora de capital.
         */}
         <div id="value">
           <HeroSection />
-          <ProblemSection />
+          <LegalStrip />
         </div>
-        <div id="model">
-          {/* 10/12/2026: el mapa abre el capitulo 02, justo despues de la propuesta (peticion de Fernando). */}
+        <div id="how">
           <EcosystemSection />
-          <ModelIntro />
-          <PortalBuilder />
           <ProcessScroll />
         </div>
         <div id="legal">
-          <LegalIntro />
           <RegulationSection />
+        </div>
+        <div id="platform">
+          <PortalBuilder />
+          <ExamplesSection />
+        </div>
+        <PricingSection />
+        <div id="resources">
           <FAQSection />
+          <ResourcesSection />
         </div>
       </main>
 
       <FooterCTA />
       <MobileCtaBar />
+      <RequestModal />
       <ConsentBanner />
       <JsonLd />
       {/*

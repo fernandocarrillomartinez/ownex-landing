@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, BedDouble, Dumbbell, Shirt, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, Dumbbell, Shirt, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { cn } from "../lib/cn";
@@ -33,10 +33,13 @@ const SECTORS: { id: string; icon: LucideIcon }[] = [
   { id: "restauracion", icon: UtensilsCrossed },
   { id: "hoteles", icon: BedDouble },
   { id: "moda", icon: Shirt },
+  { id: "inmobiliario", icon: Building2 },
 ];
 
 type SectorCopy = {
   short: string;
+  /* WEB NUEVA 13/12/2026: el arquetipo de emisor de Jaime al que responde el sector. */
+  kind: string;
   industry: string;
   profile: string;
   funds: string;
@@ -48,6 +51,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
   es: [
     {
       short: "Deporte y bienestar",
+      kind: "Financiación con comunidad",
       industry: "Fitness, wellness y centros deportivos",
       profile: "Cadenas de gimnasios, estudios y centros de pádel o pickleball con socios recurrentes.",
       funds: "Nuevos centros, instalaciones y equipamiento.",
@@ -56,6 +60,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
     },
     {
       short: "Restauración y franquicias",
+      kind: "Financiación con comunidad",
       industry: "Restauración y franquicias",
       profile: "Grupos de restauración y enseñas de franquicia con clientes que repiten.",
       funds: "Locales propios, reformas y nuevas aperturas.",
@@ -64,6 +69,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
     },
     {
       short: "Hoteles",
+      kind: "Financiación con comunidad",
       industry: "Hoteles",
       profile: "Cadenas y operadores hoteleros con huéspedes que repiten.",
       funds: "Nuevas aperturas, reformas y compra de inmuebles.",
@@ -72,16 +78,27 @@ const sectorsCopy: Localized<SectorCopy[]> = {
     },
     {
       short: "Moda y retail",
+      kind: "Marca con comunidad",
       industry: "Moda y retail de marca",
       profile: "Marcas con identidad propia y comunidad activa en canal directo.",
       funds: "Tiendas propias, inventario y expansión internacional.",
-      community: "Participación en el negocio y acceso anticipado a colecciones.",
-      example: { who: "Marca con 60.000 clientes activos", amount: "2,5 M€", investors: "1.000 clientes", use: "Tiendas propias" },
+      community: "Participación en el negocio, acceso anticipado a colecciones y un club de socios.",
+      example: { who: "Marca con 60.000 clientes activos", amount: "800.000 €", investors: "6.000 clientes", use: "Tiendas propias" },
+    },
+    {
+      short: "Inmobiliario",
+      kind: "Financiación directa",
+      industry: "Inmobiliario y proyectos con activo",
+      profile: "Promotoras y gestoras con su propia red de inversores que buscan una forma ágil y digital de emitir.",
+      funds: "Promociones, compra de activos y rehabilitaciones.",
+      community: "Participación en el proyecto, con su registro de socios y su reparto de rendimientos digitalizados.",
+      example: { who: "Promotora residencial", amount: "4 M€", investors: "150 inversores", use: "Promoción de 40 viviendas" },
     },
   ],
   en: [
     {
       short: "Sport and wellness",
+      kind: "Community funding",
       industry: "Fitness, wellness and sports centres",
       profile: "Gym chains, studios and padel or pickleball centres with recurring members.",
       funds: "New centres, facilities and equipment.",
@@ -90,6 +107,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
     },
     {
       short: "Restaurants and franchises",
+      kind: "Community funding",
       industry: "Restaurants and franchises",
       profile: "Restaurant groups and franchise brands with customers who come back.",
       funds: "Company-owned venues, refurbishments and new openings.",
@@ -98,6 +116,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
     },
     {
       short: "Hotels",
+      kind: "Community funding",
       industry: "Hotels",
       profile: "Hotel chains and operators with guests who come back.",
       funds: "New openings, refurbishments and property purchases.",
@@ -106,11 +125,21 @@ const sectorsCopy: Localized<SectorCopy[]> = {
     },
     {
       short: "Fashion and retail",
+      kind: "Brand community",
       industry: "Fashion and branded retail",
       profile: "Brands with their own identity and an active direct-to-consumer community.",
       funds: "Own stores, inventory and international expansion.",
-      community: "A stake in the business and early access to collections.",
-      example: { who: "Brand with 60,000 active customers", amount: "€2.5M", investors: "1,000 customers", use: "Own stores" },
+      community: "A stake in the business, early access to collections and a shareholder club.",
+      example: { who: "Brand with 60,000 active customers", amount: "€800,000", investors: "6,000 customers", use: "Own stores" },
+    },
+    {
+      short: "Real estate",
+      kind: "Direct funding",
+      industry: "Real estate and asset-backed projects",
+      profile: "Developers and managers with their own investor network looking for an agile, digital way to issue.",
+      funds: "Developments, asset purchases and refurbishments.",
+      community: "A share in the project, with a digital shareholder register and distribution of returns.",
+      example: { who: "Residential developer", amount: "€4M", investors: "150 investors", use: "A 40-home development" },
     },
   ],
 };
@@ -118,8 +147,8 @@ const sectorsCopy: Localized<SectorCopy[]> = {
 const COPY = {
   es: {
     eyebrow: "En la práctica",
-    titleA: "Misma infraestructura,",
-    titleB: "una solución adaptada a cada sector.",
+    titleA: "Para quien quiere socios",
+    titleB: "y para quien quiere financiarse.",
     profile: "Perfil",
     funds: "La ronda financia",
     community: "La comunidad recibe",
@@ -127,14 +156,14 @@ const COPY = {
     exampleNote: "Ejemplo ilustrativo",
     investors: "Inversores",
     use: "Destino",
-    more: "¿Tu sector no aparece? Lo que cuenta es la relación con tus clientes.",
+    more: "¿Tu sector no aparece? Lo que cuenta es tener a quién ofrecer la emisión: tus clientes o tus inversores.",
     cta: "Hablar de mi caso",
     listLabel: "Sectores",
   },
   en: {
     eyebrow: "In practice",
-    titleA: "Same infrastructure,",
-    titleB: "a solution adapted to each sector.",
+    titleA: "For those who want shareholders",
+    titleB: "and for those who want funding.",
     profile: "Profile",
     funds: "The round funds",
     community: "The community receives",
@@ -142,7 +171,7 @@ const COPY = {
     exampleNote: "Illustrative example",
     investors: "Investors",
     use: "Use of funds",
-    more: "Is your sector not listed? What counts is your relationship with your customers.",
+    more: "Is your sector not listed? What counts is having someone to offer the issuance to: your customers or your investors.",
     cta: "Talk about my case",
     listLabel: "Sectors",
   },
@@ -240,6 +269,9 @@ export function ExamplesSection() {
                   className="swap-panel glass-card grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-12"
                 >
                   <div>
+                    <p className="mb-3 inline-flex rounded-full border border-border px-3 py-1 text-micro uppercase text-text-secondary">
+                      {sector.kind}
+                    </p>
                     <h3 className="mb-4 text-title leading-tight text-foreground sm:text-headline">
                       {sector.industry}
                     </h3>

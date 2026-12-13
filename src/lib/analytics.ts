@@ -38,6 +38,9 @@ type Props = Record<string, unknown>;
 
 export type AnalyticsEvent =
   | "landing_view"
+  /* WEB NUEVA 13/12/2026: calculadora de planes y apertura de la ventana de solicitud. */
+  | "pricing_calc"
+  | "request_open"
   | "cta_click"
   | "section_view"
   | "faq_open"

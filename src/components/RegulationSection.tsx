@@ -94,20 +94,32 @@ const guaranteesCopy: Localized<Guarantee[]> = {
 
 const COPY = {
   es: {
-    eyebrow: "Las garantías de tu emisión",
+    eyebrow: "Estructura jurídica",
     title: "Cada emisión cumple con la normativa española de valores.",
     body: "Emites bajo la ley española de valores, con una entidad autorizada en cada función regulada. Ownex aporta la plataforma y las coordina.",
     listLabel: "Garantías de una emisión con Ownex",
     normsLabel: "Normas aplicables",
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
+    receiveEyebrow: "Qué recibe el inversor",
+    receiveTitle: "Participaciones reales de tu empresa.",
+    receiveBody: "Con los mismos derechos económicos que cualquier socio, inscritas en un registro oficial a su nombre y con su certificado. Es una sociedad de las de siempre, con la propiedad digitalizada.",
+    receivePoints: ["Derechos económicos plenos", "Inscripción a nombre del titular", "Certificado de legitimación"],
+    partner: "Partner jurídico",
+    partnerBody: "Valida cada emisión antes de su lanzamiento.",
   },
   en: {
-    eyebrow: "Your issuance's guarantees",
+    eyebrow: "Legal structure",
     title: "Every issuance complies with Spanish securities regulation.",
     body: "You issue under Spanish securities law, with an authorised entity in every regulated function. Ownex provides the platform and coordinates them.",
     listLabel: "Guarantees of an issuance with Ownex",
     normsLabel: "Applicable rules",
     norms: ["Law 6/2023 (LMVSI)", "Royal Decree 814/2023", "Law 10/2010"],
+    receiveEyebrow: "What the investor gets",
+    receiveTitle: "Real shares in your company.",
+    receiveBody: "With the same economic rights as any other shareholder, recorded in an official registry in their name and with their certificate. It is a company like any other, with digitised ownership.",
+    receivePoints: ["Full economic rights", "Recorded in the holder's name", "Legitimation certificate"],
+    partner: "Legal partner",
+    partnerBody: "Validates every issuance before it launches.",
   },
 };
 
@@ -172,6 +184,38 @@ export function RegulationSection() {
                 );
               })}
             </SwipeRow>
+          </Reveal>
+        </div>
+
+        {/*
+          WEB NUEVA 13/12/2026. Lo que recibe el inversor (desmonta el "esto es
+          raro" sin nombrar tecnologia) y el partner juridico, el unico logo que
+          se publica: la ESI y la ERIR se describen por su funcion, sin nombre.
+        */}
+        <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <Reveal className="theme-dark flex flex-col rounded-lg bg-background p-6 text-foreground sm:p-10">
+            <p className="label-caps mb-4">{t.receiveEyebrow}</p>
+            <h3 className="display-section mb-4 text-[28px] text-foreground sm:text-[36px]">{t.receiveTitle}</h3>
+            <p className="max-w-reading text-body text-text-secondary">{t.receiveBody}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {t.receivePoints.map((point) => (
+                <li key={point} className="inline-flex rounded-full border border-border px-3 py-1 text-caption text-text-secondary">
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={100} className="glass-card flex flex-col justify-between gap-6 p-6 sm:p-10">
+            <p className="label-caps">{t.partner}</p>
+            <img
+              src="/partners/ramon-y-cajal.png"
+              alt="Ramón y Cajal Abogados"
+              width={720}
+              height={600}
+              loading="lazy"
+              className="h-24 w-auto self-start opacity-85 sm:h-28"
+            />
+            <p className="text-body text-text-secondary">{t.partnerBody}</p>
           </Reveal>
         </div>
       </div>

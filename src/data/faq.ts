@@ -100,7 +100,7 @@ export const faqItems: Localized<AccordionItem[]> = {
     {
       id: "faq-capital",
       question: "¿Cuánto capital puede levantar un negocio?",
-      answer: `Una emisión típica está entre 2,5 y 7,5${NB}M€. El importe lo deciden sobre todo las finanzas de tu negocio, más que el tamaño de tu comunidad. El simulador de esta página te da una primera estimación.`,
+      answer: `Desde unos 100.000${NB}€, para una marca que quiere socios entre sus clientes, hasta varios millones para financiar un proyecto. El importe lo deciden sobre todo las finanzas de tu negocio. En Planes puedes calcular lo que te costaría emitir.`,
     },
     {
       id: "faq-quien-responde",
@@ -120,7 +120,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-coste-plazo",
       question: "¿Cuánto cuesta y cuánto tiempo lleva?",
       answer:
-        "De la estructuración a la emisión activa pasan entre 8 y 12 semanas. El coste tiene dos partes. Una son los costes de terceros (abogados, notaría, validación regulatoria y registro), que se pagan antes de captar. La otra es la comisión de Ownex, que solo se cobra al cerrar la ronda. El simulador te da una estimación con tus números.",
+        "De la estructuración a la emisión activa pasan entre 8 y 12 semanas. El coste tiene dos partes: una cuota fija de Ownex según el tamaño de tu emisión, sin porcentajes sobre lo que captas, y los honorarios de terceros (despacho, entidad autorizada, registro y notaría), que se repercuten a coste. Después, un plan anual a tu medida. En Planes tienes los precios y una calculadora.",
     },
   ],
   en: [
@@ -151,7 +151,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-capital",
       question: "How much capital can a business raise?",
       answer:
-        "A typical issuance is between €2.5M and €7.5M. The amount is decided mostly by your business's finances, more than by the size of your community. The simulator on this page gives you a first estimate.",
+        "From around €100,000, for a brand that wants shareholders among its customers, up to several million to fund a project. The amount is decided mostly by your business's finances. In Plans you can work out what issuing would cost you.",
     },
     {
       id: "faq-quien-responde",
@@ -171,7 +171,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-coste-plazo",
       question: "How much does it cost and how long does it take?",
       answer:
-        "It takes 8 to 12 weeks from structuring to a live issuance. The cost has two parts. One is third-party costs (lawyers, notary, regulatory validation and the register), paid before anything is raised. The other is Ownex's fee, charged only when the round closes. The simulator gives you an estimate with your own numbers.",
+        "It takes 8 to 12 weeks from structuring to a live issuance. The cost has two parts: a fixed Ownex fee based on the size of your issuance, with no percentage of what you raise, and third-party fees (law firm, authorised firm, registry and notary), passed on at cost. After that, an annual plan that suits you. Plans has the prices and a calculator.",
     },
   ],
 };

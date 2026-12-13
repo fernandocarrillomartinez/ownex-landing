@@ -4,8 +4,8 @@ import { track } from "../lib/analytics";
 import { useCopy } from "../i18n/locale";
 
 const COPY = {
-  es: { reassurance: "Sin compromiso", cta: "Agendar una llamada" },
-  en: { reassurance: "No commitment", cta: "Book a call" },
+  es: { reassurance: "Sin compromiso", cta: "Solicitar información" },
+  en: { reassurance: "No commitment", cta: "Request information" },
 };
 
 /**
