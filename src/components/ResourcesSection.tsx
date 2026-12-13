@@ -7,14 +7,14 @@ import { useCopy } from "../i18n/locale";
 const COPY = {
   es: {
     eyebrow: "Recursos",
-    title: "Guías para preparar una ronda con tus clientes.",
+    title: "Guías para preparar una emisión.",
     body: "La estructura societaria, lo que exige la ley española y cómo se opera una emisión con cientos de inversores.",
     read: "Leer el artículo",
     all: `Ver los ${TOTAL_RECURSOS.es} recursos publicados`,
   },
   en: {
     eyebrow: "Resources",
-    title: "Guides for preparing a round with your customers.",
+    title: "Guides for preparing an issuance.",
     body: "The corporate structure, what Spanish law requires and how an issuance is run with hundreds of investors.",
     read: "Read the article",
     /* El hub ingles publica menos articulos que el espanol; ver `data/articulos.ts`. */

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Info, Landmark, Repeat, Share2, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, Banknote, Info, Layers, PieChart } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { GrowthCurve } from "./GrowthCurve";
@@ -56,93 +56,41 @@ import { useCopy, type Localized } from "../i18n/locale";
   puntos) porque esa forma es lo que hace que las tres se lean como un juego y no como
   tres parrafos: el ingles traduce la frase, no la estructura.
 */
+/*
+  TIPOS DE INSTRUMENTO - WEB NUEVA, 13/12/2026 (peticion de Fernando). Sustituyen
+  a "financiacion / fidelizacion / crecimiento": que se entienda de un vistazo que
+  hay varias formas de emitir. Antes vivia aqui la redaccion de Jaime del 31/08.
+*/
 const valuePropsCopy: Localized<{ label: string; title: string; desc: string }[]> = {
   es: [
-  {
-    label: "Financiación",
-    title: "Financia tu crecimiento con tu comunidad",
-    /*
-      REDACCION DE JAIME - 31/08/2026. Decia "Tus clientes entran como accionistas
-      minoritarios, en una sola linea." La version nueva dice ademas COMO: a traves
-      de Ownex, que entra en el cap table como un solo inversor. Ese "como" es la
-      objecion que un fundador pone antes que ninguna otra al oir "mis clientes de
-      accionistas", asi que contestarla aqui vale mas que la brevedad.
-
-      "unico inversor", con tilde y sin la doble c del mensaje original.
-    */
-    desc: "Tus clientes invierten en tu negocio y tú no cedes el control.",
-  },
-  {
-    label: "Fidelización",
-    title: "Aumenta la retención de clientes",
-    /*
-      REDACCION DE JAIME - 31/08/2026. Decia "El propietario gasta mas, se queda mas
-      y sube tu LTV." La version nueva nombra la CAUSA antes que los efectos: el
-      sentimiento de pertenencia es el mecanismo, y gastar mas, fidelizarse y subir
-      el LTV son sus tres consecuencias. Dicho asi la ficha explica por que pasa, no
-      solo que pasa.
-
-      Minuscula despues de los dos puntos ("gasta"), que es lo que manda la
-      ortografia espanola cuando lo que sigue no es cita ni enunciado independiente.
-      Es ademas como ya estaba escrita la ficha de al lado ("Cada accionista refiere:
-      tu comunidad crece...").
-    */
-    desc: "Quien es propietario gasta más, repite más y aumenta su LTV.",
-  },
-  {
-    label: "Crecimiento",
-    title: "Expande tu negocio orgánicamente",
-    /*
-      REDACCION DE JAIME - 31/08/2026. Decia "Cada accionista refiere: tu comunidad
-      crece y tu CAC baja." La version nueva nombra el PAPEL antes que el efecto
-      (embajador de la marca), igual que la ficha de fidelizacion nombra el
-      mecanismo antes que sus consecuencias. Las tres fichas quedan asi con la misma
-      forma: causa, dos puntos, efecto.
-
-      "CAC" en versales, no "CaC": es como ya estaba escrito aqui y como lo escribe
-      el resto del repositorio.
-    */
-    desc: "Cada inversor recomienda tu negocio a sus contactos y tu CAC baja.",
-  },
+    { label: "Acciones", title: "Socios con derechos económicos", desc: "Participaciones de tu sociedad a través de un vehículo, con el control en tus manos." },
+    { label: "Deuda", title: "Financiación sin ceder capital", desc: "Préstamos u obligaciones con una rentabilidad fija para el inversor." },
+    { label: "Instrumentos híbridos", title: "Estructuras a medida", desc: "Convertibles y préstamos participativos, según tu caso." },
   ],
   en: [
-    {
-      label: "Financing",
-      title: "Fund your growth with your community",
-      desc: "Your customers invest in your business and you keep control.",
-    },
-    {
-      label: "Loyalty",
-      title: "Increase customer retention",
-      desc: "An owner spends more, comes back more often and their LTV grows.",
-    },
-    {
-      label: "Growth",
-      title: "Grow your business organically",
-      desc: "Every investor recommends your business to their contacts and your CAC comes down.",
-    },
+    { label: "Equity", title: "Shareholders with economic rights", desc: "Shares in your company through a vehicle, with control staying in your hands." },
+    { label: "Debt", title: "Funding without giving up equity", desc: "Loans or bonds with a fixed return for the investor." },
+    { label: "Hybrid instruments", title: "Tailored structures", desc: "Convertibles and participating loans, depending on your case." },
   ],
 };
 
 /* Los iconos no son copy: van por posicion, los mismos en los dos idiomas. */
-const valuePropIcons = [Landmark, Repeat, Share2];
+const valuePropIcons = [PieChart, Banknote, Layers];
 
 const COPY = {
   es: {
-    eyebrow: "Infraestructura para negocios en crecimiento",
+    eyebrow: "Levanta capital de miles de inversores",
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
     titleAccent: "accionistas.",
-    lede: "Permite que tus clientes inviertan en tu marca. Ownex pone la plataforma y te acompaña en todo el proceso legal.",
+    lede: "Abre el capital de tu empresa a tu comunidad y a tus inversores. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
     primary: "Solicitar información",
     secondary: "Ver cómo funciona",
-    trustLabel: "Por qué es seguro",
-    trust: ["Legal y regulado por la Ley 6/2023", "Entidad autorizada por la CNMV en cada emisión", "Validación jurídica de Ramón y Cajal Abogados"],
-    cards: "Qué gana tu negocio",
+    cards: "Cómo puedes emitir",
     disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
   },
   en: {
-    eyebrow: "Infrastructure for growing businesses",
+    eyebrow: "Raise capital from thousands of investors",
     titleTop: "Turn your community",
     titleIn: "into ",
     titleAccent: "shareholders.",
@@ -152,12 +100,10 @@ const COPY = {
       en el mismo orden: son el motivo por el que Jaime devolvio esta redaccion el
       29/08, y sin ellas la linea mejora de ritmo y pierde el argumento.
     */
-    lede: "Let your customers invest in your brand. Ownex provides the platform and guides you through the whole legal process.",
+    lede: "Open your company's capital to your community and your investors. Ownex provides the platform and coordinates the process from start to finish.",
     primary: "Request information",
     secondary: "See how it works",
-    trustLabel: "Why it is safe",
-    trust: ["Legal and regulated under Law 6/2023", "A CNMV-authorised firm in every issuance", "Legal review by Ramón y Cajal Abogados"],
-    cards: "What your business gains",
+    cards: "How you can issue",
     disclaimer: "Ownex does not provide financial services or investment services.",
   },
 };
@@ -383,23 +329,6 @@ export function HeroSection() {
               </ButtonLink>
             </div>
 
-            {/*
-              FILA DE CONFIANZA - WEB NUEVA, 10/12/2026. La seguridad se dice en
-              cada capitulo, y en el primero se dice aqui: tres hechos cortos
-              justo despues de los botones. El detalle vive en el capitulo 03.
-            */}
-            <ul
-              aria-label={t.trustLabel}
-              className="hero-in mt-6 flex flex-col gap-2 text-label text-text-secondary sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-x-6"
-              style={{ "--seq": "180ms" } as React.CSSProperties}
-            >
-              {t.trust.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <ShieldCheck aria-hidden="true" size={15} className="shrink-0 text-accent-ink" />
-                  {item}
-                </li>
-              ))}
-            </ul>
 
             {/*
               AVISO EN LA PRIMERA PANTALLA - 06/12/2026, peticion de Jaime. El del

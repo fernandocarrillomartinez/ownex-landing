@@ -11,6 +11,11 @@
  * JavaScript, sin dependencias y prerenderizado con el resto del hero. Con
  * `prefers-reduced-motion` se pinta directamente el estado final.
  *
+ * ARREGLO 13/12/2026: en escritorio la banda era mas apaisada que el dibujo y
+ * `slice` recortaba la cima de la curva. Desde `sm` la banda toma la misma
+ * proporcion que el viewBox, asi que no se recorta nada; en movil se recorta solo
+ * por la izquierda.
+ *
  * Es una banda a todo el ancho entre la primera fila del hero y las tarjetas.
  * En movil se recorta por la izquierda (`xMaxYMid slice`) y queda el tramo que
  * mas sube. Sin eventos de puntero, para no tapar la reticula. Los puntos estan calculados sobre la propia curva bezier.
@@ -37,9 +42,9 @@ export function GrowthCurve() {
       ancho de la ventana: un hijo de 100vw dentro de la reticula ensanchaba la
       columna y provocaba scroll horizontal en movil.
     */
-    <div aria-hidden="true" className="pointer-events-none relative h-[120px] sm:h-[150px] lg:col-span-2 lg:-my-4">
+    <div aria-hidden="true" className="pointer-events-none relative h-[120px] sm:h-[calc(100vw*220/1440)] lg:col-span-2 lg:-my-4">
       <div className="growth-curve absolute inset-y-0 left-1/2 w-screen -translate-x-1/2">
-      <svg viewBox="0 -16 1440 196" preserveAspectRatio="xMaxYMid slice" className="h-full w-full">
+      <svg viewBox="0 -36 1440 220" preserveAspectRatio="xMaxYMid slice" className="h-full w-full">
         <defs>
           <linearGradient id="gc-area" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="rgb(var(--c-accent))" stopOpacity="0.16" />

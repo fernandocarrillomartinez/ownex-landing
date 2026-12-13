@@ -151,7 +151,7 @@ const COPY = {
     titleB: "y para quien quiere financiarse.",
     profile: "Perfil",
     funds: "La ronda financia",
-    community: "La comunidad recibe",
+    community: "El inversor recibe",
     exampleLabel: "Ronda de ejemplo",
     exampleNote: "Ejemplo ilustrativo",
     investors: "Inversores",
@@ -166,7 +166,7 @@ const COPY = {
     titleB: "and for those who want funding.",
     profile: "Profile",
     funds: "The round funds",
-    community: "The community receives",
+    community: "The investor receives",
     exampleLabel: "Example round",
     exampleNote: "Illustrative example",
     investors: "Investors",
@@ -195,7 +195,7 @@ export function ExamplesSection() {
     <section
       id="examples"
       aria-labelledby="examples-title"
-      className="section-padding bg-background theme-light"
+      className="section-padding bg-background theme-light-alt"
     >
       <div className="shell">
         <div className="mb-8 max-w-[800px] sm:mb-12">

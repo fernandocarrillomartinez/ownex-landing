@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState, type ChangeEvent } from "react";
-import { CalendarDays, Check, FileText, Gift, Mail, Percent, RotateCcw, Ticket, Upload, Zap } from "lucide-react";
+import { CalendarDays, Check, FileText, Gift, Mail, Percent, RotateCcw, Ticket, Upload, Zap, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
@@ -21,11 +21,12 @@ import { useCopy } from "../i18n/locale";
  * cambiarlo o al desmontar. No hay subida, ni analitica con el nombre escrito.
  */
 
-type BenefitId = "discount" | "early" | "event" | "product";
+type BenefitId = "discount" | "early" | "shipping" | "event" | "product";
 
 const BENEFIT_ICONS: Record<BenefitId, LucideIcon> = {
   discount: Percent,
   early: Zap,
+  shipping: Truck,
   event: Ticket,
   product: Gift,
 };
@@ -36,7 +37,7 @@ const COPY = {
   es: {
     eyebrow: "Tu portal",
     title: "Tu marca. Tus socios. Tu portal.",
-    body: "Así verían tus clientes su portal de socio. Escribe tu marca, elige tu color y prueba.",
+    body: "Así verían tus inversores su portal. Escribe tu marca, elige tu color y prueba.",
     nameLabel: "Nombre de tu marca",
     namePlaceholder: "Tu marca",
     defaultName: "Tu marca",
@@ -50,12 +51,14 @@ const COPY = {
     benefits: {
       discount: "Descuento permanente",
       early: "Acceso anticipado",
+      shipping: "Envío prioritario",
       event: "Evento anual de socios",
       product: "Edición exclusiva",
     } as Record<BenefitId, string>,
     benefitsDetail: {
       discount: "15\u00A0% en todas tus compras",
       early: "48 h antes que nadie",
+      shipping: "Tus pedidos, los primeros",
       event: "Invitación personal",
       product: "Solo para socios",
     } as Record<BenefitId, string>,
@@ -66,11 +69,11 @@ const COPY = {
     navHome: "Inicio",
     navBenefits: "Ventajas",
     navDocs: "Documentos",
-    greeting: "Hola, Laura",
-    memberOf: (brand: string) => `Eres socia de ${brand}.`,
-    tier: "Socia fundadora",
+    greeting: "Hola, Daniel",
+    memberOf: (brand: string) => `Eres socio de ${brand}.`,
+    tier: "Socio",
     myShares: "Mis acciones",
-    sharesValue: "150",
+    sharesValue: "40",
     sharesNote: "Registradas a tu nombre",
     meeting: "Próxima junta",
     meetingValue: "Convocatoria disponible",
@@ -84,7 +87,7 @@ const COPY = {
   en: {
     eyebrow: "Your portal",
     title: "Your brand. Your members. Your portal.",
-    body: "This is how your customers would see their member portal. Type your brand, pick your colour and try it.",
+    body: "This is how your investors would see their portal. Type your brand, pick your colour and try it.",
     nameLabel: "Your brand name",
     namePlaceholder: "Your brand",
     defaultName: "Your brand",
@@ -98,12 +101,14 @@ const COPY = {
     benefits: {
       discount: "Permanent discount",
       early: "Early access",
+      shipping: "Priority shipping",
       event: "Annual members' event",
       product: "Exclusive edition",
     } as Record<BenefitId, string>,
     benefitsDetail: {
       discount: "15% on every purchase",
       early: "48 h before anyone else",
+      shipping: "Your orders go first",
       event: "Personal invitation",
       product: "Members only",
     } as Record<BenefitId, string>,
@@ -113,11 +118,11 @@ const COPY = {
     navHome: "Home",
     navBenefits: "Benefits",
     navDocs: "Documents",
-    greeting: "Hi, Laura",
+    greeting: "Hi, Daniel",
     memberOf: (brand: string) => `You are a member of ${brand}.`,
-    tier: "Founding member",
+    tier: "Shareholder",
     myShares: "My shares",
-    sharesValue: "150",
+    sharesValue: "40",
     sharesNote: "Recorded in your name",
     meeting: "Next meeting",
     meetingValue: "Notice available",
@@ -130,9 +135,9 @@ const COPY = {
   },
 };
 
-const BENEFIT_ORDER: BenefitId[] = ["discount", "early", "event", "product"];
+const BENEFIT_ORDER: BenefitId[] = ["discount", "early", "shipping", "event", "product"];
 const DEFAULT_COLOR = "#047857";
-const DEFAULT_BENEFITS: BenefitId[] = ["discount", "early", "event"];
+const DEFAULT_BENEFITS: BenefitId[] = ["discount", "early", "shipping"];
 
 /** Tinta legible sobre el color elegido: blanco o casi negro segun su luminancia. */
 function inkOn(hex: string): string {
@@ -198,7 +203,7 @@ export function PortalBuilder() {
   const isCustom = !SWATCHES.includes(color.toUpperCase()) && color.toUpperCase() !== DEFAULT_COLOR;
 
   return (
-    <section id="portal" aria-labelledby="portal-title" className="section-padding bg-background theme-light-alt">
+    <section id="portal" aria-labelledby="portal-title" className="section-padding bg-background theme-light">
       <div className="shell">
         <div className="mx-auto mb-10 max-w-[760px] text-center sm:mb-14">
           <Reveal as="p" className="label-caps mb-4 sm:mb-5">

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Minus, Scale, ScrollText, Store, Users } from "lucide-react";
+import { BadgeCheck, Banknote, Building2, Fingerprint, Landmark, Scale, ScrollText, Store, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
@@ -37,14 +37,38 @@ const LAYOUT: Record<NodeId, { x: number; y: number; icon: LucideIcon }> = {
   payments: { x: 77, y: 76, icon: Banknote },
 };
 
+/* Posiciones del esquema en movil: circulo de radio 37 alrededor del centro. */
+const RADIAL: Record<NodeId, { x: number; y: number }> = {
+  ownex: { x: 50, y: 50 },
+  community: { x: 87, y: 50 },
+  payments: { x: 76, y: 76 },
+  kyc: { x: 50, y: 87 },
+  notary: { x: 24, y: 76 },
+  brand: { x: 13, y: 50 },
+  law: { x: 24, y: 24 },
+  esi: { x: 50, y: 13 },
+  erir: { x: 76, y: 24 },
+};
+
 const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc", "payments", "community"];
 
 const COPY = {
   es: {
     eyebrow: "Cómo funciona",
     title: "Tu primera ronda con tu comunidad, en una sola plataforma.",
-    body: "Ownex permite que tu marca abra una ronda a sus clientes y seguidores: aportamos la tecnología y coordinamos a cada parte. Cada función regulada la presta una entidad autorizada, y el dinero nunca pasa por nosotros.",
+    body: "Ownex aporta la tecnología y coordina a cada parte de la emisión. Cada función regulada la presta una entidad autorizada, y los fondos nunca pasan por Ownex.",
     hint: "Pulsa cada pieza para ver su papel.",
+    mobileLabels: {
+      ownex: "Ownex",
+      brand: "Tu empresa",
+      community: "Inversores",
+      law: "Despacho",
+      esi: "Entidad autorizada",
+      erir: "Registro",
+      notary: "Notaría",
+      kyc: "Identidad",
+      payments: "Pagos",
+    } as Record<NodeId, string>,
     legendCoord: "Coordinación Ownex",
     legendMoney: "Recorrido del dinero",
     doesLabel: "Qué hace",
@@ -135,8 +159,19 @@ const COPY = {
   en: {
     eyebrow: "How it works",
     title: "Your first round with your community, on one platform.",
-    body: "Ownex lets your brand open a round to its customers and followers: we provide the technology and coordinate every party. Every regulated function is carried out by an authorised entity, and the money never goes through us.",
+    body: "Ownex provides the technology and coordinates every party in the issuance. Every regulated function is carried out by an authorised entity, and funds never pass through Ownex.",
     hint: "Tap each piece to see its role.",
+    mobileLabels: {
+      ownex: "Ownex",
+      brand: "Your company",
+      community: "Investors",
+      law: "Law firm",
+      esi: "Authorised firm",
+      erir: "Registry",
+      notary: "Notary",
+      kyc: "Identity",
+      payments: "Payments",
+    } as Record<NodeId, string>,
     legendCoord: "Ownex coordination",
     legendMoney: "Flow of money",
     doesLabel: "What it does",
@@ -337,28 +372,73 @@ export function EcosystemSection() {
             </div>
           </div>
 
-          {/* ── Movil: lista de piezas ── */}
-          <ul className="grid grid-cols-2 gap-2 md:hidden">
+          {/*
+            ── Movil: el mismo esquema, en radial ── (13/12/2026, peticion de
+            Fernando: el esquema es lo mas ilustrativo y tiene que verse tambien en
+            el telefono). Ocho piezas en circulo alrededor de Ownex, con icono y
+            rotulo corto; el detalle de la pieza pulsada sale en el panel de abajo.
+          */}
+          <div className="relative mx-auto aspect-square w-full max-w-[420px] rounded-xl bg-mockup-raised/60 md:hidden">
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
+              {COORD_LINES.map((id) => {
+                const n = RADIAL[id];
+                const on = selected === id || selected === "ownex";
+                return (
+                  <line
+                    key={id}
+                    x1={50}
+                    y1={50}
+                    x2={n.x}
+                    y2={n.y}
+                    vectorEffect="non-scaling-stroke"
+                    className="transition-[stroke] duration-300"
+                    stroke={on ? "rgb(14 15 12 / 40%)" : "rgb(14 15 12 / 0.12)"}
+                    strokeWidth={on ? 1.5 : 1}
+                  />
+                );
+              })}
+              <path
+                d={`M ${RADIAL.community.x} ${RADIAL.community.y} Q 95 72 ${RADIAL.payments.x} ${RADIAL.payments.y} Q 45 104 ${RADIAL.brand.x} ${RADIAL.brand.y}`}
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                strokeWidth={2}
+                strokeDasharray="5 5"
+                className="eco-money stroke-emerald-400"
+              />
+            </svg>
             {ORDER.map((id) => {
+              const pos = RADIAL[id];
               const Icon = LAYOUT[id].icon;
               const on = selected === id;
+              const isCenter = id === "ownex";
               return (
-                <li key={id} className={id === "ownex" ? "col-span-2" : undefined}>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(id)}
-                    aria-pressed={on}
-                    className={`flex min-h-touch w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-label transition-colors ${
-                      on ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground"
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setSelected(id)}
+                  aria-pressed={on}
+                  aria-label={t.nodes[id].name}
+                  className="absolute flex w-[76px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1"
+                  style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                >
+                  <span
+                    className={`flex items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-300 ${
+                      isCenter ? "h-16 w-16" : "h-11 w-11"
+                    } ${
+                      on
+                        ? "scale-110 border-foreground bg-foreground text-background"
+                        : isCenter
+                          ? "border-emerald-400 bg-background text-foreground"
+                          : "border-border bg-background text-foreground"
                     }`}
                   >
-                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                    {t.nodes[id].name}
-                  </button>
-                </li>
+                    <Icon aria-hidden="true" className={isCenter ? "h-6 w-6" : "h-[18px] w-[18px]"} strokeWidth={1.75} />
+                  </span>
+                  <span className="text-center text-[11px] font-medium leading-tight text-foreground">{t.mobileLabels[id]}</span>
+                </button>
               );
             })}
-          </ul>
+          </div>
 
           {/* ── Panel de detalle ── */}
           <div className="glass-card flex flex-col p-6" aria-live="polite">
@@ -382,39 +462,6 @@ export function EcosystemSection() {
           </div>
         </Reveal>
 
-        {/* ── Qué hacemos / Qué no hacemos ── */}
-        <div className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2 md:gap-6">
-          <Reveal className="glass-card p-6 sm:p-8">
-            <h3 className="mb-5 text-title text-foreground">{t.doTitle}</h3>
-            <ul className="space-y-3">
-              {t.dos.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-body text-text-secondary">
-                  <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-on-accent-soft">
-                    <Check aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={80} className="glass-card p-6 sm:p-8">
-            <h3 className="mb-5 text-title text-foreground">{t.dontTitle}</h3>
-            <ul className="space-y-3">
-              {t.donts.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-body text-text-secondary">
-                  <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border text-text-tertiary">
-                    <Minus aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-
-        <p className="mt-8 text-center text-caption text-text-tertiary">
-          {t.normsLabel}: {t.norms.join(" · ")}
-        </p>
       </div>
     </section>
   );

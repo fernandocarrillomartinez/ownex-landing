@@ -21,10 +21,10 @@ const ICONS: LucideIcon[] = [Landmark, BadgeCheck, ScrollText, Scale];
 
 const COPY = {
   es: {
-    eyebrow: "Legal desde el primer día",
-    title: "Es legal. Está regulado.",
-    titleMuted: "Y te acompañamos en cada paso.",
-    lede: "Desde 2023, la ley española permite que tu empresa emita participaciones digitales para su comunidad. Ownex coordina contigo todo el proceso legal, de la estructura a la inscripción.",
+    eyebrow: "Infraestructura regulada",
+    title: "Un marco legal consolidado.",
+    titleMuted: "Un proceso coordinado de principio a fin.",
+    lede: "Desde 2023, la ley española permite realizar emisiones en tecnología de registro distribuido para alcanzar a miles de inversores con plena validez legal.",
     items: [
       { title: "Ley 6/2023", body: "La Ley de los Mercados de Valores reconoce las participaciones digitales como valores de pleno derecho." },
       { title: "Entidad autorizada", body: "Una empresa de servicios de inversión autorizada y supervisada por la CNMV interviene en cada emisión." },
@@ -36,10 +36,10 @@ const COPY = {
     link: "Cómo funciona la estructura jurídica",
   },
   en: {
-    eyebrow: "Legal from day one",
-    title: "It's legal. It's regulated.",
-    titleMuted: "And we guide you every step of the way.",
-    lede: "Since 2023, Spanish law has allowed your company to issue digital shares to its community. Ownex coordinates the whole legal process with you, from the structure to the registration.",
+    eyebrow: "Regulated infrastructure",
+    title: "An established legal framework.",
+    titleMuted: "A process coordinated from start to finish.",
+    lede: "Since 2023, Spanish law has allowed issuances on distributed ledger technology that reach thousands of investors with full legal validity.",
     items: [
       { title: "Law 6/2023", body: "Spain's Securities Markets Law recognises digital shares as fully-fledged securities." },
       { title: "Authorised firm", body: "An investment firm authorised and supervised by the CNMV takes part in every issuance." },
@@ -88,16 +88,16 @@ export function LegalStrip() {
           </div>
 
           <div className="flex flex-col">
-            <ul className="stagger-children grid gap-3 sm:grid-cols-2">
+            <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3">
               {t.items.map((item, i) => {
                 const Icon = ICONS[i];
                 return (
-                  <Reveal as="li" key={item.title} delay={100 + i * 70} className="glass-card glass-card-hover flex flex-col p-5 sm:p-6">
-                    <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-md bg-accent-soft">
+                  <Reveal as="li" key={item.title} delay={100 + i * 70} className="glass-card glass-card-hover flex flex-col p-4 sm:p-6">
+                    <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-md bg-accent-soft sm:mb-5 sm:h-10 sm:w-10">
                       <Icon aria-hidden="true" size={19} className="text-on-accent-soft" />
                     </span>
-                    <h3 className="mb-2 text-title text-foreground">{item.title}</h3>
-                    <p className="text-body text-text-secondary">{item.body}</p>
+                    <h3 className="mb-1 text-label text-foreground sm:mb-2 sm:text-title">{item.title}</h3>
+                    <p className="text-caption text-text-secondary sm:text-body">{item.body}</p>
                   </Reveal>
                 );
               })}

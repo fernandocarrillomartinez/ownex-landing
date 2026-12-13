@@ -569,7 +569,7 @@
     tiene que hacer: el separador de verdad es el cambio de lienzo (§8.1), no el aire.
   */
   .section-padding {
-    @apply py-12 sm:py-16 md:py-24 lg:py-32;
+    @apply py-10 sm:py-14 md:py-20 lg:py-24; /* 13/12/2026: un escalon menos en todo, peticion de Fernando */
   }
 
   /*
@@ -2451,4 +2451,23 @@ html:not(.js) .surface-panel + .surface-panel {
 }
 @media (prefers-reduced-motion: reduce) {
   .request-dialog[open] { animation: none; }
+}
+
+/* Fases del proceso en movil (ver `MobilePhases` en ProcessScroll.tsx). */
+.phase-fill {
+  animation: phase-fill 4.5s linear forwards;
+}
+@keyframes phase-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.phase-swap {
+  animation: phase-swap 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes phase-swap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phase-fill, .phase-swap { animation: none; }
 }

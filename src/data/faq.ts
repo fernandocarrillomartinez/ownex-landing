@@ -84,10 +84,11 @@ export const faqItems: Localized<AccordionItem[]> = {
     },
     {
       id: "faq-equity",
-      question: "¿Qué reciben exactamente los clientes? ¿Equity o deuda?",
+      question: "¿Qué reciben exactamente los inversores? ¿Acciones, deuda o híbridos?",
       answer: [
         "En equity, participan en el capital a través de un vehículo que agrupa a todos en una sola línea de tu cap table. La dilución depende del tamaño de la ronda y de la valoración.",
         "En deuda, prestan a tu negocio a cambio de un cupón y de la devolución del principal al vencimiento. No hay dilución y es una forma de empezar cuando la caja lo permite.",
+        "Los instrumentos híbridos, como los convertibles o los préstamos participativos, combinan ambos y se diseñan según cada caso.",
         "En esta web «accionista» se usa como término divulgativo. La posición jurídica exacta depende de la forma societaria del vehículo.",
       ],
     },
@@ -95,7 +96,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-marcas",
       question: "¿Para qué tipo de negocios está diseñado?",
       answer:
-        "Para negocios de consumo con clientes recurrentes, ingresos estables y un plan de crecimiento que requiere capital. Encaja especialmente en centros deportivos y de bienestar, restauración, enseñas de franquicia, hoteles y retail de marca.",
+        "Para empresas con una comunidad o una red de inversores propia y un plan de crecimiento que requiere capital: marcas de consumo, deporte y bienestar, restauración, hoteles, moda y proyectos inmobiliarios.",
     },
     {
       id: "faq-capital",
@@ -106,7 +107,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-quien-responde",
       question: "¿Necesita el negocio licencia financiera? ¿Quién responde de qué?",
       answer: [
-        "No necesitas licencia propia. Tu sociedad emite y responde de la información que da a sus inversores.",
+        "La sociedad emite al amparo de la Ley 6/2023 y responde de la información que da a sus inversores. Las funciones reguladas las prestan entidades autorizadas.",
         "Una entidad autorizada (ESI o EAF) valida esa información y supervisa la comercialización, y la entidad del registro (ERIR) inscribe a cada titular. Ownex aporta la plataforma y coordina a todas las partes. No custodia el dinero ni lleva el registro.",
       ],
     },
@@ -134,10 +135,11 @@ export const faqItems: Localized<AccordionItem[]> = {
     },
     {
       id: "faq-equity",
-      question: "What exactly do customers receive? Equity or debt?",
+      question: "What exactly do investors receive? Equity, debt or hybrids?",
       answer: [
         "With equity, they hold a stake through a vehicle that groups everyone into a single line of your cap table. Dilution depends on the size of the round and on the valuation.",
         "With debt, they lend to your business in exchange for a coupon and repayment of the principal at maturity. There is no dilution, and it is a way to start when your cash flow allows it.",
+        "Hybrid instruments, such as convertibles or participating loans, combine both and are designed case by case.",
         "This website uses “shareholder” as a plain-language term. The exact legal position depends on the corporate form of the vehicle.",
       ],
     },
@@ -145,7 +147,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-marcas",
       question: "What kind of businesses is it designed for?",
       answer:
-        "For consumer businesses with recurring customers, stable revenue and a growth plan that calls for capital. It fits particularly well in sports and wellness centres, restaurants, franchise brands, hotels and branded retail.",
+        "For companies with a community or their own investor network and a growth plan that calls for capital: consumer brands, sport and wellness, restaurants, hotels, fashion and real estate projects.",
     },
     {
       id: "faq-capital",
@@ -157,7 +159,7 @@ export const faqItems: Localized<AccordionItem[]> = {
       id: "faq-quien-responde",
       question: "Does the business need a financial licence? Who is responsible for what?",
       answer: [
-        "You need no licence of your own. Your company issues and is responsible for the information it gives its investors.",
+        "The company issues under Law 6/2023 and is responsible for the information it gives its investors. The regulated functions are carried out by authorised entities.",
         "An authorised firm (ESI or EAF) validates that information and supervises the marketing, and the registry entity (ERIR) records each holder. Ownex provides the platform and coordinates every party. It does not hold the money and does not keep the register.",
       ],
     },

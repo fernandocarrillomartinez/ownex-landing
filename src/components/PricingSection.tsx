@@ -19,20 +19,20 @@ import { useCopy, useLocale } from "../i18n/locale";
  *   2. DESPUES DE LA EMISION. Tres planes de suscripcion anual. El intermedio es
  *      el recomendado; el basico hace de ancla.
  *
- * PRECIOS PROVISIONALES, fijados para la demo. Cambiarlos aqui: TIERS, EXTRA y
- * PLANS. Los honorarios de terceros (despacho, entidad autorizada, registro,
- * notaria) NO van en la cuota: se repercuten a coste y no se publican en este
- * repositorio (es publico, ver normas del proyecto).
+ * PRECIOS PROVISIONALES (13/12/2026; los dos primeros tramos e inversores
+ * incluidos, fijados por Fernando). Cambiarlos aqui: TIERS, EXTRA y PLANS. Solo
+ * los honorarios de la ESI y la ERIR se repercuten a coste; sus importes no se
+ * publican en este repositorio (es publico, ver normas del proyecto).
  *
  * La calculadora dice lo que CUESTA emitir. Nunca "cuanto podrias captar": eso
  * sonaria a que Ownex promete capital, y Ownex no trae inversores.
  */
 
 const TIERS = [
-  { max: 300_000, fee: 9_500, included: 150 },
-  { max: 2_000_000, fee: 24_500, included: 600 },
-  { max: 5_000_000, fee: 44_500, included: 1_500 },
-  { max: 12_000_000, fee: 74_500, included: 3_000 },
+  { max: 300_000, fee: 19_500, included: 1_000 },
+  { max: 2_000_000, fee: 28_500, included: 2_000 },
+  { max: 5_000_000, fee: 44_500, included: 4_000 },
+  { max: 12_000_000, fee: 74_500, included: 8_000 },
 ] as const;
 
 const EXTRA = 4;
@@ -49,7 +49,7 @@ const AMOUNTS = [
   2_000_000, 2_500_000, 3_000_000, 4_000_000, 5_000_000, 6_000_000, 8_000_000, 10_000_000, 12_000_000,
 ];
 const INVESTORS = [
-  10, 25, 50, 75, 100, 150, 200, 300, 400, 500, 600, 800, 1_000, 1_250, 1_500, 2_000, 2_500, 3_000, 4_000, 5_000,
+  50, 100, 250, 500, 750, 1_000, 1_250, 1_500, 2_000, 2_500, 3_000, 4_000, 5_000, 6_000, 8_000, 10_000, 12_000, 15_000,
 ];
 
 const COPY = {
@@ -70,13 +70,12 @@ const COPY = {
       "Identificación, firma y pagos de tus inversores",
       "Acompañamiento en todo el proceso legal",
     ],
-    thirdParty:
-      "Los honorarios de terceros (despacho, entidad autorizada, registro y notaría) se repercuten a coste, sin margen, con presupuesto cerrado antes de empezar.",
+    thirdParty: "Los honorarios de la ESI y la ERIR, como entidades reguladas, se repercuten a coste.",
     afterTitle: "Después de la emisión",
     afterSub: "Suscripción anual. Elige cuánto quieres delegar.",
     perYear: "/año",
-    perMonth: "Equivale a",
-    perMonthSuffix: "/mes",
+    perMonth: "/mes",
+    billedYearly: "facturado anualmente",
     recommended: "Recomendado",
     plans: {
       esencial: {
@@ -137,13 +136,12 @@ const COPY = {
       "Identity checks, signatures and payments for your investors",
       "Support throughout the legal process",
     ],
-    thirdParty:
-      "Third-party fees (law firm, authorised firm, registry and notary) are passed on at cost, with no margin, with a fixed quote before we start.",
+    thirdParty: "The fees of the ESI and the ERIR, as regulated entities, are passed on at cost.",
     afterTitle: "After the issuance",
     afterSub: "Annual subscription. Choose how much you want to delegate.",
     perYear: "/year",
-    perMonth: "That is",
-    perMonthSuffix: "/month",
+    perMonth: "/month",
+    billedYearly: "billed annually",
     recommended: "Recommended",
     plans: {
       esencial: {
@@ -193,7 +191,7 @@ export function PricingSection() {
   const t = useCopy(COPY);
   const f = FORMATS[useLocale()];
   const [amountIdx, setAmountIdx] = useState(8);
-  const [invIdx, setInvIdx] = useState(9);
+  const [invIdx, setInvIdx] = useState(5);
   const [plan, setPlan] = useState<(typeof PLANS)[number]["id"]>("profesional");
 
   const amount = AMOUNTS[amountIdx];
@@ -209,7 +207,7 @@ export function PricingSection() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section-padding bg-background theme-light">
       <div className="shell">
-        <div className="mb-10 max-w-[820px] sm:mb-14">
+        <div className="mb-8 max-w-[820px] sm:mb-12">
           <Reveal as="p" className="rule-grow label-caps mb-4 sm:mb-5">
             {t.eyebrow}
           </Reveal>
@@ -231,7 +229,7 @@ export function PricingSection() {
           <h3 className="text-headline text-foreground">{t.emissionTitle}</h3>
           <p className="hidden text-body text-text-secondary sm:block">{t.emissionSub}</p>
         </Reveal>
-        <ul className="stagger-children grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {TIERS.map((tier, i) => {
             const on = tier === calc.tier;
             return (
@@ -240,24 +238,24 @@ export function PricingSection() {
                 key={tier.max}
                 delay={i * 60}
                 className={cn(
-                  "glass-card flex flex-col p-5 transition-shadow duration-300 sm:p-6",
+                  "glass-card flex flex-col p-4 transition-shadow duration-300 sm:p-6",
                   on && "ring-2 ring-emerald-400",
                 )}
               >
                 <p className="text-micro uppercase text-text-tertiary">
                   {t.upTo} {f.compactEuros(tier.max)}
                 </p>
-                <p className="mt-3 text-[34px] font-medium leading-none tracking-[-0.03em] text-foreground tabular">
+                <p className="mt-2 text-[26px] font-medium leading-none tracking-[-0.03em] text-foreground tabular sm:mt-3 sm:text-[34px]">
                   {f.euros(tier.fee)}
                 </p>
-                <p className="mt-3 text-caption text-text-secondary">
+                <p className="mt-2 text-caption text-text-secondary sm:mt-3">
                   {f.int(tier.included)} {t.includes}
                 </p>
               </Reveal>
             );
           })}
         </ul>
-        <Reveal className="mt-4 grid gap-6 rounded-lg border border-border p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
+        <Reveal className="mt-3 grid gap-5 rounded-lg border border-border p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
           <div>
             <p className="label-caps mb-3">{t.emissionIncludes}</p>
             <ul className="grid gap-2 sm:grid-cols-2">
@@ -278,11 +276,11 @@ export function PricingSection() {
         </Reveal>
 
         {/* ── 2. Despues de la emision: tres planes ── */}
-        <Reveal className="mb-4 mt-14 flex items-baseline justify-between gap-4 sm:mt-20">
+        <Reveal className="mb-4 mt-10 flex items-baseline justify-between gap-4 sm:mt-16">
           <h3 className="text-headline text-foreground">{t.afterTitle}</h3>
           <p className="hidden text-body text-text-secondary sm:block">{t.afterSub}</p>
         </Reveal>
-        <ul className="stagger-children grid gap-4 lg:grid-cols-3">
+        <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
           {PLANS.map((p, i) => {
             const c = t.plans[p.id];
             const star = p.id === "profesional";
@@ -292,7 +290,7 @@ export function PricingSection() {
                 key={p.id}
                 delay={i * 80}
                 className={cn(
-                  "relative flex flex-col rounded-lg p-6 sm:p-8",
+                  "relative flex w-[84%] shrink-0 snap-start flex-col rounded-lg p-6 sm:w-[60%] sm:p-8 lg:w-auto lg:shrink",
                   star ? "theme-dark bg-background text-foreground" : "glass-card",
                 )}
               >
@@ -302,14 +300,14 @@ export function PricingSection() {
                   </span>
                 )}
                 <p className="text-title text-foreground">{c.name}</p>
-                <p className="mt-2 min-h-[48px] text-body text-text-secondary">{c.pitch}</p>
+                <p className="mt-2 text-body text-text-secondary lg:min-h-[48px]">{c.pitch}</p>
                 <p className="mt-6 text-[40px] font-medium leading-none tracking-[-0.03em] text-foreground tabular">
-                  {f.euros(p.year)}
-                  <span className="text-body font-normal text-text-tertiary">{t.perYear}</span>
+                  {f.euros(Math.round(p.year / 12))}
+                  <span className="text-body font-normal text-text-tertiary">{t.perMonth}</span>
                 </p>
                 <p className="mt-2 text-caption text-text-tertiary">
-                  {t.perMonth} {f.euros(Math.round(p.year / 12))}
-                  {t.perMonthSuffix}
+                  {f.euros(p.year)}
+                  {t.perYear}, {t.billedYearly}
                 </p>
                 <ul className="mt-6 flex flex-col gap-2 border-t border-border pt-6">
                   {c.features.map((feat) => (
@@ -325,7 +323,7 @@ export function PricingSection() {
         </ul>
 
         {/* ── 3. Calculadora ── */}
-        <Reveal className="mt-14 grid overflow-hidden rounded-xl border border-border sm:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+        <Reveal className="mt-10 grid overflow-hidden rounded-xl border border-border sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
           <div className="flex flex-col gap-8 p-6 sm:p-10">
             <div>
               <h3 className="text-headline text-foreground">{t.calcTitle}</h3>

@@ -27,7 +27,7 @@ const phasesCopy: Localized<Phase[]> = {
   es: [
     {
       title: "Encaje",
-      desc: "Vemos contigo si tu negocio y tu comunidad encajan con una emisión. Las condiciones las decides tú, con tu despacho y la entidad autorizada.",
+      desc: "Analizamos la viabilidad de la emisión: instrumento, estructura y base inversora. Las condiciones las fija la empresa con su despacho y la entidad autorizada.",
       result: "Diagnóstico de encaje",
     },
     {
@@ -41,20 +41,20 @@ const phasesCopy: Localized<Phase[]> = {
       result: "Emisión validada e inscrita",
     },
     {
-      title: "Tu portal, en marcha",
-      desc: "Publicamos tu portal con tu marca. Tu comunidad verifica su identidad, firma y paga desde su banco directamente a tu cuenta.",
+      title: "Lanzamiento del portal",
+      desc: "Publicamos el portal del inversor con la marca del emisor. Cada inversor verifica su identidad, firma y paga desde su banco directamente a la cuenta de la emisión.",
       result: "Portal publicado",
     },
     {
-      title: "Relación con tus socios",
-      desc: "Ventajas, comunicaciones, juntas, pagos e informes desde un solo panel, siempre con tu marca.",
-      result: "Una comunidad de socios activa",
+      title: "Gestión de los socios",
+      desc: "Ventajas, comunicaciones, juntas, pagos e informes, centralizados en un solo panel.",
+      result: "Base de socios gestionada",
     },
   ],
   en: [
     {
       title: "Fit",
-      desc: "We assess with you whether your business and your community fit an issuance. You set the terms, with your law firm and the authorised firm.",
+      desc: "We analyse the viability of the issuance: instrument, structure and investor base. The company sets the terms with its law firm and the authorised firm.",
       result: "Fit assessment",
     },
     {
@@ -68,14 +68,14 @@ const phasesCopy: Localized<Phase[]> = {
       result: "Issuance validated and recorded",
     },
     {
-      title: "Your portal, live",
-      desc: "We publish your portal under your brand. Your community verifies its identity, signs and pays from its bank straight into your account.",
+      title: "Portal launch",
+      desc: "We publish the investor portal under the issuer's brand. Each investor verifies their identity, signs and pays from their bank straight into the issuance account.",
       result: "Portal published",
     },
     {
-      title: "Member relationship",
-      desc: "Benefits, communications, meetings, payments and reports from a single panel, always under your brand.",
-      result: "An active community of members",
+      title: "Shareholder management",
+      desc: "Benefits, communications, meetings, payments and reports, centralised in a single panel.",
+      result: "A managed shareholder base",
     },
   ],
 };
@@ -83,15 +83,15 @@ const phasesCopy: Localized<Phase[]> = {
 const COPY = {
   es: {
     eyebrow: "Cómo funciona",
-    title: "De la idea a tu comunidad de socios.",
-    body: "Cinco fases. Una sola plataforma. Nosotros coordinamos; tú decides.",
+    title: "De la estructuración a la emisión.",
+    body: "Cinco fases, coordinadas en una sola plataforma.",
     timeline: "Plazo total",
     timelineValue: "8 a 12 semanas",
     resultLabel: "Al terminar",
     goTo: "Ir a la fase",
     // Maquetas
     fitTitle: "Diagnóstico de encaje",
-    fitItems: ["Necesidad real de financiación", "Una comunidad con la que contar", "Ventajas que ofrecer a tus socios", "Solidez como inversión"],
+    fitItems: ["Necesidad real de financiación", "Base inversora identificada", "Instrumento adecuado", "Solidez como inversión"],
     docsTitle: "Documentación de la emisión",
     docs: ["Acuerdo de emisión", "Estatutos del vehículo", "Documento de Oferta"],
     ready: "Listo",
@@ -117,14 +117,14 @@ const COPY = {
   },
   en: {
     eyebrow: "How it works",
-    title: "From idea to your community of members.",
-    body: "Five phases. One platform. We coordinate; you decide.",
+    title: "From structuring to issuance.",
+    body: "Five phases, coordinated on a single platform.",
     timeline: "Total time",
     timelineValue: "8 to 12 weeks",
     resultLabel: "When it ends",
     goTo: "Go to phase",
     fitTitle: "Fit assessment",
-    fitItems: ["A real need for funding", "A community to count on", "Benefits to offer your members", "Soundness as an investment"],
+    fitItems: ["A real need for funding", "An identified investor base", "The right instrument", "Soundness as an investment"],
     docsTitle: "Issuance documentation",
     docs: ["Issuance resolution", "Vehicle articles", "Offering Document"],
     ready: "Ready",
@@ -463,23 +463,69 @@ export function ProcessScroll() {
           <Reveal as="p" delay={120} className="mb-10 text-body text-text-secondary">
             {t.body}
           </Reveal>
-          <ol className="space-y-10">
-            {phases.map((phase, i) => (
-              <Reveal as="li" key={phase.title}>
-                <p className="label-caps mb-2 tabular">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mb-2 text-title text-foreground">{phase.title}</h3>
-                <p className="mb-5 text-body text-text-secondary">{phase.desc}</p>
-                <div aria-hidden="true">
-                  <StageVisual index={i} t={t} />
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          {/*
+            MOVIL COMO CARRUSEL - 13/12/2026. Antes eran cinco tarjetas apiladas con
+            su ilustracion (casi 3.000px de alto). Ahora es una sola tarjeta con
+            selector de fase que avanza sola cada pocos segundos hasta que el
+            visitante toca una fase.
+          */}
+          <MobilePhases phases={phases} t={t} />
           <p className="mt-10 text-caption text-text-tertiary">
             {t.timeline}: <span className="font-medium text-foreground">{t.timelineValue}</span>
           </p>
         </div>
       </div>
     </section>
+  );
+}
+
+
+function MobilePhases({ phases, t }: { phases: Phase[]; t: T }) {
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % phases.length), 4500);
+    return () => window.clearInterval(id);
+  }, [auto, phases.length]);
+  const phase = phases[active];
+  return (
+    <div>
+      <div role="tablist" className="mb-5 grid grid-cols-5 gap-2">
+        {phases.map((p, i) => (
+          <button
+            key={p.title}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-label={p.title}
+            onClick={() => {
+              setAuto(false);
+              setActive(i);
+            }}
+            className="flex flex-col items-start gap-2 pt-1 text-left"
+          >
+            <span className="relative h-[3px] w-full overflow-hidden rounded-full bg-border">
+              <span
+                className={`absolute inset-y-0 left-0 rounded-full bg-emerald-400 ${
+                  i < active ? "w-full" : i === active ? (auto ? "phase-fill w-full" : "w-full") : "w-0"
+                }`}
+                key={`${active}-${auto}`}
+              />
+            </span>
+            <span className={`text-micro tabular ${i === active ? "text-foreground" : "text-text-tertiary"}`}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div key={active} className="phase-swap">
+        <h3 className="mb-2 text-title text-foreground">{phase.title}</h3>
+        <p className="mb-5 min-h-[72px] text-body text-text-secondary">{phase.desc}</p>
+        <div aria-hidden="true">
+          <StageVisual index={active} t={t} />
+        </div>
+      </div>
+    </div>
   );
 }

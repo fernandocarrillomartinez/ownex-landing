@@ -30,9 +30,9 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
 const COPY = {
   es: {
     eyebrow: "Empezar",
-    titleA: "Tus clientes ya construyen tu negocio.",
-    titleB: "Hagámoslo mutuo.",
-    body: "Agenda una llamada de 30 minutos con nosotros. Evaluamos encaje, repasamos la estructura, y te damos una imagen clara de lo que una ronda con Ownex puede significar para tu negocio.",
+    titleA: "Prepara tu emisión.",
+    titleB: "Analicemos tu caso.",
+    body: "Una reunión de 30 minutos para analizar la viabilidad, el instrumento y la estructura de tu emisión.",
     reassurance: "Sin compromiso. Sin coste.",
     home: "Ownex, ir al inicio",
     sections: "Secciones del sitio",
@@ -50,9 +50,9 @@ const COPY = {
   },
   en: {
     eyebrow: "Get started",
-    titleA: "Your customers already build your business.",
-    titleB: "Let's make it mutual.",
-    body: "Book a 30-minute call with us. We assess the fit, go through the structure and give you a clear picture of what a round with Ownex can mean for your business.",
+    titleA: "Prepare your issuance.",
+    titleB: "Let's analyse your case.",
+    body: "A 30-minute meeting to analyse the viability, the instrument and the structure of your issuance.",
     reassurance: "No commitment. No cost.",
     home: "Ownex, back to the top",
     sections: "Site sections",

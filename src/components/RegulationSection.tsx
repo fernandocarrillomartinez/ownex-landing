@@ -48,12 +48,12 @@ type Guarantee = { title: string; how: string; ref: string };
 const guaranteesCopy: Localized<Guarantee[]> = {
   es: [
     {
-      title: "Emites sin licencia propia",
-      how: "Tu sociedad emite sus valores al amparo de la ley española. Las funciones reguladas las prestan entidades autorizadas, y Ownex las coordina.",
+      title: "Un marco legal específico",
+      how: "La sociedad emite sus valores al amparo de la Ley 6/2023. Cada función regulada la presta una entidad autorizada, y Ownex las coordina.",
       ref: "Ley 6/2023 (LMVSI)",
     },
     {
-      title: "Tus clientes invierten con información validada",
+      title: "Información validada para el inversor",
       how: "Una entidad autorizada, ESI o EAF, valida el Documento de Oferta antes de abrir la ronda y supervisa cómo se comercializa.",
       ref: "Ley 6/2023, art. 36",
     },
@@ -63,19 +63,19 @@ const guaranteesCopy: Localized<Guarantee[]> = {
       ref: "Ley 6/2023, arts. 8 y 14",
     },
     {
-      title: "El dinero llega directo a tu cuenta",
+      title: "Los fondos van directos a la emisión",
       how: "Cada inversor verifica su identidad y paga a la cuenta de tu emisión. Ownex no custodia fondos en ningún momento.",
       ref: "Ley 10/2010",
     },
   ],
   en: [
     {
-      title: "You issue with no licence of your own",
-      how: "Your company issues its securities under Spanish law. The regulated functions are carried out by authorised entities, and Ownex coordinates them.",
+      title: "A dedicated legal framework",
+      how: "The company issues its securities under Law 6/2023. Every regulated function is carried out by an authorised entity, and Ownex coordinates them.",
       ref: "Law 6/2023 (LMVSI)",
     },
     {
-      title: "Your customers invest with validated information",
+      title: "Validated information for investors",
       how: "An authorised firm, an ESI or an EAF, validates the Offering Document before the round opens and supervises how it is marketed.",
       ref: "Law 6/2023, art. 36",
     },
@@ -85,7 +85,7 @@ const guaranteesCopy: Localized<Guarantee[]> = {
       ref: "Law 6/2023, arts. 8 and 14",
     },
     {
-      title: "The money goes straight to your account",
+      title: "Funds go straight to the issuance",
       how: "Each investor verifies their identity and pays into your issuance account. Ownex never holds funds.",
       ref: "Law 10/2010",
     },
@@ -96,7 +96,7 @@ const COPY = {
   es: {
     eyebrow: "Estructura jurídica",
     title: "Cada emisión cumple con la normativa española de valores.",
-    body: "Emites bajo la ley española de valores, con una entidad autorizada en cada función regulada. Ownex aporta la plataforma y las coordina.",
+    body: "Quién interviene en cada emisión y bajo qué norma.",
     listLabel: "Garantías de una emisión con Ownex",
     normsLabel: "Normas aplicables",
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
@@ -110,7 +110,7 @@ const COPY = {
   en: {
     eyebrow: "Legal structure",
     title: "Every issuance complies with Spanish securities regulation.",
-    body: "You issue under Spanish securities law, with an authorised entity in every regulated function. Ownex provides the platform and coordinates them.",
+    body: "Who takes part in each issuance, and under which rule.",
     listLabel: "Guarantees of an issuance with Ownex",
     normsLabel: "Applicable rules",
     norms: ["Law 6/2023 (LMVSI)", "Royal Decree 814/2023", "Law 10/2010"],
@@ -131,7 +131,7 @@ export function RegulationSection() {
     <section
       id="regulation"
       aria-labelledby="regulation-title"
-      className="section-padding spotlight bg-background theme-light"
+      className="section-padding spotlight bg-background theme-light-alt"
     >
       <div className="shell">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -192,7 +192,7 @@ export function RegulationSection() {
           raro" sin nombrar tecnologia) y el partner juridico, el unico logo que
           se publica: la ESI y la ERIR se describen por su funcion, sin nombre.
         */}
-        <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="mt-10 sm:mt-14">
           <Reveal className="theme-dark flex flex-col rounded-lg bg-background p-6 text-foreground sm:p-10">
             <p className="label-caps mb-4">{t.receiveEyebrow}</p>
             <h3 className="display-section mb-4 text-[28px] text-foreground sm:text-[36px]">{t.receiveTitle}</h3>
@@ -204,18 +204,6 @@ export function RegulationSection() {
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={100} className="glass-card flex flex-col justify-between gap-6 p-6 sm:p-10">
-            <p className="label-caps">{t.partner}</p>
-            <img
-              src="/partners/ramon-y-cajal.png"
-              alt="Ramón y Cajal Abogados"
-              width={720}
-              height={600}
-              loading="lazy"
-              className="h-24 w-auto self-start opacity-85 sm:h-28"
-            />
-            <p className="text-body text-text-secondary">{t.partnerBody}</p>
           </Reveal>
         </div>
       </div>
