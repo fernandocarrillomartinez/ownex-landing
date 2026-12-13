@@ -39,14 +39,14 @@ const COPY = {
   es: {
     nav: "Principal",
     home: "Ownex, ir al inicio",
-    cta: "Solicitar información",
+    cta: "Contactar",
     open: "Abrir el menú",
     close: "Cerrar el menú",
   },
   en: {
     nav: "Main",
     home: "Ownex, back to the top",
-    cta: "Request information",
+    cta: "Contact us",
     open: "Open menu",
     close: "Close menu",
   },

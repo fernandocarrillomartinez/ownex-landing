@@ -4,8 +4,8 @@ import { track } from "../lib/analytics";
 import { useCopy } from "../i18n/locale";
 
 const COPY = {
-  es: { reassurance: "Sin compromiso", cta: "Solicitar información" },
-  en: { reassurance: "No commitment", cta: "Request information" },
+  es: { cta: "Contactar" },
+  en: { cta: "Contact" },
 };
 
 /**
@@ -72,37 +72,25 @@ export function MobileCtaBar() {
     };
   }, []);
 
+  /*
+    BOTON PEQUENO A UN LADO - 14/12/2026. Antes era una barra a todo el ancho con
+    un texto de reaseguro; ahora es un boton discreto abajo a la derecha, igual
+    que el de escritorio (ver `RequestModal.tsx`), para no tapar contenido.
+  */
   return (
-    <div
-      className={
-        visible
-          ? "mobile-cta-bar theme-dark js-only fixed inset-x-0 bottom-0 z-40 translate-y-0 bg-background/95 backdrop-blur-xl transition-transform duration-300 motion-reduce:transition-none md:hidden"
-          : "mobile-cta-bar theme-dark js-only pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full bg-background/95 backdrop-blur-xl transition-transform duration-300 motion-reduce:transition-none md:hidden"
-      }
+    <a
+      href="#contact"
+      data-source="mobile_fab"
+      tabIndex={visible ? undefined : -1}
       aria-hidden={!visible}
+      onClick={() => track("cta_click", { location: "mobile_bar", label: "Contactar" })}
+      style={{ bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
+      className={`js-only fixed right-4 z-40 inline-flex h-10 items-center gap-2 rounded-full bg-emerald-400 px-4 text-caption font-medium text-on-accent shadow-[0_8px_24px_-10px_rgba(4,120,87,0.6)] transition-all duration-300 active:scale-[0.98] motion-reduce:transition-none md:hidden ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      }`}
     >
-      <div className="flex items-center gap-3 px-4 py-3">
-        {/*
-          Dos palabras y en `text-caption`, no en `text-micro`: a 375px, con el
-          boton al lado, quedan unos 130px para este texto, y `text-micro` lleva
-          un tracking de 0.18em que ensancha cualquier frase hasta pasarse. La
-          version larga ("30 minutos. Sin compromiso.") se partia en dos lineas y
-          estrechaba el boton; la abreviada con tracking se truncaba a mitad. El
-          reaseguro que de verdad importa aqui son estas dos palabras.
-        */}
-        <p className="min-w-0 flex-1 truncate text-caption text-text-secondary">
-          {t.reassurance}
-        </p>
-        <a
-          href="#contact"
-          tabIndex={visible ? undefined : -1}
-          onClick={() => track("cta_click", { location: "mobile_bar", label: "Agendar una llamada" })}
-          className="inline-flex min-h-touch shrink-0 items-center justify-center gap-2 rounded-md bg-emerald-400 px-5 text-label font-medium text-on-accent shadow-[0_6px_24px_-10px_rgba(52,211,153,0.45)] active:scale-[0.99] motion-reduce:transform-none"
-        >
-          {t.cta}
-          <ArrowRight aria-hidden="true" size={16} />
-        </a>
-      </div>
-    </div>
+      {t.cta}
+      <ArrowRight aria-hidden="true" size={14} />
+    </a>
   );
 }

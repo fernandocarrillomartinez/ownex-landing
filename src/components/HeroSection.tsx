@@ -84,7 +84,7 @@ const COPY = {
     titleIn: "en ",
     titleAccent: "accionistas.",
     lede: "Abre el capital de tu empresa a tu comunidad y a tus inversores. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
-    primary: "Solicitar información",
+    primary: "Contactar",
     secondary: "Ver cómo funciona",
     cards: "Cómo puedes emitir",
     disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
@@ -101,7 +101,7 @@ const COPY = {
       29/08, y sin ellas la linea mejora de ritmo y pierde el argumento.
     */
     lede: "Open your company's capital to your community and your investors. Ownex provides the platform and coordinates the process from start to finish.",
-    primary: "Request information",
+    primary: "Contact us",
     secondary: "See how it works",
     cards: "How you can issue",
     disclaimer: "Ownex does not provide financial services or investment services.",

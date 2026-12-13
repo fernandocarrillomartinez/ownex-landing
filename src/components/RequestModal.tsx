@@ -24,15 +24,13 @@ import { useCopy } from "../i18n/locale";
 
 const COPY = {
   es: {
-    button: "Solicitar información",
+    button: "Contactar",
     title: "Cuéntanos tu proyecto.",
-    body: "Te respondemos en 24 horas laborables. Sin compromiso y sin coste.",
     close: "Cerrar",
   },
   en: {
-    button: "Request information",
+    button: "Contact",
     title: "Tell us about your project.",
-    body: "We reply within one business day. No commitment, no cost.",
     close: "Close",
   },
 };
@@ -80,12 +78,12 @@ export function RequestModal() {
         onClick={() => open("fab")}
         tabIndex={showFab ? undefined : -1}
         aria-hidden={!showFab}
-        className={`request-fab js-only fixed bottom-6 right-6 z-40 hidden min-h-touch items-center gap-2 rounded-full bg-emerald-400 px-6 text-label font-medium text-on-accent shadow-[0_10px_30px_-10px_rgba(4,120,87,0.6)] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:transition-none md:inline-flex ${
+        className={`request-fab js-only fixed bottom-6 right-6 z-40 hidden h-10 items-center gap-2 rounded-full bg-emerald-400 px-4 text-caption font-medium text-on-accent shadow-[0_8px_24px_-10px_rgba(4,120,87,0.6)] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:transition-none md:inline-flex ${
           showFab ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
         {t.button}
-        <ArrowRight aria-hidden="true" size={16} />
+        <ArrowRight aria-hidden="true" size={14} />
       </button>
 
       <dialog
@@ -102,7 +100,6 @@ export function RequestModal() {
               <h2 id="request-title" className="display-section text-[28px] text-foreground sm:text-[34px]">
                 {t.title}
               </h2>
-              <p className="mt-2 text-body text-text-secondary">{t.body}</p>
             </div>
             <button
               type="button"

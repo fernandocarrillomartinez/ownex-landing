@@ -33,7 +33,6 @@ const COPY = {
     titleA: "Prepara tu emisión.",
     titleB: "Analicemos tu caso.",
     body: "Una reunión de 30 minutos para analizar la viabilidad, el instrumento y la estructura de tu emisión.",
-    reassurance: "Sin compromiso. Sin coste.",
     home: "Ownex, ir al inicio",
     sections: "Secciones del sitio",
     legal: "Información legal",
@@ -53,7 +52,6 @@ const COPY = {
     titleA: "Prepare your issuance.",
     titleB: "Let's analyse your case.",
     body: "A 30-minute meeting to analyse the viability, the instrument and the structure of your issuance.",
-    reassurance: "No commitment. No cost.",
     home: "Ownex, back to the top",
     sections: "Site sections",
     legal: "Legal information",
@@ -123,9 +121,6 @@ export function FooterCTA() {
                 {t.body}
               </Reveal>
 
-              <Reveal as="p" delay={180} className="text-body text-text-tertiary">
-                {t.reassurance}
-              </Reveal>
 
               {/*
                 EL SEGUNDO CARRIL - 29/08/2026.
