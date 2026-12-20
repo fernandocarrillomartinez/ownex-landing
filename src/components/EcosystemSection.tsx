@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Network, Scale, ScrollText, Store, Users } from "lucide-react";
+import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Network, Scale, ShieldCheck, ScrollText, Store, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
@@ -88,6 +88,7 @@ const COPY = {
     } as Record<NodeId, string>,
     legendCoord: "Coordinación Ownex",
     legendMoney: "Recorrido del dinero",
+    noFunds: "Ownex no custodia fondos",
     doesLabel: "Qué hace",
     ruleLabel: "Marco",
     withOwnexLabel: "Con Ownex",
@@ -211,6 +212,7 @@ const COPY = {
     } as Record<NodeId, string>,
     legendCoord: "Ownex coordination",
     legendMoney: "Flow of money",
+    noFunds: "Ownex holds no funds",
     doesLabel: "What it does",
     ruleLabel: "Framework",
     withOwnexLabel: "With Ownex",
@@ -418,9 +420,19 @@ export function EcosystemSection() {
                     style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                   >
                     <Icon aria-hidden="true" className={isCenter ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
-                    <span className={`whitespace-nowrap ${isCenter ? "text-body font-semibold" : "text-label"}`}>
-                      {t.nodes[id].name}
-                    </span>
+                    {id === "payments" ? (
+                      <span className="flex flex-col leading-tight">
+                        <span className="whitespace-nowrap text-label">{t.nodes[id].name}</span>
+                        <span className={`flex items-center gap-1 whitespace-nowrap text-[11px] font-medium ${on ? "text-emerald-300" : "text-emerald-700"}`}>
+                          <ShieldCheck aria-hidden="true" size={11} strokeWidth={2.25} />
+                          {t.noFunds}
+                        </span>
+                      </span>
+                    ) : (
+                      <span className={`whitespace-nowrap ${isCenter ? "text-body font-semibold" : "text-label"}`}>
+                        {t.nodes[id].name}
+                      </span>
+                    )}
                   </button>
                 )
               );
@@ -512,6 +524,16 @@ export function EcosystemSection() {
               );
             })}
           </div>
+          <p className="-mt-3 flex items-center justify-center gap-4 text-caption text-text-tertiary md:hidden">
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="w-5 border-t-2 border-dashed border-emerald-400" />
+              {t.legendMoney}
+            </span>
+            <span className="flex items-center gap-1 font-medium text-emerald-700">
+              <ShieldCheck aria-hidden="true" size={13} strokeWidth={2.25} />
+              {t.noFunds}
+            </span>
+          </p>
 
           {/* ── Panel de detalle ──
               ENRIQUECIDO 20/12/2026 (Fernando: se veia vacio). Cabecera con el icono de
