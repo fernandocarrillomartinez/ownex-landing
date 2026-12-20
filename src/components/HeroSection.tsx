@@ -3,7 +3,7 @@ import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { GrowthCurve } from "./GrowthCurve";
 import { RotatingWord } from "./RotatingWord";
-import { HeroLiveStrip, HeroPanelMockup } from "./ProductMockups";
+import { HeroPanelMockup } from "./ProductMockups";
 import { track } from "../lib/analytics";
 import { useCopy, type Localized } from "../i18n/locale";
 
@@ -306,6 +306,18 @@ export function HeroSection() {
               {t.lede}
             </p>
 
+            {/*
+              EL PORTAL ANTES DE LOS BOTONES, SOLO EN MOVIL - 20/12/2026, peticion de
+              Fernando: que la entrada en el telefono sea mas visual. Sustituye a la
+              franja `HeroLiveStrip`, que contaba lo mismo en pequeno. Desde `lg` el
+              panel sigue en su columna de la derecha.
+            */}
+            <div
+              className="hero-in mb-7 lg:hidden"
+              style={{ "--seq": "140ms" } as React.CSSProperties}
+            >
+              <HeroPanelMockup />
+            </div>
             <div
               className="hero-in flex flex-col gap-3 sm:flex-row"
               style={{ "--seq": "160ms" } as React.CSSProperties}
@@ -442,12 +454,7 @@ export function HeroSection() {
             `hero-in` con el retardo más largo de la escalera: es lo último que
             entra porque es lo último que hay que mirar.
           */}
-          <div
-            className="hero-in lg:hidden"
-            style={{ "--seq": "240ms" } as React.CSSProperties}
-          >
-            <HeroLiveStrip />
-          </div>
+
 
           {/*
             LAS TRES TARJETAS SE DESLIZAN EN TELEFONO - 31/08/2026, a peticion de
