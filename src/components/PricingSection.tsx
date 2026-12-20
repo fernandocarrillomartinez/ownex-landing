@@ -117,13 +117,13 @@ const STANDALONE = {
     eyebrow: "Calculadora de costes de emisión",
     title: "¿Cuánto cuesta emitir con Ownex?",
     titleMuted: "Calcula el coste total de tu emisión.",
-    lede: "Indica el importe objetivo y el número de inversores previsto. Verás la cuota de Ownex y una estimación de los gastos de terceros.",
+    lede: "Indica el importe objetivo y el número de inversores previsto. Verás la cuota de Ownex, una estimación de los gastos de terceros y los planes para gestionar a tus socios después.",
   },
   en: {
     eyebrow: "Issuance cost calculator",
     title: "What does it cost to issue with Ownex?",
     titleMuted: "Work out the total cost of your issuance.",
-    lede: "Set the target amount and the expected number of investors. You will see the Ownex fee and an estimate of third-party costs.",
+    lede: "Set the target amount and the expected number of investors. You will see the Ownex fee, an estimate of third-party costs and the plans for managing your shareholders afterwards.",
   },
 };
 
@@ -395,7 +395,7 @@ function AddonTag({ label }: { label: string }) {
 /**
  * `standalone` (21/12/2026): version para la pagina suelta `/calculadora/`, que se
  * envia a prospects. Cambia la cabecera y quita los planes de despues de la
- * emision; los tramos, la calculadora y lo que incluye la cuota quedan igual.
+ * emision; desde el 21/12/2026 tambien muestra los planes recurrentes.
  */
 export function PricingSection({ standalone = false }: { standalone?: boolean } = {}) {
   const t = useCopy(COPY);
@@ -441,7 +441,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
         {/* ── 1. Emision: cuatro tramos con nombre ── */}
         <Reveal className="mb-5 max-w-[720px]">
           <h3 className="flex items-baseline gap-3 text-headline text-foreground">
-            {!standalone && <span className="text-label font-semibold text-accent-ink tabular">{t.stepOne}</span>}
+            <span className="text-label font-semibold text-accent-ink tabular">{t.stepOne}</span>
             {t.emissionTitle}
           </h3>
           <p className="mt-2 text-body text-text-secondary">{t.emissionSub}</p>
@@ -725,8 +725,6 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
           </Reveal>
         </div>
 
-        {!standalone && (
-          <>
         {/* ── 2. Despues de la emision: tres planes ── */}
         <Reveal className="mb-5 mt-12 max-w-[720px] border-t border-border pt-10 sm:mt-20 sm:pt-16">
           <h3 className="flex items-baseline gap-3 text-headline text-foreground">
@@ -863,14 +861,11 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
           </details>
         </Reveal>
 
-          </>
-        )}
-
         {/* ── Aviso legal ── */}
         <Reveal className="mt-6 rounded-lg border border-border p-5 sm:p-6">
           <p className="label-caps mb-3">{t.legalTitle}</p>
           <ul className="flex flex-col gap-2">
-            {(standalone ? t.legal.slice(0, 1) : t.legal).map((line) => (
+            {t.legal.map((line) => (
               <li key={line} className="text-caption text-text-tertiary">
                 {line}
               </li>
