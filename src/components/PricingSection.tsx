@@ -239,7 +239,7 @@ const COPY = {
     cta: "Pedir presupuesto cerrado",
     legalTitle: "Información importante",
     legal: [
-      "Precios sin IVA y orientativos. Te enviamos un presupuesto cerrado.",
+      "Precios sin IVA.",
       "No incluidos en el precio, y a abonar aparte: ESI, ERIR, notaría y Registro Mercantil (en su caso) y gastos de constitución de SPVs (en su caso). Cada entidad fija sus propios importes.",
       "Ownex no presta servicios de inversión ni garantiza el capital que se levante. Las emisiones se ejecutan con intervención de entidad autorizada (art. 36, Ley 6/2023).",
       "Las ventajas del programa de socios las define y asume cada emisor. Ownex aporta el canal. No son derechos formales de los inversores.",
@@ -354,7 +354,7 @@ const COPY = {
     cta: "Request a fixed quote",
     legalTitle: "Important information",
     legal: [
-      "Prices exclude VAT and are indicative. We send you a fixed quote.",
+      "Prices exclude VAT.",
       "Not included in the price and payable separately: ESI, ERIR, notary and Commercial Registry (where applicable) and SPV incorporation costs (where applicable). Each entity sets its own amounts.",
       "Ownex does not provide investment services and does not guarantee the capital raised. Issuances are carried out with the involvement of an authorised firm (art. 36, Law 6/2023).",
       "The perks of the shareholder programme are defined and borne by each issuer. Ownex provides the channel. They are not formal investor rights.",

@@ -29,10 +29,10 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
 
 const COPY = {
   es: {
-    eyebrow: "Empezar",
-    titleA: "Prepara tu emisión.",
+    eyebrow: "Contáctanos",
+    titleA: "Pide tu presupuesto.",
     titleB: "Analicemos tu caso.",
-    body: "Una reunión de 30 minutos para analizar la viabilidad, el instrumento y la estructura de tu emisión.",
+    body: "Déjanos tus datos y analizamos la viabilidad, el instrumento y la estructura de tu emisión. Te enviamos un presupuesto cerrado.",
     home: "Ownex, ir al inicio",
     sections: "Secciones del sitio",
     legal: "Información legal",
@@ -48,10 +48,10 @@ const COPY = {
     },
   },
   en: {
-    eyebrow: "Get started",
-    titleA: "Prepare your issuance.",
+    eyebrow: "Contact us",
+    titleA: "Request your quote.",
     titleB: "Let's analyse your case.",
-    body: "A 30-minute meeting to analyse the viability, the instrument and the structure of your issuance.",
+    body: "Leave us your details and we will analyse the viability, the instrument and the structure of your issuance. We will send you a fixed quote.",
     home: "Ownex, back to the top",
     sections: "Site sections",
     legal: "Legal information",
@@ -82,6 +82,100 @@ const COPY = {
  * oferta de valores: en Espana son obligatorios, y esta es una pagina que describe
  * operaciones sobre valores.
  */
+/**
+ * CONTACTO - 20/12/2026. Va justo despues de los planes (peticion de Fernando:
+ * quien acaba de ver precios debe poder pedir presupuesto ahi mismo). Antes vivia
+ * dentro del pie; el pie queda solo con enlaces y avisos legales.
+ */
+export function ContactSection() {
+  const t = useCopy(COPY);
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="section-padding spotlight bg-background theme-dark"
+    >
+      <div className="shell">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Reveal as="p" className="rule-grow label-caps mb-5">
+              {t.eyebrow}
+            </Reveal>
+
+            <Reveal
+              as="h2"
+              id="contact-title"
+              delay={80}
+              className="text-rise display-section mb-8 text-[32px] text-foreground sm:text-display md:text-display-lg lg:text-[64px]"
+            >
+              {t.titleA}{" "}
+              <span className="text-text-tertiary">{t.titleB}</span>
+            </Reveal>
+
+            <Reveal as="p" delay={140} className="mb-4 max-w-md text-body-lg text-text-secondary">
+              {t.body}
+            </Reveal>
+
+
+            {/*
+              EL SEGUNDO CARRIL - 29/08/2026.
+
+              Hasta ahora la pagina tenia NUEVE llamadas a la accion y ocho
+              apuntaban aqui, al mismo formulario: una llamada de 30 minutos.
+              La novena (el segundo boton del hero) lleva al simulador. O sea
+              que quien llega al cierre y todavia no quiere hablar con nadie no
+              tenia adonde ir, y esa es la mayoria: alguien que acaba de leer
+              sobre abrir su cap table a sus clientes normalmente quiere leer
+              antes de agendar nada.
+
+              La llamada SIGUE siendo la accion principal, y a proposito: son
+              8 a 12 semanas y unos costes fijos que se pagan antes de captar
+              un euro, asi que la venta necesita una conversacion, y Ownex
+              necesita cualificar (tamaño de comunidad, si esta levantando
+              ronda), cosas que una secuencia de correos hace peor y tres
+              semanas mas tarde. Esto no compite con el formulario de al lado:
+              recoge a quien ya lo ha descartado.
+
+              Y no inventa ningun entregable nuevo. El desglose YA existe y ya
+              se envia: es lo que ofrece el simulador a cambio del correo (ver
+              `CalculatorSection`, `origen: "calculadora"`). Aqui solo se dice
+              en voz alta que existe, en el punto donde hace falta. Por eso el
+              enlace lleva al simulador en vez de abrir un segundo formulario:
+              un entregable, un sitio, y el desglose sale con los numeros de
+              quien lo pide en lugar de ser un generico.
+
+              DONDE VA. Es un hijo mas de la retícula, no un bloque dentro de la
+              columna de texto, y eso resuelve el orden en los dos diseños con
+              una sola maqueta:
+
+                telefono   una columna, asi que cae DETRAS del formulario. Es
+                           el orden que toca: primero la accion principal, y la
+                           salida despues. Metido en la columna de texto se
+                           leia antes que el formulario, o sea ofreciendo la
+                           puerta de atras antes de haber pedido nada.
+                `lg`       dos columnas: el formulario ocupa la fila 1 de la
+                           derecha y esto cae en la fila 2 de la IZQUIERDA, o
+                           sea justo debajo del texto de la seccion, que es
+                           donde estaba.
+            */}
+          </div>
+
+          {/*
+            El cierre es oscuro, pero el formulario va en tarjeta clara
+            (`brand/BRAND.md` §9.1, regla 2): la seccion conserva el peso del
+            cierre y los campos conservan la usabilidad del claro, que es donde
+            un formulario se rellena sin friccion. `theme-light` basta - los
+            campos, los rotulos y el boton resuelven solos contra ese tema.
+          */}
+          <Reveal delay={150} className="theme-light">
+            <LeadForm />
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function FooterCTA() {
   const t = useCopy(COPY);
   const links = useCopy(navLinks);
@@ -95,89 +189,6 @@ export function FooterCTA() {
 
   return (
     <footer>
-      <section
-        id="contact"
-        aria-labelledby="contact-title"
-        className="section-padding spotlight bg-background theme-dark"
-      >
-        <div className="shell">
-          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <Reveal as="p" className="rule-grow label-caps mb-5">
-                {t.eyebrow}
-              </Reveal>
-
-              <Reveal
-                as="h2"
-                id="contact-title"
-                delay={80}
-                className="text-rise display-section mb-8 text-[32px] text-foreground sm:text-display md:text-display-lg lg:text-[64px]"
-              >
-                {t.titleA}{" "}
-                <span className="text-text-tertiary">{t.titleB}</span>
-              </Reveal>
-
-              <Reveal as="p" delay={140} className="mb-4 max-w-md text-body-lg text-text-secondary">
-                {t.body}
-              </Reveal>
-
-
-              {/*
-                EL SEGUNDO CARRIL - 29/08/2026.
-
-                Hasta ahora la pagina tenia NUEVE llamadas a la accion y ocho
-                apuntaban aqui, al mismo formulario: una llamada de 30 minutos.
-                La novena (el segundo boton del hero) lleva al simulador. O sea
-                que quien llega al cierre y todavia no quiere hablar con nadie no
-                tenia adonde ir, y esa es la mayoria: alguien que acaba de leer
-                sobre abrir su cap table a sus clientes normalmente quiere leer
-                antes de agendar nada.
-
-                La llamada SIGUE siendo la accion principal, y a proposito: son
-                8 a 12 semanas y unos costes fijos que se pagan antes de captar
-                un euro, asi que la venta necesita una conversacion, y Ownex
-                necesita cualificar (tamaño de comunidad, si esta levantando
-                ronda), cosas que una secuencia de correos hace peor y tres
-                semanas mas tarde. Esto no compite con el formulario de al lado:
-                recoge a quien ya lo ha descartado.
-
-                Y no inventa ningun entregable nuevo. El desglose YA existe y ya
-                se envia: es lo que ofrece el simulador a cambio del correo (ver
-                `CalculatorSection`, `origen: "calculadora"`). Aqui solo se dice
-                en voz alta que existe, en el punto donde hace falta. Por eso el
-                enlace lleva al simulador en vez de abrir un segundo formulario:
-                un entregable, un sitio, y el desglose sale con los numeros de
-                quien lo pide en lugar de ser un generico.
-
-                DONDE VA. Es un hijo mas de la retícula, no un bloque dentro de la
-                columna de texto, y eso resuelve el orden en los dos diseños con
-                una sola maqueta:
-
-                  telefono   una columna, asi que cae DETRAS del formulario. Es
-                             el orden que toca: primero la accion principal, y la
-                             salida despues. Metido en la columna de texto se
-                             leia antes que el formulario, o sea ofreciendo la
-                             puerta de atras antes de haber pedido nada.
-                  `lg`       dos columnas: el formulario ocupa la fila 1 de la
-                             derecha y esto cae en la fila 2 de la IZQUIERDA, o
-                             sea justo debajo del texto de la seccion, que es
-                             donde estaba.
-              */}
-            </div>
-
-            {/*
-              El cierre es oscuro, pero el formulario va en tarjeta clara
-              (`brand/BRAND.md` §9.1, regla 2): la seccion conserva el peso del
-              cierre y los campos conservan la usabilidad del claro, que es donde
-              un formulario se rellena sin friccion. `theme-light` basta - los
-              campos, los rotulos y el boton resuelven solos contra ese tema.
-            */}
-            <Reveal delay={150} className="theme-light">
-              <LeadForm />
-            </Reveal>
-          </div>
-        </div>
-      </section>
 
       <div className="bg-background theme-dark">
         <div className="shell py-12">

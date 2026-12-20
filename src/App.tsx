@@ -12,7 +12,7 @@ import { ExamplesSection } from "./components/ExamplesSection";
 import { PricingSection } from "./components/PricingSection";
 import { ResourcesSection } from "./components/ResourcesSection";
 import { RequestModal } from "./components/RequestModal";
-import { FooterCTA } from "./components/FooterCTA";
+import { ContactSection, FooterCTA } from "./components/FooterCTA";
 import { MobileCtaBar } from "./components/MobileCtaBar";
 import { ConsentBanner } from "./components/ConsentBanner";
 import { JsonLd } from "./components/JsonLd";
@@ -111,6 +111,7 @@ function Page() {
           <ExamplesSection />
         </div>
         <PricingSection />
+        <ContactSection />
         <div id="resources">
           <FAQSection />
           <ResourcesSection />
