@@ -1,0 +1,216 @@
+import { Check, Gift, Layers, MapPin, PieChart, Shirt, Target, Users, type LucideIcon } from "lucide-react";
+import { Reveal } from "./ui/Reveal";
+import { useCopy } from "../i18n/locale";
+
+/**
+ * OPERACIONES EN ESTUDIO - WEB NUEVA, 20/12/2026.
+ *
+ * Peticion de Fernando: una mini-seccion, justo antes de los casos ficticios,
+ * con operaciones REALES de Ownex, anonimizadas, para que se vea que hay
+ * clientes y proyectos en marcha. Es lo mas "real" de la web, asi que va en
+ * oscuro y con mas presencia que el resto.
+ *
+ * CONFIDENCIALIDAD: el repositorio es publico. Aqui no puede aparecer el nombre
+ * de ningun cliente ni dato que lo identifique; solo el sector y las cifras que
+ * Fernando ha autorizado a publicar. La fase de cada operacion la confirma el
+ * equipo; si cambia, se actualiza `phase` (0 analisis, 1 estructuracion,
+ * 2 lanzamiento).
+ */
+
+type Deal = {
+  icon: LucideIcon;
+  sector: string;
+  title: string;
+  amount: string;
+  amountLabel: string;
+  phase: number;
+  facts: { icon: LucideIcon; label: string; value: string }[];
+  perks?: string[];
+};
+
+const COPY = {
+  es: {
+    eyebrow: "Operaciones en estudio",
+    live: "En curso",
+    title: "Empresas reales, operaciones en marcha.",
+    titleMuted: "Datos anonimizados por confidencialidad.",
+    phases: ["Análisis", "Estructuración", "Lanzamiento"],
+    perksTitle: "Privilegios para sus socios",
+    deals: [
+      {
+        icon: Target,
+        sector: "Deporte · Red de centros",
+        title: "Operador de centros de pickleball",
+        amount: "6\u00a0M€",
+        amountLabel: "Importe objetivo",
+        phase: 1,
+        facts: [
+          { icon: Layers, label: "Instrumento", value: "Híbrido: remunera con un porcentaje del resultado de la compañía" },
+          { icon: MapPin, label: "Destino", value: "Apertura de nuevos centros de pickleball" },
+          { icon: Users, label: "Inversores", value: "Su comunidad de jugadores e inversores particulares" },
+        ],
+      },
+      {
+        icon: Shirt,
+        sector: "Moda · Marca con comunidad",
+        title: "Marca de moda española",
+        amount: "800.000\u00a0€",
+        amountLabel: "Importe objetivo",
+        phase: 1,
+        facts: [
+          { icon: PieChart, label: "Capital abierto", value: "3,5\u00a0% de la compañía" },
+          { icon: Users, label: "Inversores", value: "Hasta 10.000 de su comunidad" },
+          { icon: Layers, label: "Instrumento", value: "Acciones de 80\u00a0€" },
+        ],
+        perks: [
+          "10\u00a0% de descuento de por vida",
+          "Envío prioritario",
+          "Pre-acceso a colecciones 48\u00a0h antes",
+          "Acceso exclusivo al outlet",
+        ],
+      },
+    ] as Deal[],
+  },
+  en: {
+    eyebrow: "Deals in progress",
+    live: "Live",
+    title: "Real companies, deals under way.",
+    titleMuted: "Details anonymised for confidentiality.",
+    phases: ["Analysis", "Structuring", "Launch"],
+    perksTitle: "Perks for its shareholders",
+    deals: [
+      {
+        icon: Target,
+        sector: "Sport · Network of venues",
+        title: "Pickleball venue operator",
+        amount: "€6M",
+        amountLabel: "Target amount",
+        phase: 1,
+        facts: [
+          { icon: Layers, label: "Instrument", value: "Hybrid: pays a percentage of the company's profit" },
+          { icon: MapPin, label: "Use of funds", value: "Opening new pickleball venues" },
+          { icon: Users, label: "Investors", value: "Its community of players and private investors" },
+        ],
+      },
+      {
+        icon: Shirt,
+        sector: "Fashion · Community brand",
+        title: "Spanish fashion brand",
+        amount: "€800,000",
+        amountLabel: "Target amount",
+        phase: 1,
+        facts: [
+          { icon: PieChart, label: "Capital offered", value: `${(35 / 10).toFixed(1)}% of the company` },
+          { icon: Users, label: "Investors", value: "Up to 10,000 from its community" },
+          { icon: Layers, label: "Instrument", value: "Shares at €80" },
+        ],
+        perks: ["10% lifetime discount", "Priority shipping", "Collections 48 h early", "Exclusive outlet access"],
+      },
+    ] as Deal[],
+  },
+};
+
+export function LiveDeals() {
+  const t = useCopy(COPY);
+  return (
+    <section id="deals" aria-labelledby="deals-title" className="live-deals section-padding theme-dark relative overflow-hidden bg-background text-foreground">
+      <div className="shell relative">
+        <div className="mb-8 max-w-[820px] sm:mb-12">
+          <Reveal as="p" className="mb-4 flex items-center gap-3 sm:mb-5">
+            <span className="label-caps">{t.eyebrow}</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 px-3 py-[3px] text-micro uppercase" style={{ color: "#6EE7B7" }}>
+              <span className="how-live h-2 w-2 rounded-full bg-emerald-400" />
+              {t.live}
+            </span>
+          </Reveal>
+          <Reveal as="h2" id="deals-title" delay={60} className="text-rise display-section text-[28px] text-foreground sm:text-headline md:text-display">
+            {t.title} <span className="text-text-tertiary">{t.titleMuted}</span>
+          </Reveal>
+        </div>
+
+        <ul className="stagger-children grid gap-4 lg:grid-cols-2">
+          {t.deals.map((d, i) => {
+            const Icon = d.icon;
+            return (
+              <Reveal as="li" key={d.title} delay={i * 100} className="deal-card relative flex flex-col overflow-hidden rounded-xl p-6 sm:p-8">
+                <Icon aria-hidden="true" strokeWidth={1} className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 text-white/5" />
+
+                {/* Cabecera */}
+                <div className="relative flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-emerald-400 text-on-accent">
+                      <Icon aria-hidden="true" size={22} strokeWidth={1.75} />
+                    </span>
+                    <span>
+                      <span className="block text-micro uppercase text-text-tertiary">{d.sector}</span>
+                      <span className="block text-title text-foreground">{d.title}</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Importe */}
+                <div className="relative mt-6">
+                  <span className="block text-micro uppercase text-text-tertiary">{d.amountLabel}</span>
+                  <span className="mt-1 block text-[44px] font-medium leading-none tracking-[-0.035em] tabular sm:text-[56px]" style={{ color: "#6EE7B7" }}>
+                    {d.amount}
+                  </span>
+                </div>
+
+                {/* Fases */}
+                <ol className="relative mt-6 grid grid-cols-3 gap-2" aria-label={t.phases.join(", ")}>
+                  {t.phases.map((ph, k) => {
+                    const done = k < d.phase;
+                    const now = k === d.phase;
+                    return (
+                      <li key={ph} className="flex flex-col gap-2">
+                        <span className={`h-1 rounded-full ${done ? "bg-emerald-400" : now ? "deal-phase-now bg-emerald-400" : "bg-white/15"}`} />
+                        <span className={`flex items-center gap-1 text-caption ${now ? "font-medium text-foreground" : done ? "text-text-secondary" : "text-text-tertiary"}`}>
+                          {done && <Check aria-hidden="true" size={12} strokeWidth={3} style={{ color: "#6EE7B7" }} />}
+                          {now && <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />}
+                          {ph}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+
+                {/* Datos clave */}
+                <dl className="relative mt-6 flex flex-col gap-3 border-t border-white/10 pt-6">
+                  {d.facts.map((fact) => {
+                    const FIcon = fact.icon;
+                    return (
+                      <div key={fact.label} className="flex items-start gap-3">
+                        <FIcon aria-hidden="true" size={16} className="mt-[3px] shrink-0 text-text-tertiary" />
+                        <div className="min-w-0">
+                          <dt className="text-micro uppercase text-text-tertiary">{fact.label}</dt>
+                          <dd className="text-body text-foreground">{fact.value}</dd>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </dl>
+
+                {/* Privilegios */}
+                {d.perks && (
+                  <div className="relative mt-6 rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4">
+                    <p className="mb-3 flex items-center gap-2 text-micro uppercase" style={{ color: "#6EE7B7" }}>
+                      <Gift aria-hidden="true" size={14} />
+                      {t.perksTitle}
+                    </p>
+                    <ul className="flex flex-wrap gap-2">
+                      {d.perks.map((p) => (
+                        <li key={p} className="rounded-full bg-white/10 px-3 py-1 text-caption text-foreground">
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

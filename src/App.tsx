@@ -4,6 +4,7 @@ import { ScrollProgress } from "./components/ScrollProgress";
 import { HeroSection } from "./components/HeroSection";
 import { HowItWorks } from "./components/HowItWorks";
 import { BrandCases } from "./components/BrandCases";
+import { LiveDeals } from "./components/LiveDeals";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FAQSection } from "./components/FAQSection";
 import { LegalStrip } from "./components/LegalStrip";
@@ -106,6 +107,7 @@ function Page() {
           <HowItWorks />
         </div>
         <div id="platform">
+          <LiveDeals />
           <BrandCases />
         </div>
         <PricingSection />
