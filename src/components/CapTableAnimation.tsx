@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
 import { useCopy, useLocale } from "../i18n/locale";
 import { FORMATS } from "../lib/formatNumber";
 
@@ -21,7 +20,7 @@ import { FORMATS } from "../lib/formatNumber";
  *   4. Mensaje: "Tu comunidad, ahora accionista de tu empresa."
  *
  * Interaccion: pasar por una porcion o por su fila de la leyenda la resalta y
- * el centro muestra su porcentaje; "Repetir" reinicia. Arranca al entrar en
+ * el centro muestra su porcentaje. Se repite en bucle, sin boton. Arranca al entrar en
  * pantalla y se para fuera de ella. Con movimiento reducido se pinta el final.
  *
  * Todo se dibuja en un SVG con dos geometrias (horizontal desde `lg`, vertical
@@ -51,7 +50,6 @@ const COPY = {
     before: "Hoy, el capital está en pocas manos.",
     during: "Ownex abre el capital a tu comunidad…",
     after: "Tu comunidad, ahora inversores de tu empresa.",
-    replay: "Repetir",
     aria: "Animación: el capital de una empresa repartido entre fundadores, un fondo y un business angel; la comunidad entra a través de Ownex con un 20\u00a0% y los inversores pasan de 4 a más de 3.500.",
   },
   en: {
@@ -64,7 +62,6 @@ const COPY = {
     before: "Today, the capital is in a few hands.",
     during: "Ownex opens the capital to your community…",
     after: "Your community, now investors in your company.",
-    replay: "Replay",
     aria: "Animation: a company's capital split between founders, a fund and a business angel; the community joins through Ownex with 20% and investors grow from 4 to over 3,500.",
   },
 };
@@ -150,7 +147,6 @@ export function CapTableAnimation() {
   const [hover, setHover] = useState<number | null>(null);
   const hoverRef = useRef<number | null>(null);
   hoverRef.current = hover;
-  const [runId, setRunId] = useState(0);
   const stateRef = useRef({ grow: 0, sweep: 0 });
 
   const crowd = useMemo(() => {
@@ -266,7 +262,7 @@ export function CapTableAnimation() {
       cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [g, runId]);
+  }, [g]);
 
   // Resaltado al pasar por una porcion o fila: repinta con el estado actual.
   useEffect(() => {
@@ -383,14 +379,6 @@ export function CapTableAnimation() {
         </text>
       </svg>
 
-      <button
-        type="button"
-        onClick={() => setRunId((n) => n + 1)}
-        className="ml-auto mt-1 flex items-center gap-1 rounded-full px-2 py-1 text-caption text-text-tertiary hover:text-foreground lg:absolute lg:bottom-0 lg:right-0 lg:mt-0"
-      >
-        <RotateCcw aria-hidden="true" size={12} />
-        {t.replay}
-      </button>
     </div>
   );
 }
