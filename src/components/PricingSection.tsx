@@ -48,13 +48,31 @@ const TIERS = [
 
 const EXTRA = 3.5;
 
+/*
+  ESTIMACION DE TERCEROS - 20/12/2026. Lo que el emisor paga aparte, directamente
+  a cada entidad: ESI, ERIR, notaria y Registro Mercantil y, en su caso, la
+  constitucion de una SPV. Se publica solo el agregado (horquilla), nunca el
+  importe de cada proveedor. La parte variable es la de la ERIR, que escala con
+  el importe a partir de cierto tamano (1/400 del importe, con un minimo).
+  Redondeo a 500 euros: es una estimacion y debe parecerlo.
+*/
+const THIRD_LOW_BASE = 5_000;
+const THIRD_HIGH_BASE = 8_000;
+const THIRD_VARIABLE_MIN = 3_000;
+
+function thirdParty(amount: number) {
+  const variable = Math.max(THIRD_VARIABLE_MIN, amount / 400);
+  const low = Math.floor((THIRD_LOW_BASE + variable) / 500) * 500;
+  const high = Math.ceil((THIRD_HIGH_BASE + variable) / 500) * 500;
+  return { low, high };
+}
+
 const PLANS = [
   { id: "essential", month: 290 },
   { id: "plus", month: 550 },
   { id: "elite", month: 1_100 },
 ] as const;
 
-type PlanId = (typeof PLANS)[number]["id"];
 
 /** Filas de la comparativa: que plan incluye cada servicio (Essential, Plus, Elite). */
 const MATRIX: { key: string; has: readonly [boolean, boolean, boolean] }[] = [
@@ -116,10 +134,12 @@ const COPY = {
   es: {
     eyebrow: "Planes",
     title: "Un precio cerrado para emitir.",
-    titleMuted: "Un plan para todo lo que viene después.",
-    lede: "Sin porcentajes sobre lo que captas: pagas una cuota fija según el tamaño de tu emisión. Y casi todo está incluido.",
-    emissionTitle: "Emisión",
-    emissionSub: "Pago único, según el importe máximo de tu emisión.",
+    titleMuted: "Una suscripción para lo que viene después.",
+    lede: "Ownex cobra por dos conceptos y nunca un porcentaje de lo que captas: una cuota única para lanzar tu emisión y una suscripción mensual para gestionar a tus inversores y sacarles partido.",
+    stepOne: "01",
+    stepTwo: "02",
+    emissionTitle: "La emisión",
+    emissionSub: "Pago único según el importe máximo de tu emisión. Todo incluido salvo las entidades reguladas y la notaría.",
     upTo: "Hasta",
     includes: "inversores incluidos",
     extra: "Inversor adicional",
@@ -148,7 +168,7 @@ const COPY = {
       { name: "Constitución de SPVs", desc: "Gastos, en su caso" },
     ],
     afterTitle: "Después de la emisión",
-    afterSub: "Suscripción mensual. Elige cuánto quieres delegar.",
+    afterSub: "Suscripción mensual: mantiene el portal de tu marca, gestiona la relación con tus inversores y convierte tu comunidad en valor para el negocio.",
     perMonth: "/mes",
     perYearLine: "al año",
     commitment: "Permanencia mínima de 12 meses. 10\u00a0% de descuento si pagas el año por adelantado.",
@@ -200,18 +220,23 @@ const COPY = {
       secondary: "Portal de mercado secundario (a futuro)",
       listing: "Listado en Ownex (primera fase, informativo)",
     },
-    calcTitle: "Calcula tu emisión",
-    calcSub: "Mueve los valores y mira lo que te costaría.",
+    calcTitle: "Calcula el coste de tu emisión",
+    calcSub: "Mueve los valores y verás, de un vistazo, lo que te costaría salir.",
     amount: "Importe máximo de la emisión",
     investors: "Inversores previstos",
-    plan: "Plan después de la emisión",
-    emissionFee: "Cuota de emisión",
+    emissionFee: "Honorarios de Ownex",
+    emissionNote: "Todo incluido: plataforma, coordinación, despacho de abogados, KYC, firma, pagos y plan de lanzamiento.",
     extraLine: "inversores adicionales",
-    annual: "Plan durante el primer año",
-    firstYear: "Total primer año",
+    thirdFee: "Entidades reguladas y notaría",
+    thirdNote: "Estimación. ESI, ERIR, notaría y registro y, en su caso, SPV. Se pagan aparte, a cada entidad.",
+    totalLabel: "Coste estimado de tu emisión",
+    between: "Entre",
+    to: "a",
+    and: "y",
     over: "Más de 12\u00a0M€: lo diseñamos a medida.",
-    note: "Sin IVA ni partidas aparte (ESI, ERIR, notaría, registro y SPV).",
-    cta: "Pedir mi presupuesto",
+    note: "Precios sin IVA. La parte de terceros es orientativa: cada entidad fija sus importes y te los factura directamente.",
+    thenPlan: "Después, tu suscripción desde",
+    cta: "Pedir presupuesto cerrado",
     legalTitle: "Información importante",
     legal: [
       "Precios sin IVA y orientativos. Te enviamos un presupuesto cerrado.",
@@ -224,10 +249,12 @@ const COPY = {
   en: {
     eyebrow: "Plans",
     title: "A fixed price to issue.",
-    titleMuted: "A plan for everything that comes after.",
-    lede: "No percentage of what you raise: you pay a fixed fee based on the size of your issuance. And almost everything is included.",
-    emissionTitle: "Issuance",
-    emissionSub: "One-off payment, based on your issuance's maximum amount.",
+    titleMuted: "A subscription for what comes after.",
+    lede: "Ownex charges for two things and never a percentage of what you raise: a one-off fee to launch your issuance and a monthly subscription to manage your investors and make the most of them.",
+    stepOne: "01",
+    stepTwo: "02",
+    emissionTitle: "The issuance",
+    emissionSub: "One-off payment based on your issuance's maximum amount. Everything included except the regulated entities and the notary.",
     upTo: "Up to",
     includes: "investors included",
     extra: "Additional investor",
@@ -256,7 +283,7 @@ const COPY = {
       { name: "SPV incorporation", desc: "Costs, where applicable" },
     ],
     afterTitle: "After the issuance",
-    afterSub: "Monthly subscription. Choose how much you want to delegate.",
+    afterSub: "Monthly subscription: it runs your brand's portal, manages your investor relations and turns your community into value for the business.",
     perMonth: "/month",
     perYearLine: "per year",
     commitment: "Minimum commitment of 12 months. 10% off if you pay the year upfront.",
@@ -308,18 +335,23 @@ const COPY = {
       secondary: "Secondary market portal (in the future)",
       listing: "Listing on Ownex (first phase, informational)",
     },
-    calcTitle: "Price your issuance",
-    calcSub: "Move the values and see what it would cost.",
+    calcTitle: "Work out what your issuance costs",
+    calcSub: "Move the values and see, at a glance, what it would cost to go out.",
     amount: "Maximum issuance amount",
     investors: "Expected investors",
-    plan: "Plan after the issuance",
-    emissionFee: "Issuance fee",
+    emissionFee: "Ownex fees",
+    emissionNote: "All included: platform, coordination, law firm, KYC, signing, payments and launch plan.",
     extraLine: "additional investors",
-    annual: "Plan for the first year",
-    firstYear: "First-year total",
+    thirdFee: "Regulated entities and notary",
+    thirdNote: "Estimate. ESI, ERIR, notary and registry and, where applicable, SPV. Paid separately, to each entity.",
+    totalLabel: "Estimated cost of your issuance",
+    between: "Between",
+    to: "to",
+    and: "and",
     over: "Over €12M: we design it to measure.",
-    note: "Excludes VAT and separate items (ESI, ERIR, notary, registry and SPV).",
-    cta: "Request my quote",
+    note: "Prices exclude VAT. The third-party part is indicative: each entity sets its own amounts and invoices you directly.",
+    thenPlan: "Then, your subscription from",
+    cta: "Request a fixed quote",
     legalTitle: "Important information",
     legal: [
       "Prices exclude VAT and are indicative. We send you a fixed quote.",
@@ -336,7 +368,6 @@ export function PricingSection() {
   const f = FORMATS[useLocale()];
   const [amountIdx, setAmountIdx] = useState(6);
   const [invIdx, setInvIdx] = useState(2);
-  const [plan, setPlan] = useState<PlanId>("plus");
 
   const amount = AMOUNTS[amountIdx];
   const investors = INVESTORS[invIdx];
@@ -344,9 +375,12 @@ export function PricingSection() {
     const tier = TIERS.find((x) => amount <= x.max) ?? TIERS[TIERS.length - 1];
     const extra = Math.max(0, investors - tier.included);
     const emission = tier.fee + Math.round(extra * EXTRA);
-    const annual = PLANS.find((p) => p.id === plan)!.month * 12;
-    return { tier, extra, emission, annual, total: emission + annual };
-  }, [amount, investors, plan]);
+    const third = thirdParty(amount);
+    const low = emission + third.low;
+    const high = emission + third.high;
+    const mid = Math.round((low + high) / 1_000) * 500;
+    return { tier, extra, emission, third, low, high, mid };
+  }, [amount, investors]);
 
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section-padding bg-background theme-light">
@@ -369,9 +403,12 @@ export function PricingSection() {
         </div>
 
         {/* ── 1. Emision: cuatro tramos con nombre ── */}
-        <Reveal className="mb-4 flex items-baseline justify-between gap-4">
-          <h3 className="text-headline text-foreground">{t.emissionTitle}</h3>
-          <p className="hidden text-body text-text-secondary sm:block">{t.emissionSub}</p>
+        <Reveal className="mb-5 max-w-[720px]">
+          <h3 className="flex items-baseline gap-3 text-headline text-foreground">
+            <span className="text-label font-semibold text-accent-ink tabular">{t.stepOne}</span>
+            {t.emissionTitle}
+          </h3>
+          <p className="mt-2 text-body text-text-secondary">{t.emissionSub}</p>
         </Reveal>
         <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {TIERS.map((tier, i) => {
@@ -417,6 +454,104 @@ export function PricingSection() {
           </p>
         </Reveal>
 
+        {/* ── Calculadora: lo que cuesta salir, todo junto ── */}
+        <Reveal className="mt-6 grid overflow-hidden rounded-xl border border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+          <div className="flex flex-col gap-8 p-6 sm:p-10">
+            <div>
+              <h4 className="text-headline text-foreground">{t.calcTitle}</h4>
+              <p className="mt-2 text-body text-text-secondary">{t.calcSub}</p>
+            </div>
+
+            <label className="flex flex-col gap-3">
+              <span className="flex items-baseline justify-between gap-4">
+                <span className="label-caps">{t.amount}</span>
+                <span className="text-title font-medium text-foreground tabular">{f.euros(amount)}</span>
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={AMOUNTS.length - 1}
+                step={1}
+                value={amountIdx}
+                aria-valuetext={f.euros(amount)}
+                onChange={(e) => setAmountIdx(Number(e.target.value))}
+                onPointerUp={() => track("pricing_calc", { amount, investors })}
+                className="pricing-range"
+              />
+            </label>
+
+            <label className="flex flex-col gap-3">
+              <span className="flex items-baseline justify-between gap-4">
+                <span className="label-caps">{t.investors}</span>
+                <span className="text-title font-medium text-foreground tabular">{f.int(investors)}</span>
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={INVESTORS.length - 1}
+                step={1}
+                value={invIdx}
+                aria-valuetext={f.int(investors)}
+                onChange={(e) => setInvIdx(Number(e.target.value))}
+                onPointerUp={() => track("pricing_calc", { amount, investors })}
+                className="pricing-range"
+              />
+            </label>
+
+            <p className="text-caption text-text-tertiary">
+              {calc.tier.id} · {TIER_NAME_PLAIN[calc.tier.id]} · {t.upTo} {f.compactEuros(calc.tier.max)}
+              {calc.extra > 0 && ` · ${f.int(calc.extra)} ${t.extraLine}`}
+            </p>
+          </div>
+
+          <div className="theme-dark flex flex-col gap-5 bg-background p-6 text-foreground sm:p-10" aria-live="polite">
+            <dl className="flex flex-col gap-5">
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-body text-foreground">{t.emissionFee}</dt>
+                  <dd className="text-title font-medium tabular">
+                    <AnimatedNumber value={calc.emission} format={f.euros} animateOnMount={false} />
+                  </dd>
+                </div>
+                <p className="mt-1 text-caption text-text-tertiary">{t.emissionNote}</p>
+              </div>
+              <div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-body text-foreground">
+                    <span className="mr-1 text-text-tertiary">+</span>
+                    {t.thirdFee}
+                  </dt>
+                  <dd className="whitespace-nowrap text-title font-medium text-text-secondary tabular">
+                    {f.int(calc.third.low)} {t.to} {f.euros(calc.third.high)}
+                  </dd>
+                </div>
+                <p className="mt-1 text-caption text-text-tertiary">{t.thirdNote}</p>
+              </div>
+            </dl>
+            <div className="border-t border-border pt-5">
+              <p className="label-caps">{t.totalLabel}</p>
+              <p className="mt-2 text-[44px] font-medium leading-none tracking-[-0.035em] text-foreground tabular sm:text-[56px]">
+                ≈ <AnimatedNumber value={calc.mid} format={f.euros} animateOnMount={false} />
+              </p>
+              <p className="mt-2 text-caption text-text-secondary">
+                {t.between} {f.euros(calc.low)} {t.and} {f.euros(calc.high)}
+              </p>
+            </div>
+            <p className="text-caption text-text-tertiary">{amountIdx === AMOUNTS.length - 1 ? t.over : t.note}</p>
+            <p className="text-caption text-text-secondary">
+              {t.thenPlan} <span className="font-medium text-foreground">{f.euros(PLANS[0].month)}{t.perMonth}</span>
+            </p>
+            <ButtonLink
+              href="#contact"
+              className="mt-auto self-start"
+              onClick={() => track("cta_click", { location: "pricing", label: "Pedir presupuesto cerrado" })}
+            >
+              {t.cta}
+              <ArrowRight aria-hidden="true" size={16} />
+            </ButtonLink>
+          </div>
+        </Reveal>
+
         {/* ── Que incluye y que va aparte ── */}
         <div className="mt-6 grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <Reveal className="rounded-lg border border-border p-5 sm:p-6">
@@ -451,9 +586,12 @@ export function PricingSection() {
         </div>
 
         {/* ── 2. Despues de la emision: tres planes ── */}
-        <Reveal className="mb-4 mt-10 flex items-baseline justify-between gap-4 sm:mt-16">
-          <h3 className="text-headline text-foreground">{t.afterTitle}</h3>
-          <p className="hidden text-body text-text-secondary sm:block">{t.afterSub}</p>
+        <Reveal className="mb-5 mt-12 max-w-[720px] border-t border-border pt-10 sm:mt-20 sm:pt-16">
+          <h3 className="flex items-baseline gap-3 text-headline text-foreground">
+            <span className="text-label font-semibold text-accent-ink tabular">{t.stepTwo}</span>
+            {t.afterTitle}
+          </h3>
+          <p className="mt-2 text-body text-text-secondary">{t.afterSub}</p>
         </Reveal>
         <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
           {PLANS.map((p, i) => {
@@ -548,112 +686,6 @@ export function PricingSection() {
               </table>
             </div>
           </details>
-        </Reveal>
-
-        {/* ── 3. Calculadora ── */}
-        <Reveal className="mt-10 grid overflow-hidden rounded-xl border border-border sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
-          <div className="flex flex-col gap-8 p-6 sm:p-10">
-            <div>
-              <h3 className="text-headline text-foreground">{t.calcTitle}</h3>
-              <p className="mt-2 text-body text-text-secondary">{t.calcSub}</p>
-            </div>
-
-            <label className="flex flex-col gap-3">
-              <span className="flex items-baseline justify-between gap-4">
-                <span className="label-caps">{t.amount}</span>
-                <span className="text-title font-medium text-foreground tabular">{f.euros(amount)}</span>
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={AMOUNTS.length - 1}
-                step={1}
-                value={amountIdx}
-                aria-valuetext={f.euros(amount)}
-                onChange={(e) => setAmountIdx(Number(e.target.value))}
-                onPointerUp={() => track("pricing_calc", { amount, investors, plan })}
-                className="pricing-range"
-              />
-            </label>
-
-            <label className="flex flex-col gap-3">
-              <span className="flex items-baseline justify-between gap-4">
-                <span className="label-caps">{t.investors}</span>
-                <span className="text-title font-medium text-foreground tabular">{f.int(investors)}</span>
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={INVESTORS.length - 1}
-                step={1}
-                value={invIdx}
-                aria-valuetext={f.int(investors)}
-                onChange={(e) => setInvIdx(Number(e.target.value))}
-                className="pricing-range"
-              />
-            </label>
-
-            <fieldset className="flex flex-col gap-3">
-              <legend className="label-caps mb-3">{t.plan}</legend>
-              <div className="grid grid-cols-3 gap-2">
-                {PLANS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    aria-pressed={plan === p.id}
-                    onClick={() => setPlan(p.id)}
-                    className={cn(
-                      "min-h-touch rounded-md px-3 text-label transition-colors duration-200",
-                      plan === p.id ? "bg-foreground text-background" : "bg-card-hover text-text-secondary hover:text-foreground",
-                    )}
-                  >
-                    {t.plans[p.id].name}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-
-          <div className="theme-dark flex flex-col gap-5 bg-background p-6 text-foreground sm:p-10" aria-live="polite">
-            <dl className="flex flex-col gap-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-body text-text-secondary">
-                  {t.emissionFee}
-                  <span className="block text-caption text-text-tertiary">
-                    {calc.tier.id} · {TIER_NAME_PLAIN[calc.tier.id]} · {t.upTo} {f.compactEuros(calc.tier.max)}
-                    {calc.extra > 0 && ` · ${f.int(calc.extra)} ${t.extraLine}`}
-                  </span>
-                </dt>
-                <dd className="text-title font-medium tabular">
-                  <AnimatedNumber value={calc.emission} format={f.euros} animateOnMount={false} />
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-body text-text-secondary">
-                  {t.annual}
-                  <span className="block text-caption text-text-tertiary">{t.plans[plan].name}</span>
-                </dt>
-                <dd className="text-title font-medium tabular">
-                  <AnimatedNumber value={calc.annual} format={f.euros} animateOnMount={false} />
-                </dd>
-              </div>
-            </dl>
-            <div className="border-t border-border pt-5">
-              <p className="label-caps">{t.firstYear}</p>
-              <p className="mt-2 text-[48px] font-medium leading-none tracking-[-0.035em] text-foreground tabular sm:text-[56px]">
-                <AnimatedNumber value={calc.total} format={f.euros} animateOnMount={false} />
-              </p>
-            </div>
-            <p className="text-caption text-text-tertiary">{amountIdx === AMOUNTS.length - 1 ? t.over : t.note}</p>
-            <ButtonLink
-              href="#contact"
-              className="mt-auto self-start"
-              onClick={() => track("cta_click", { location: "pricing", label: "Pedir mi presupuesto" })}
-            >
-              {t.cta}
-              <ArrowRight aria-hidden="true" size={16} />
-            </ButtonLink>
-          </div>
         </Reveal>
 
         {/* ── Aviso legal ── */}
