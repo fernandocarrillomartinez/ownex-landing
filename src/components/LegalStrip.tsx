@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Landmark, Scale, ScrollText, type LucideIcon } from "lucide-react";
+import { BadgeCheck, Landmark, Scale, ScrollText, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
 
@@ -26,14 +26,14 @@ const COPY = {
     titleMuted: "Un proceso coordinado de principio a fin.",
     lede: "Desde 2023, la ley española permite realizar emisiones en tecnología de registros distribuidos para alcanzar a miles de inversores con plena validez legal.",
     items: [
-      { title: "Ley\u00a06/2023 (LMVSI)", body: "Permite representar valores negociables, como acciones u obligaciones, mediante sistemas basados en tecnología de registros distribuidos (art.\u00a06)." },
-      { title: "Entidad autorizada", body: "Una empresa de servicios de inversión autorizada y supervisada por la CNMV interviene en cada emisión." },
-      { title: "Registro en la ERIR", body: "La entidad responsable de la administración de la inscripción y registro (ERIR), designada en el documento de la emisión, inscribe los valores a nombre de cada titular (arts.\u00a08 y\u00a010)." },
-      { title: "Validación jurídica", body: "Un despacho especializado revisa cada emisión antes de su lanzamiento." },
+      { title: "Ley\u00a06/2023 (LMVSI)", body: "Ampara la emisión de valores en registros distribuidos.", ref: "Art.\u00a06" },
+      { title: "Entidad autorizada", body: "Una ESI supervisada por la CNMV interviene en cada emisión.", ref: "Art.\u00a036" },
+      { title: "Registro en la ERIR", body: "Inscribe los valores a nombre de cada inversor.", ref: "Arts.\u00a08 y\u00a010" },
+      { title: "Fondos directos", body: "Inversores identificados y pagos a la cuenta de la emisión, nunca a Ownex.", ref: "Ley\u00a010/2010" },
     ],
     partner: "Partner jurídico",
+    partnerNote: "Revisa cada emisión antes de su lanzamiento.",
     partnerAlt: "Ramón y Cajal Abogados",
-    link: "Cómo funciona la estructura jurídica",
   },
   en: {
     eyebrow: "Regulated infrastructure",
@@ -41,14 +41,14 @@ const COPY = {
     titleMuted: "A process coordinated from start to finish.",
     lede: "Since 2023, Spanish law has allowed issuances on distributed ledger technology that reach thousands of investors with full legal validity.",
     items: [
-      { title: "Law\u00a06/2023 (LMVSI)", body: "It allows transferable securities, such as shares or bonds, to be represented through systems based on distributed ledger technology (art.\u00a06)." },
-      { title: "Authorised firm", body: "An investment firm authorised and supervised by the CNMV takes part in every issuance." },
-      { title: "Registration with the ERIR", body: "The entity responsible for administering the registration of the securities (ERIR), appointed in the issuance document, records them in each holder's name (arts.\u00a08 and\u00a010)." },
-      { title: "Legal review", body: "A specialist law firm reviews every issuance before it launches." },
+      { title: "Law\u00a06/2023 (LMVSI)", body: "Provides for issuing securities on distributed ledgers.", ref: "Art.\u00a06" },
+      { title: "Authorised firm", body: "An investment firm supervised by the CNMV takes part in every issuance.", ref: "Art.\u00a036" },
+      { title: "Registration with the ERIR", body: "Records the securities in each investor's name.", ref: "Arts.\u00a08 and\u00a010" },
+      { title: "Direct funds", body: "Verified investors pay into the issuance's account, never to Ownex.", ref: "Law\u00a010/2010" },
     ],
     partner: "Legal partner",
+    partnerNote: "Reviews every issuance before it launches.",
     partnerAlt: "Ramón y Cajal Abogados",
-    link: "How the legal structure works",
   },
 };
 
@@ -75,15 +75,22 @@ export function LegalStrip() {
             </Reveal>
 
             <Reveal delay={180} className="mt-8 flex items-center gap-5 border-t border-border pt-6 lg:mt-auto">
-              <span className="label-caps shrink-0">{t.partner}</span>
-              <img
-                src="/partners/ramon-y-cajal.png"
-                alt={t.partnerAlt}
-                width={720}
-                height={600}
-                loading="lazy"
-                className="h-20 w-auto opacity-90 sm:h-24"
-              />
+              <span className="flex shrink-0 flex-col gap-1">
+                <span className="label-caps">{t.partner}</span>
+                <span className="max-w-[180px] text-caption text-text-secondary">{t.partnerNote}</span>
+              </span>
+              {/* En movil el logo se centra en el hueco que queda: su peso visual (el
+                  cubo) cae a la derecha y, pegado al rotulo, se leia descentrado. */}
+              <span className="flex flex-1 justify-center sm:flex-none sm:justify-start">
+                <img
+                  src="/partners/ramon-y-cajal.png"
+                  alt={t.partnerAlt}
+                  width={720}
+                  height={600}
+                  loading="lazy"
+                  className="h-20 w-auto opacity-90 sm:h-24"
+                />
+              </span>
             </Reveal>
           </div>
 
@@ -98,19 +105,11 @@ export function LegalStrip() {
                     </span>
                     <h3 className="mb-1 text-label text-foreground sm:mb-2 sm:text-title">{item.title}</h3>
                     <p className="text-caption text-text-secondary sm:text-body">{item.body}</p>
+                    <p className="mt-auto pt-3 text-micro uppercase text-text-tertiary">{item.ref}</p>
                   </Reveal>
                 );
               })}
             </ul>
-            <Reveal delay={400} className="mt-5">
-              <a
-                href="#legal"
-                className="group inline-flex min-h-touch items-center gap-2 text-label text-accent-ink"
-              >
-                {t.link}
-                <ArrowRight aria-hidden="true" size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-            </Reveal>
           </div>
         </div>
       </div>

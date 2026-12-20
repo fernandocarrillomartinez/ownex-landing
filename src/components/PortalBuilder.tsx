@@ -296,7 +296,7 @@ export function PortalBuilder() {
   const isCustom = !SWATCHES.includes(color.toUpperCase()) && color.toUpperCase() !== DEFAULT_COLOR;
 
   return (
-    <section id="portal" aria-labelledby="portal-title" className="section-padding bg-background theme-light">
+    <section id="portal" aria-labelledby="portal-title" className="section-padding bg-background theme-light-alt">
       <div className="shell">
         <div className="mx-auto mb-10 max-w-[760px] text-center sm:mb-14">
           <Reveal as="p" className="label-caps mb-4 sm:mb-5">

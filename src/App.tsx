@@ -6,7 +6,6 @@ import { HowItWorks } from "./components/HowItWorks";
 import { PortalBuilder } from "./components/PortalBuilder";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FAQSection } from "./components/FAQSection";
-import { RegulationSection } from "./components/RegulationSection";
 import { LegalStrip } from "./components/LegalStrip";
 import { ExamplesSection } from "./components/ExamplesSection";
 import { PricingSection } from "./components/PricingSection";
@@ -97,14 +96,15 @@ function Page() {
         */}
         <div id="value">
           <HeroSection />
+        </div>
+        {/* 20/12/2026: la franja legal y "Estructura jurídica" se fusionan en un solo
+            apartado, aqui, justo debajo de la portada. El menu "Regulación" lleva a el. */}
+        <div id="legal">
           <LegalStrip />
         </div>
         <div id="how">
           <EcosystemSection />
           <HowItWorks />
-        </div>
-        <div id="legal">
-          <RegulationSection />
         </div>
         <div id="platform">
           <PortalBuilder />
