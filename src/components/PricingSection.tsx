@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sparkles, ArrowRight, BadgeCheck, CalendarClock, Check, ChevronDown, Minus, Receipt } from "lucide-react";
+import { Sparkles, ArrowRight, BadgeCheck, CalendarClock, Check, ChevronDown, Layers, Minus, Plus, Receipt } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { AnimatedNumber } from "./ui/AnimatedNumber";
@@ -94,6 +94,7 @@ const MATRIX: { key: string; has: readonly [boolean, boolean, boolean] }[] = [
   { key: "spv", has: [false, true, true] },
   { key: "loyalty", has: [false, true, true] },
   { key: "reporting", has: [false, true, true] },
+  { key: "multi", has: [false, false, true] },
   { key: "clv", has: [false, false, true] },
   { key: "secondary", has: [false, false, true] },
   { key: "listing", has: [false, false, true] },
@@ -125,7 +126,9 @@ const COPY = {
     includes: "inversores incluidos",
     extra: "Inversor adicional",
     extraPrice: "3,50\u00a0€",
-    extraNote: "por encima de los incluidos",
+    extraNote: "por encima de los incluidos.",
+    soon: "Pronto",
+    addon: "Add-on",
     sizeLabel: "Talla",
     taglines: ["Tu primera ronda", "Para crecer", "Para escalar", "Grandes proyectos"],
     yourTier: "Tu tramo",
@@ -138,7 +141,7 @@ const COPY = {
       "Despacho de abogados especializado",
       "Coordinación de entidades reguladas",
       "Canalización de fondos de inversores y firma de contratos",
-      "Plan de lanzamiento",
+      "Plan de lanzamiento y landing page a medida|addon",
       "Acompañamiento durante el proceso",
     ],
     milestones: "Pago fraccionable por hitos.",
@@ -185,9 +188,10 @@ const COPY = {
         name: "Elite",
         pitch: "Todo Ownex, también lo que viene.",
         features: [
+          "Múltiples emisiones simultáneas|star",
           "Métricas CLV conectadas a tu CRM",
-          "Mercado secundario (a futuro)",
-          "Listado en Ownex",
+          "Mercado secundario|soon",
+          "Listado en Ownex|soon",
         ],
       },
     },
@@ -204,15 +208,16 @@ const COPY = {
       loyalty: "Asesoramiento en fidelización y engagement",
       reporting: "Reporting periódico a inversores",
       clv: "Métricas CLV",
-      secondary: "Portal de mercado secundario (a futuro)",
-      listing: "Listado en Ownex (primera fase, informativo)",
+      multi: "Múltiples emisiones simultáneas",
+      secondary: "Portal de mercado secundario|soon",
+      listing: "Listado en Ownex|soon",
     },
     calcTitle: "Calcula el coste de tu emisión",
     calcSub: "",
     amount: "Importe objetivo de la emisión",
     investors: "Inversores previstos",
     emissionFee: "Honorarios de Ownex",
-    emissionNote: "Plataforma, coordinación, despacho y lanzamiento.",
+    emissionNote: "Plataforma, coordinación de las partes y despacho de abogados.",
     extraLine: "inversores adicionales",
     thirdFee: "Gastos de terceros",
     thirdNote: "Importe estimado. Se abonan directamente a cada entidad: ESI, ERIR, notaría y registro.",
@@ -227,7 +232,7 @@ const COPY = {
     legalTitle: "Información importante",
     legal: [
       "Ownex no presta servicios de inversión ni garantiza el capital que se levante.",
-      "Los servicios indicados «a futuro» aún no están disponibles.",
+      "Los servicios marcados como «Pronto» aún no están disponibles. La landing page y el plan de lanzamiento se contratan aparte.",
     ],
   },
   en: {
@@ -243,7 +248,9 @@ const COPY = {
     includes: "investors included",
     extra: "Additional investor",
     extraPrice: "€3.50",
-    extraNote: "above those included",
+    extraNote: "above those included.",
+    soon: "Soon",
+    addon: "Add-on",
     sizeLabel: "Size",
     taglines: ["Your first round", "To grow", "To scale", "Large projects"],
     yourTier: "Your tier",
@@ -256,7 +263,7 @@ const COPY = {
       "Specialised law firm",
       "Coordination of regulated entities",
       "Channelling of investor funds and contract signing",
-      "Launch plan",
+      "Launch plan and custom landing page|addon",
       "Support throughout the process",
     ],
     milestones: "Payable in milestones.",
@@ -303,9 +310,10 @@ const COPY = {
         name: "Elite",
         pitch: "All of Ownex, including what is coming.",
         features: [
+          "Multiple simultaneous issuances|star",
           "CLV metrics connected to your CRM",
-          "Secondary market (in the future)",
-          "Listing on Ownex",
+          "Secondary market|soon",
+          "Listing on Ownex|soon",
         ],
       },
     },
@@ -322,15 +330,16 @@ const COPY = {
       loyalty: "Advice on loyalty and engagement",
       reporting: "Periodic investor reporting",
       clv: "CLV metrics",
-      secondary: "Secondary market portal (in the future)",
-      listing: "Listing on Ownex (first phase, informational)",
+      multi: "Multiple simultaneous issuances",
+      secondary: "Secondary market portal|soon",
+      listing: "Listing on Ownex|soon",
     },
     calcTitle: "Work out what your issuance costs",
     calcSub: "",
     amount: "Target issuance amount",
     investors: "Expected investors",
     emissionFee: "Ownex fees",
-    emissionNote: "Platform, coordination, law firm and launch.",
+    emissionNote: "Platform, coordination of every party and law firm.",
     extraLine: "additional investors",
     thirdFee: "Third-party costs",
     thirdNote: "Estimated amount. Payable directly to each entity: ESI, ERIR, notary and registry.",
@@ -345,10 +354,28 @@ const COPY = {
     legalTitle: "Important information",
     legal: [
       "Ownex does not provide investment services and does not guarantee the capital raised.",
-      "Services marked \u201cin the future\u201d are not yet available.",
+      "Services marked \u201cSoon\u201d are not yet available. The landing page and launch plan are contracted separately.",
     ],
   },
 };
+
+/* Etiquetas "Pronto" y "Add-on" (20/12/2026): sustituyen a los parentesis. */
+function SoonTag({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full px-2 py-[1px] text-micro uppercase" style={{ backgroundColor: "#FEF3C7", color: "#92400E" }}>
+      {label}
+    </span>
+  );
+}
+
+function AddonTag({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-[2px] text-micro uppercase text-background">
+      <Sparkles aria-hidden="true" size={10} />
+      {label}
+    </span>
+  );
+}
 
 export function PricingSection() {
   const t = useCopy(COPY);
@@ -477,12 +504,6 @@ export function PricingSection() {
             );
           })}
         </ul>
-        <Reveal className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-1">
-          <p className="text-body text-foreground">
-            {t.extra}: <span className="font-medium tabular">{t.extraPrice}</span>{" "}
-            <span className="text-text-tertiary">{t.extraNote}</span>
-          </p>
-        </Reveal>
 
         {/* ── Calculadora: lo que cuesta salir, todo junto ── */}
         <Reveal className="mt-6 grid overflow-hidden rounded-xl border border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
@@ -624,14 +645,29 @@ export function PricingSection() {
               </span>
             </div>
             <ul className="relative mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-              {t.includedList.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-body text-foreground">
-                  <span className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-on-accent-soft">
-                    <Check aria-hidden="true" size={12} strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
+              {t.includedList.map((raw) => {
+                const [item, flag] = raw.split("|");
+                const addon = flag === "addon";
+                return (
+                  <li
+                    key={item}
+                    className={cn("flex items-start gap-3 text-body text-foreground", addon && "sm:col-span-2 sm:items-center")}
+                  >
+                    <span
+                      className={cn(
+                        "mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full sm:mt-0",
+                        addon ? "border border-dashed border-emerald-400 text-accent-ink" : "bg-accent-soft text-on-accent-soft",
+                      )}
+                    >
+                      {addon ? <Plus aria-hidden="true" size={12} strokeWidth={3} /> : <Check aria-hidden="true" size={12} strokeWidth={3} />}
+                    </span>
+                    <span className={cn(addon && "flex flex-wrap items-center gap-2 sm:flex-nowrap sm:whitespace-nowrap")}>
+                      {item}
+                      {addon && <AddonTag label={t.addon} />}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
             <p className="relative mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-accent-soft/40 px-3 py-1 text-caption text-accent-ink">
               <CalendarClock aria-hidden="true" size={14} />
@@ -714,18 +750,37 @@ export function PricingSection() {
                       {t.allOf} {prev}
                     </li>
                   )}
-                  {c.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2 text-body text-text-secondary">
-                      <Check aria-hidden="true" size={16} className="mt-[4px] shrink-0 text-accent-ink" />
-                      {feat}
-                    </li>
-                  ))}
+                  {c.features.map((raw) => {
+                    const [feat, flag] = raw.split("|");
+                    return (
+                      <li
+                        key={feat}
+                        className={cn(
+                          "flex items-start gap-2 text-body",
+                          flag === "star" ? "font-medium text-foreground" : "text-text-secondary",
+                        )}
+                      >
+                        {flag === "star" ? (
+                          <Layers aria-hidden="true" size={16} className="mt-[4px] shrink-0 text-emerald-300" />
+                        ) : (
+                          <Check aria-hidden="true" size={16} className="mt-[4px] shrink-0 text-accent-ink" />
+                        )}
+                        <span className="flex flex-wrap items-center gap-2">
+                          {feat}
+                          {flag === "soon" && <SoonTag label={t.soon} />}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </Reveal>
             );
           })}
         </ul>
-        <Reveal className="mt-3 px-1">
+        <Reveal className="mt-3 flex flex-col gap-1 px-1">
+          <p className="text-caption text-text-tertiary">
+            {t.extra}: {t.extraPrice} {t.extraNote}
+          </p>
           <p className="text-caption text-text-tertiary">{t.commitment}</p>
         </Reveal>
 
@@ -754,7 +809,15 @@ export function PricingSection() {
                   {MATRIX.map((row) => (
                     <tr key={row.key} className="border-t border-border">
                       <th scope="row" className="px-5 py-3 text-body font-normal text-text-secondary">
-                        {t.matrix[row.key as keyof typeof t.matrix]}
+                        {(() => {
+                          const [label, flag] = t.matrix[row.key as keyof typeof t.matrix].split("|");
+                          return (
+                            <span className="flex flex-wrap items-center gap-2">
+                              {label}
+                              {flag === "soon" && <SoonTag label={t.soon} />}
+                            </span>
+                          );
+                        })()}
                       </th>
                       {row.has.map((on, i) => (
                         <td key={PLANS[i].id} className="px-2 py-3 text-center">

@@ -21,7 +21,7 @@ const ICONS: LucideIcon[] = [Landmark, BadgeCheck, ScrollText, Scale];
 
 const COPY = {
   es: {
-    eyebrow: "Forma de financiación regulada",
+    eyebrow: "Alternativa de financiación regulada",
     title: "Un marco legal consolidado.",
     titleMuted: "Un proceso coordinado de principio a fin.",
     lede: "Desde 2023, la ley española permite realizar emisiones en tecnología de registros distribuidos para alcanzar a miles de inversores con plena validez legal.",
@@ -36,7 +36,7 @@ const COPY = {
     partnerAlt: "Ramón y Cajal Abogados",
   },
   en: {
-    eyebrow: "A regulated way to raise finance",
+    eyebrow: "A regulated financing alternative",
     title: "An established legal framework.",
     titleMuted: "A process coordinated from start to finish.",
     lede: "Since 2023, Spanish law has allowed issuances on distributed ledger technology that reach thousands of investors with full legal validity.",

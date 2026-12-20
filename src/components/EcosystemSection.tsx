@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BadgeCheck, Banknote, Building2, Fingerprint, Landmark, Scale, ScrollText, Store, Users } from "lucide-react";
+import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Scale, ScrollText, Store, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
@@ -54,9 +54,20 @@ const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc"
 
 const COPY = {
   es: {
+    highlights: {
+      ownex: ["Portal con tu marca", "Panel del emisor", "Registro de socios"],
+      brand: ["Fija importe y condiciones", "Recibe los fondos", "Define las ventajas"],
+      community: ["Invierte desde el móvil", "Recibe sus valores", "Disfruta de las ventajas"],
+      law: ["Acuerdo de emisión", "Estructura del vehículo", "Documento de la emisión"],
+      esi: ["Supervisada por la CNMV", "Revisa la información", "Controla la comercialización"],
+      erir: ["Registro de titulares", "Certificado de legitimación", "Ley 6/2023, art. 8"],
+      notary: ["Escritura pública", "Inscripción registral", "Fe pública"],
+      kyc: ["Verificación de identidad", "Firma electrónica", "Prevención del blanqueo"],
+      payments: ["Pago desde su banco", "Directo a la emisión", "Ownex no custodia fondos"],
+    } as Record<NodeId, string[]>,
     eyebrow: "La plataforma",
     title: "Ownex, en el centro de tu emisión.",
-    body: "La plataforma de Ownex coordina todas las partes y entidades reguladas.",
+    body: "Ownex se encarga de todo lo que necesitas para lanzar tu emisión y coordina a las entidades reguladas.",
     hint: "Pulsa cada pieza para ver su papel.",
     mobileLabels: {
       ownex: "Ownex",
@@ -157,9 +168,20 @@ const COPY = {
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
   },
   en: {
+    highlights: {
+      ownex: ["Portal under your brand", "Issuer dashboard", "Register of members"],
+      brand: ["Sets amount and terms", "Receives the funds", "Defines the perks"],
+      community: ["Invests from their phone", "Receives their securities", "Enjoys the perks"],
+      law: ["Issuance resolution", "Vehicle structure", "Issuance document"],
+      esi: ["Supervised by the CNMV", "Reviews the information", "Oversees the marketing"],
+      erir: ["Register of holders", "Legitimation certificate", "Law 6/2023, art. 8"],
+      notary: ["Public deed", "Registry filing", "Notarial attestation"],
+      kyc: ["Identity checks", "Electronic signature", "Anti-money laundering"],
+      payments: ["Paid from their bank", "Straight to the issuance", "Ownex holds no funds"],
+    } as Record<NodeId, string[]>,
     eyebrow: "The platform",
     title: "Ownex, at the centre of your issuance.",
-    body: "The Ownex platform coordinates every party and regulated entity.",
+    body: "Ownex takes care of everything you need to launch your issuance and coordinates the regulated entities.",
     hint: "Tap each piece to see its role.",
     mobileLabels: {
       ownex: "Ownex",
@@ -469,14 +491,55 @@ export function EcosystemSection() {
             })}
           </div>
 
-          {/* ── Panel de detalle ── */}
-          <div className="glass-card flex flex-col p-6" aria-live="polite">
-            <p className="label-caps mb-3">{node.short}</p>
-            <h3 className="mb-5 text-headline text-foreground">{node.name}</h3>
-            {/* 20/12/2026: solo "que hace". El marco legal ya esta en el apartado legal. */}
-            <p className="text-body text-text-secondary">{node.does}</p>
-            <p className="mt-auto pt-6 text-caption text-text-tertiary">{t.hint}</p>
-          </div>
+          {/* ── Panel de detalle ──
+              ENRIQUECIDO 20/12/2026 (Fernando: se veia vacio). Cabecera con el icono de
+              la pieza, tres claves en pastillas y el icono en grande de marca de agua.
+              La ficha de Ownex lleva su verde de marca. */}
+          {(() => {
+            const PanelIcon = LAYOUT[selected].icon;
+            const isOwnex = selected === "ownex";
+            return (
+              <div
+                key={selected}
+                className={`eco-panel relative flex flex-col overflow-hidden rounded-lg p-6 ${isOwnex ? "ownex-hub text-white" : "glass-card"}`}
+                aria-live="polite"
+              >
+                <PanelIcon
+                  aria-hidden="true"
+                  strokeWidth={1}
+                  className={`pointer-events-none absolute -bottom-8 -right-8 h-44 w-44 ${isOwnex ? "text-white/10" : "text-emerald-400/10"}`}
+                />
+                <div className="relative mb-5 flex items-center gap-3">
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-md ${
+                      isOwnex ? "bg-white/15 text-white" : "bg-accent-soft text-on-accent-soft"
+                    }`}
+                  >
+                    <PanelIcon aria-hidden="true" size={22} strokeWidth={1.75} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block text-micro uppercase ${isOwnex ? "" : "text-accent-ink"}`} style={isOwnex ? { color: "#A7F3D0" } : undefined}>{node.short}</span>
+                    <span className={`block text-headline ${isOwnex ? "text-white" : "text-foreground"}`}>{node.name}</span>
+                  </span>
+                </div>
+                <p className={`relative text-body ${isOwnex ? "text-white/80" : "text-text-secondary"}`}>{node.does}</p>
+                <ul className="relative mt-5 flex flex-wrap gap-2">
+                  {t.highlights[selected].map((h) => (
+                    <li
+                      key={h}
+                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-caption ${
+                        isOwnex ? "bg-white/10 text-white" : "border border-border bg-background text-foreground"
+                      }`}
+                    >
+                      <Check aria-hidden="true" size={12} strokeWidth={3} className={isOwnex ? "" : "text-accent-ink"} style={isOwnex ? { color: "#A7F3D0" } : undefined} />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <p className={`relative mt-auto pt-6 text-caption ${isOwnex ? "text-white/60" : "text-text-tertiary"}`}>{t.hint}</p>
+              </div>
+            );
+          })()}
         </Reveal>
 
       </div>

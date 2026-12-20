@@ -36,12 +36,12 @@ const COPY = {
         body: "Analizamos tu caso y decidimos contigo el instrumento: acciones, deuda o una estructura híbrida.",
       },
       {
-        title: "Coordinamos todo conforme a Derecho",
-        body: "Despacho, entidad autorizada, ERIR y notaría trabajan en paralelo bajo la Ley\u00a06/2023, con un único interlocutor.",
+        title: "Nos ocupamos de los trámites legales",
+        body: "Abogados, entidades autorizadas, registro y notaría: lo coordinamos todo por ti, conforme a la ley. Tú tratas solo con nosotros.",
       },
       {
         title: "Lanzamos contigo",
-        body: "Abrimos el portal con tu marca y te acompañamos durante toda la ronda, con un plan de lanzamiento.",
+        body: "Abrimos el portal con tu marca y te acompañamos durante toda la ronda.",
       },
       {
         title: "Gestionamos a tus socios",
@@ -66,12 +66,12 @@ const COPY = {
         body: "We analyse your case and choose the instrument with you: shares, debt or a hybrid structure.",
       },
       {
-        title: "We coordinate everything by the book",
-        body: "Law firm, authorised firm, ERIR and notary work in parallel under Law\u00a06/2023, with a single point of contact.",
+        title: "We handle the legal paperwork",
+        body: "Lawyers, authorised entities, registry and notary: we coordinate everything for you, in line with the law. You only deal with us.",
       },
       {
         title: "We launch with you",
-        body: "We open the portal under your brand and stay with you throughout the round, with a launch plan.",
+        body: "We open the portal under your brand and stay with you throughout the round.",
       },
       {
         title: "We manage your shareholders",
