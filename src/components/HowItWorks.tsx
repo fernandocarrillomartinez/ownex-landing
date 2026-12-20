@@ -44,8 +44,8 @@ const COPY = {
         body: "Abrimos el portal con tu marca y te acompañamos durante toda la ronda.",
       },
       {
-        title: "Gestionamos a tus socios",
-        body: "Tras la emisión, llevamos la relación con tus inversores y convertimos tu comunidad en valor para el negocio.",
+        title: "Te damos el canal con tus socios",
+        body: "Tras la emisión, tu marca se comunica con sus inversores desde su propia plataforma. Cualquier comunicación que enviemos en su nombre la aprueba antes la marca.",
       },
     ],
     instruments: ["Acciones", "Deuda", "Híbrido"],
@@ -53,7 +53,7 @@ const COPY = {
     round: "Ronda abierta",
     members: "socios",
     membersSub: "Juntas, informes y ventajas",
-    cta: "Ver planes y precios",
+    cta: "Ver planes",
   },
   en: {
     eyebrow: "How it works",
@@ -74,8 +74,8 @@ const COPY = {
         body: "We open the portal under your brand and stay with you throughout the round.",
       },
       {
-        title: "We manage your shareholders",
-        body: "After the issuance, we run your investor relations and turn your community into value for the business.",
+        title: "We give you the channel to your shareholders",
+        body: "After the issuance, your brand communicates with its investors from its own platform. Anything we send on its behalf is approved by the brand first.",
       },
     ],
     instruments: ["Shares", "Debt", "Hybrid"],
