@@ -10,20 +10,20 @@ import { LEGAL, RESOURCES_HUB } from "../i18n/routes";
    diez articulos desde la portada, y cada idioma enlaza el suyo. */
 const navLinks: Localized<{ href: string; label: string }[]> = {
   es: [
-    { href: "#how", label: "Cómo funciona" },
     { href: "#legal", label: "Regulación" },
-    { href: "#platform", label: "Plataforma" },
+    { href: "#how", label: "Cómo funciona" },
+    { href: "#platform", label: "Casos" },
     { href: "#pricing", label: "Planes" },
+    { href: "#faq", label: "Preguntas" },
     { href: RESOURCES_HUB.es, label: "Recursos" },
-    { href: "#faq", label: "FAQ" },
   ],
   en: [
-    { href: "#how", label: "How it works" },
     { href: "#legal", label: "Regulation" },
-    { href: "#platform", label: "Platform" },
+    { href: "#how", label: "How it works" },
+    { href: "#platform", label: "Cases" },
     { href: "#pricing", label: "Plans" },
-    { href: RESOURCES_HUB.en, label: "Resources" },
     { href: "#faq", label: "FAQ" },
+    { href: RESOURCES_HUB.en, label: "Resources" },
   ],
 };
 
