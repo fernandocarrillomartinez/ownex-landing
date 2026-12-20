@@ -46,26 +46,26 @@ const COPY = {
     vcShort: "Fondo VC",
     via: "vía Ownex",
     crowd: "Tu comunidad",
-    crowdSub: "Clientes, fans y seguidores",
-    shareholders: "accionistas",
+    crowdSub: "Clientes, seguidores e inversores particulares",
+    shareholders: "inversores",
     before: "Hoy, el capital está en pocas manos.",
     during: "Ownex abre el capital a tu comunidad…",
-    after: "Tu comunidad, ahora accionista de tu empresa.",
+    after: "Tu comunidad, ahora inversores de tu empresa.",
     replay: "Repetir",
-    aria: "Animación: el capital de una empresa repartido entre fundadores, un fondo y un business angel; la comunidad entra a través de Ownex con un 20\u00a0% y los accionistas pasan de 4 a más de 3.500.",
+    aria: "Animación: el capital de una empresa repartido entre fundadores, un fondo y un business angel; la comunidad entra a través de Ownex con un 20\u00a0% y los inversores pasan de 4 a más de 3.500.",
   },
   en: {
     names: { founderA: "Founder", founderB: "Co-founder", vc: "Venture capital fund", angel: "Business angel", community: "Community" },
     vcShort: "VC fund",
     via: "via Ownex",
     crowd: "Your community",
-    crowdSub: "Customers, fans and followers",
-    shareholders: "shareholders",
+    crowdSub: "Customers, followers and private investors",
+    shareholders: "investors",
     before: "Today, the capital is in a few hands.",
     during: "Ownex opens the capital to your community…",
-    after: "Your community, now a shareholder in your company.",
+    after: "Your community, now investors in your company.",
     replay: "Replay",
-    aria: "Animation: a company's capital split between founders, a fund and a business angel; the community joins through Ownex with 20% and shareholders grow from 4 to over 3,500.",
+    aria: "Animation: a company's capital split between founders, a fund and a business angel; the community joins through Ownex with 20% and investors grow from 4 to over 3,500.",
   },
 };
 
@@ -90,7 +90,7 @@ const DESKTOP: Geo = {
   R: 122,
   r: 78,
   crowd: { x: 30, y: 82, cols: 10, rows: 5, gap: 24 },
-  crowdLabel: { x: 30, y: 52, anchor: "start" },
+  crowdLabel: { x: 30, y: 38, anchor: "start" },
   legend: { x: 690, y: 64, w: 290, row: 32 },
   caption: { x: 500, y: 326, anchor: "middle" },
 };
@@ -291,17 +291,11 @@ export function CapTableAnimation() {
         {/* Comunidad */}
         <text x={g.crowdLabel.x} y={g.crowdLabel.y} textAnchor={g.crowdLabel.anchor} className="fill-current text-foreground" style={{ fontSize: 15, fontWeight: 500 }}>
           {t.crowd}
-          {desk && (
-            <tspan className="fill-current text-text-tertiary" style={{ fontWeight: 400 }} dx={8}>
-              {t.crowdSub}
-            </tspan>
-          )}
         </text>
-        {!desk && (
-          <text x={g.crowdLabel.x} y={g.crowdLabel.y + 18} textAnchor="middle" className="fill-current text-text-tertiary" style={{ fontSize: 13 }}>
-            {t.crowdSub}
-          </text>
-        )}
+        {/* 20/12/2026: el subtitulo va siempre en su propia linea (es mas largo). */}
+        <text x={g.crowdLabel.x} y={g.crowdLabel.y + 19} textAnchor={g.crowdLabel.anchor} className="fill-current text-text-tertiary" style={{ fontSize: 13 }}>
+          {t.crowdSub}
+        </text>
         {crowd.map((p, i) => (
           <circle
             key={`c${i}`}
