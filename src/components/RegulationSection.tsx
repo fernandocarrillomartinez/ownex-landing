@@ -59,8 +59,8 @@ const guaranteesCopy: Localized<Guarantee[]> = {
     },
     {
       title: "La propiedad de cada inversor consta en un registro",
-      how: "Una entidad del registro (ERIR), cuya designación consta en la CNMV, inscribe a cada titular y expide su certificado de legitimación.",
-      ref: "Ley 6/2023, arts. 8 y 14",
+      how: "La entidad responsable de la administración de la inscripción y registro (ERIR), designada en el documento de la emisión, inscribe los valores a nombre de cada titular y puede expedir su certificado de legitimación.",
+      ref: "Ley 6/2023, arts. 8, 10 y 14",
     },
     {
       title: "Los fondos van directos a la emisión",
@@ -81,8 +81,8 @@ const guaranteesCopy: Localized<Guarantee[]> = {
     },
     {
       title: "Each investor's ownership is on a register",
-      how: "A registry entity (ERIR), whose appointment is on record at the CNMV, records each holder and issues their legitimation certificate.",
-      ref: "Law 6/2023, arts. 8 and 14",
+      how: "The entity responsible for administering the registration of the securities (ERIR), appointed in the issuance document, records them in each holder's name and can issue their legitimation certificate.",
+      ref: "Law 6/2023, arts. 8, 10 and 14",
     },
     {
       title: "Funds go straight to the issuance",
@@ -102,7 +102,7 @@ const COPY = {
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
     receiveEyebrow: "Qué recibe el inversor",
     receiveTitle: "Participaciones reales de tu empresa.",
-    receiveBody: "Con los mismos derechos económicos que cualquier socio, inscritas en un registro oficial a su nombre y con su certificado. Es una sociedad de las de siempre, con la propiedad digitalizada.",
+    receiveBody: "Con los mismos derechos económicos que cualquier socio, inscritas a su nombre en el registro de la ERIR, con su certificado de legitimación. Es una sociedad de las de siempre, con la propiedad digitalizada.",
     receivePoints: ["Derechos económicos plenos", "Inscripción a nombre del titular", "Certificado de legitimación"],
     partner: "Partner jurídico",
     partnerBody: "Valida cada emisión antes de su lanzamiento.",
@@ -116,7 +116,7 @@ const COPY = {
     norms: ["Law 6/2023 (LMVSI)", "Royal Decree 814/2023", "Law 10/2010"],
     receiveEyebrow: "What the investor gets",
     receiveTitle: "Real shares in your company.",
-    receiveBody: "With the same economic rights as any other shareholder, recorded in an official registry in their name and with their certificate. It is a company like any other, with digitised ownership.",
+    receiveBody: "With the same economic rights as any other shareholder, recorded in their name in the ERIR's register, with their legitimation certificate. It is a company like any other, with digitised ownership.",
     receivePoints: ["Full economic rights", "Recorded in the holder's name", "Legitimation certificate"],
     partner: "Legal partner",
     partnerBody: "Validates every issuance before it launches.",

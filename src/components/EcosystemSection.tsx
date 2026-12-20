@@ -85,8 +85,8 @@ const COPY = {
       brand: {
         name: "Tu marca",
         short: "Emisora",
-        does: "Emite sus participaciones, fija las condiciones y se relaciona con su comunidad. Recibe los fondos en su propia cuenta.",
-        rule: "Emite sin licencia propia, al amparo de la Ley 6/2023.",
+        does: "Emite sus valores, fija las condiciones y se relaciona con su comunidad. Recibe los fondos en su propia cuenta.",
+        rule: "Emite al amparo de la Ley 6/2023.",
         withOwnex: "Contrata la plataforma y decide cada paso.",
       },
       community: {
@@ -111,10 +111,10 @@ const COPY = {
         withOwnex: "Ownex le facilita el expediente; la validación es solo suya.",
       },
       erir: {
-        name: "Entidad del registro",
+        name: "Entidad responsable de la inscripción y registro",
         short: "ERIR",
         does: "Inscribe a cada titular y expide su certificado de legitimación.",
-        rule: "Ley 6/2023; su designación consta en la CNMV.",
+        rule: "Designada en el documento de la emisión (Ley 6/2023, art. 8).",
         withOwnex: "La plataforma se integra con su registro de titulares.",
       },
       notary: {
@@ -188,8 +188,8 @@ const COPY = {
       brand: {
         name: "Your brand",
         short: "Issuer",
-        does: "Issues its shares, sets the terms and engages with its community. Receives the funds in its own account.",
-        rule: "Issues with no licence of its own, under Law 6/2023.",
+        does: "Issues its securities, sets the terms and engages with its community. Receives the funds in its own account.",
+        rule: "Issues under Law 6/2023.",
         withOwnex: "Hires the platform and decides every step.",
       },
       community: {
@@ -217,7 +217,7 @@ const COPY = {
         name: "Registry entity",
         short: "ERIR",
         does: "Records each holder and issues their legitimation certificate.",
-        rule: "Law 6/2023; its appointment is on record at the CNMV.",
+        rule: "Appointed in the issuance document (Law 6/2023, art. 8).",
         withOwnex: "The platform integrates with its register of holders.",
       },
       notary: {

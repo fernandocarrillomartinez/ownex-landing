@@ -163,7 +163,7 @@ const COPY = {
     apartSub: "Estas partidas no están incluidas en la cuota. Las abonas directamente a cada entidad.",
     apartList: [
       { name: "ESI", desc: "Entidad autorizada que valida la información al inversor" },
-      { name: "ERIR", desc: "Entidad responsable del registro de cada titular" },
+      { name: "ERIR", desc: "Entidad responsable de la administración de la inscripción y registro de los valores" },
       { name: "Notaría y Registro Mercantil", desc: "En su caso" },
       { name: "Constitución de SPVs", desc: "Gastos, en su caso" },
     ],
@@ -278,7 +278,7 @@ const COPY = {
     apartSub: "These items are not included in the fee. You pay each entity directly.",
     apartList: [
       { name: "ESI", desc: "Authorised firm that validates the information given to investors" },
-      { name: "ERIR", desc: "Registry entity that records every holder" },
+      { name: "ERIR", desc: "Entity responsible for administering the registration of the securities" },
       { name: "Notary and Commercial Registry", desc: "Where applicable" },
       { name: "SPV incorporation", desc: "Costs, where applicable" },
     ],
@@ -418,11 +418,21 @@ export function PricingSection() {
                 as="li"
                 key={tier.id}
                 delay={i * 60}
-                className={cn(
-                  "glass-card flex flex-col p-4 transition-shadow duration-300 sm:p-6",
-                  on && "ring-2 ring-emerald-400",
-                )}
+                className="glass-card relative flex flex-col p-4 sm:p-6"
               >
+                {/*
+                  El realce del tramo activo va en un elemento propio y NO en la clase
+                  del <li>: `Reveal` anade `is-visible` directamente en el DOM, y si
+                  React reescribe la clase al cambiar de tramo la borra y la tarjeta
+                  se queda invisible (fallo visto el 20/12/2026 en S y M).
+                */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute inset-0 rounded-[inherit] ring-2 ring-emerald-400 transition-opacity duration-300",
+                    on ? "opacity-100" : "opacity-0",
+                  )}
+                />
                 <div className="flex items-center justify-between gap-2">
                   <span
                     aria-label={`${t.sizeLabel} ${tier.id}`}

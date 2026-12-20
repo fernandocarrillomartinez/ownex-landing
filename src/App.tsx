@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Navbar } from "./components/Navbar";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { HeroSection } from "./components/HeroSection";
-import { ProcessScroll } from "./components/ProcessScroll";
+import { HowItWorks } from "./components/HowItWorks";
 import { PortalBuilder } from "./components/PortalBuilder";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FAQSection } from "./components/FAQSection";
@@ -101,7 +101,7 @@ function Page() {
         </div>
         <div id="how">
           <EcosystemSection />
-          <ProcessScroll />
+          <HowItWorks />
         </div>
         <div id="legal">
           <RegulationSection />
