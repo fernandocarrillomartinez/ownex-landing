@@ -29,27 +29,29 @@ const LAYOUT: Record<NodeId, { x: number; y: number; icon: LucideIcon }> = {
   ownex: { x: 50, y: 50, icon: Building2 },
   brand: { x: 9, y: 50, icon: Store },
   community: { x: 91, y: 50, icon: Users },
-  law: { x: 17, y: 23, icon: Scale },
-  esi: { x: 38, y: 14, icon: BadgeCheck },
-  erir: { x: 61, y: 23, icon: Landmark },
-  tech: { x: 82, y: 14, icon: Network },
-  notary: { x: 31, y: 76, icon: ScrollText },
-  kyc: { x: 53, y: 79, icon: Fingerprint },
-  payments: { x: 77, y: 76, icon: Banknote },
+  law: { x: 16, y: 27, icon: Scale },
+  esi: { x: 37, y: 12, icon: BadgeCheck },
+  erir: { x: 63, y: 12, icon: Landmark },
+  tech: { x: 84, y: 27, icon: Network },
+  notary: { x: 31, y: 71, icon: ScrollText },
+  kyc: { x: 69, y: 71, icon: Fingerprint },
+  payments: { x: 50, y: 92, icon: Banknote },
 };
 
-/* Posiciones del esquema en movil: nueve piezas cada 40 grados, radio 37. */
+/* Movil, simetrico respecto al eje vertical: cuatro piezas arriba cada 36 grados,
+   marca y comunidad a los lados, pagos abajo sobre el arco del dinero y notaria e
+   identidad algo mas dentro para no pisar ese arco. */
 const RADIAL: Record<NodeId, { x: number; y: number }> = {
   ownex: { x: 50, y: 50 },
   community: { x: 87.0, y: 50.0 },
-  payments: { x: 78.3, y: 73.8 },
-  kyc: { x: 56.4, y: 86.4 },
-  notary: { x: 31.5, y: 82.0 },
-  brand: { x: 15.2, y: 62.7 },
-  law: { x: 15.2, y: 37.3 },
-  esi: { x: 31.5, y: 18.0 },
-  erir: { x: 56.4, y: 13.6 },
-  tech: { x: 78.3, y: 26.2 },
+  kyc: { x: 65.5, y: 72.1 },
+  payments: { x: 50.0, y: 87.0 },
+  notary: { x: 34.5, y: 72.1 },
+  brand: { x: 13.0, y: 50.0 },
+  law: { x: 20.1, y: 28.3 },
+  esi: { x: 38.6, y: 14.8 },
+  erir: { x: 61.4, y: 14.8 },
+  tech: { x: 79.9, y: 28.3 },
 };
 
 const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc", "payments", "tech", "community"];
@@ -359,9 +361,9 @@ export function EcosystemSection() {
                   />
                 );
               })}
-              {/* El dinero: comunidad → pagos → marca, por debajo de Ownex. */}
+              {/* El dinero: un unico arco simetrico comunidad → pagos → marca, por debajo de todo. */}
               <path
-                d={`M ${LAYOUT.community.x} ${LAYOUT.community.y} C 91 66, 86 76, ${LAYOUT.payments.x} ${LAYOUT.payments.y} C 70 99, 20 101, ${LAYOUT.brand.x} ${LAYOUT.brand.y}`}
+                d={`M ${LAYOUT.community.x} ${LAYOUT.community.y} A 41 42 0 0 1 ${LAYOUT.brand.x} ${LAYOUT.brand.y}`}
                 fill="none"
                 vectorEffect="non-scaling-stroke"
                 strokeWidth={2}
@@ -462,7 +464,7 @@ export function EcosystemSection() {
                 );
               })}
               <path
-                d={`M ${RADIAL.community.x} ${RADIAL.community.y} Q 95 72 ${RADIAL.payments.x} ${RADIAL.payments.y} Q 45 104 ${RADIAL.brand.x} ${RADIAL.brand.y}`}
+                d={`M ${RADIAL.community.x} ${RADIAL.community.y} A 37 37 0 0 1 ${RADIAL.brand.x} ${RADIAL.brand.y}`}
                 fill="none"
                 vectorEffect="non-scaling-stroke"
                 strokeWidth={2}
