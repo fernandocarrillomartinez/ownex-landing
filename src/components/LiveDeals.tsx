@@ -157,6 +157,7 @@ export function LiveDeals() {
                     alt={d.photoAlt}
                     loading="lazy"
                     decoding="async"
+                    onError={(e) => (e.currentTarget.style.display = "none")}
                     className="deal-photo absolute inset-0 h-full w-full object-cover"
                   />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B0D0C] via-[#0B0D0C]/35 to-transparent" />

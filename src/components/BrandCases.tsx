@@ -3,7 +3,6 @@ import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { track } from "../lib/analytics";
 import { useCopy } from "../i18n/locale";
-import { CaseArt } from "./CaseArt";
 
 /**
  * CASOS CON MARCAS INVENTADAS - WEB NUEVA, 20/12/2026.
@@ -18,15 +17,20 @@ import { CaseArt } from "./CaseArt";
  * nombre) para que se lea como portales distintos sobre la misma plataforma.
  */
 
-type BrandStyle = { color: string; ink: string; icon: LucideIcon; font: React.CSSProperties };
+type BrandStyle = { color: string; ink: string; icon: LucideIcon; font: React.CSSProperties; photo: string };
+
+/* 21/12/2026: fotos reales del sector (Unsplash, licencia libre, uso comercial) en
+   lugar de las ilustraciones de CaseArt, que se veian artificiales. Todas son de
+   2014 a 2022, anteriores a la imagen generada por IA. */
+const ph = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
 
 const BRANDS: BrandStyle[] = [
-  { color: "#1F1B16", ink: "#F5EFE6", icon: Shirt, font: { fontWeight: 300, letterSpacing: "0.22em", textTransform: "uppercase" } },
-  { color: "#6B1E2E", ink: "#F7E7D9", icon: Wine, font: { fontWeight: 500, letterSpacing: "0.02em", fontStyle: "italic" } },
-  { color: "#1D4ED8", ink: "#FFFFFF", icon: Dumbbell, font: { fontWeight: 700, letterSpacing: "-0.03em" } },
-  { color: "#C2410C", ink: "#FFF7ED", icon: UtensilsCrossed, font: { fontWeight: 600, letterSpacing: "0.04em" } },
-  { color: "#0F5257", ink: "#E6F4F1", icon: BedDouble, font: { fontWeight: 400, letterSpacing: "0.05em", textTransform: "uppercase" } },
-  { color: "#3F4A3C", ink: "#EEF2E8", icon: Building2, font: { fontWeight: 500, letterSpacing: "-0.01em" } },
+  { color: "#1F1B16", ink: "#F5EFE6", icon: Shirt, font: { fontWeight: 300, letterSpacing: "0.22em", textTransform: "uppercase" }, photo: ph("1532453288672-3a27e9be9efd") },
+  { color: "#6B1E2E", ink: "#F7E7D9", icon: Wine, font: { fontWeight: 500, letterSpacing: "0.02em", fontStyle: "italic" }, photo: ph("1515780304575-29b36819b53f") },
+  { color: "#1D4ED8", ink: "#FFFFFF", icon: Dumbbell, font: { fontWeight: 700, letterSpacing: "-0.03em" }, photo: ph("1658723826297-fe4d1b1e6600") },
+  { color: "#C2410C", ink: "#FFF7ED", icon: UtensilsCrossed, font: { fontWeight: 600, letterSpacing: "0.04em" }, photo: ph("1627947063935-55577ec3c2e1") },
+  { color: "#0F5257", ink: "#E6F4F1", icon: BedDouble, font: { fontWeight: 400, letterSpacing: "0.05em", textTransform: "uppercase" }, photo: ph("1607816420124-038873dbd26b") },
+  { color: "#3F4A3C", ink: "#EEF2E8", icon: Building2, font: { fontWeight: 500, letterSpacing: "-0.01em" }, photo: ph("1416331108676-a22ccb276e35") },
 ];
 
 type Case = {
@@ -285,18 +289,21 @@ export function BrandCases() {
               >
                 {/* Cabecera con la marca: su portal en Ownex */}
                 <div className="relative overflow-hidden p-5" style={{ backgroundColor: b.color, color: b.ink }}>
-                  {/* Escena del proyecto, detras de la marca (CaseArt.tsx) */}
-                  <CaseArt
-                    index={i}
-                    color={b.ink}
-                    className="case-art pointer-events-none absolute -bottom-1 right-0 h-[118px] w-[62%] opacity-50"
+                  {/* Foto real del sector, con el color de la marca por encima */}
+                  <img
+                    src={b.photo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => (e.currentTarget.style.display = "none")}
+                    className="case-photo pointer-events-none absolute inset-0 h-full w-full object-cover"
                   />
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"
-                    style={{ background: `linear-gradient(90deg, ${b.color} 28%, transparent 75%)` }}
+                    style={{ background: `linear-gradient(180deg, ${b.color}40 0%, ${b.color}99 45%, ${b.color}F2 100%)` }}
                   />
-                  <div className="relative mb-10 flex items-center justify-between gap-3">
+                  <div className="relative mb-16 flex items-center justify-between gap-3">
                     <span
                       className="inline-flex items-center gap-1 rounded-full px-2 py-[3px] text-[11px]"
                       style={{ backgroundColor: "#FFFFFF24" }}

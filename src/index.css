@@ -2644,3 +2644,6 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
 .deal-photo { filter: saturate(0.9) contrast(1.05); transition: transform 0.8s ease; }
 .deal-card:hover .deal-photo { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .deal-photo { transition: none; } }
+.case-photo { transition: transform 0.8s ease; }
+.glass-card:hover .case-photo { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .case-photo { transition: none; } }
