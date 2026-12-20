@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Scale, ScrollText, Store, Users } from "lucide-react";
+import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Network, Scale, ScrollText, Store, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
@@ -20,7 +20,7 @@ import { useCopy } from "../i18n/locale";
  * terceros; que los valide el despacho antes de publicar.
  */
 
-type NodeId = "ownex" | "brand" | "community" | "law" | "esi" | "erir" | "notary" | "kyc" | "payments";
+type NodeId = "ownex" | "brand" | "community" | "law" | "esi" | "erir" | "notary" | "kyc" | "payments" | "tech";
 
 type NodeCopy = { name: string; short: string; does: string; rule: string; withOwnex: string };
 
@@ -29,28 +29,30 @@ const LAYOUT: Record<NodeId, { x: number; y: number; icon: LucideIcon }> = {
   ownex: { x: 50, y: 50, icon: Building2 },
   brand: { x: 9, y: 50, icon: Store },
   community: { x: 91, y: 50, icon: Users },
-  law: { x: 24, y: 20, icon: Scale },
-  esi: { x: 50, y: 16, icon: BadgeCheck },
-  erir: { x: 76, y: 20, icon: Landmark },
+  law: { x: 17, y: 23, icon: Scale },
+  esi: { x: 38, y: 14, icon: BadgeCheck },
+  erir: { x: 61, y: 23, icon: Landmark },
+  tech: { x: 82, y: 14, icon: Network },
   notary: { x: 31, y: 76, icon: ScrollText },
   kyc: { x: 53, y: 79, icon: Fingerprint },
   payments: { x: 77, y: 76, icon: Banknote },
 };
 
-/* Posiciones del esquema en movil: circulo de radio 37 alrededor del centro. */
+/* Posiciones del esquema en movil: nueve piezas cada 40 grados, radio 37. */
 const RADIAL: Record<NodeId, { x: number; y: number }> = {
   ownex: { x: 50, y: 50 },
-  community: { x: 87, y: 50 },
-  payments: { x: 76, y: 76 },
-  kyc: { x: 50, y: 87 },
-  notary: { x: 24, y: 76 },
-  brand: { x: 13, y: 50 },
-  law: { x: 24, y: 24 },
-  esi: { x: 50, y: 13 },
-  erir: { x: 76, y: 24 },
+  community: { x: 87.0, y: 50.0 },
+  payments: { x: 78.3, y: 73.8 },
+  kyc: { x: 56.4, y: 86.4 },
+  notary: { x: 31.5, y: 82.0 },
+  brand: { x: 15.2, y: 62.7 },
+  law: { x: 15.2, y: 37.3 },
+  esi: { x: 31.5, y: 18.0 },
+  erir: { x: 56.4, y: 13.6 },
+  tech: { x: 78.3, y: 26.2 },
 };
 
-const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc", "payments", "community"];
+const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc", "payments", "tech", "community"];
 
 const COPY = {
   es: {
@@ -64,6 +66,7 @@ const COPY = {
       notary: ["Escritura pública", "Inscripción registral", "Fe pública"],
       kyc: ["Verificación de identidad", "Firma electrónica", "Prevención del blanqueo"],
       payments: ["Pago desde su banco", "Directo a la emisión", "Ownex no custodia fondos"],
+      tech: ["Seguro y trazable", "Ley 6/2023, art. 6", "Miles de inversores, un panel"],
     } as Record<NodeId, string[]>,
     eyebrow: "La plataforma",
     title: "Ownex, en el centro de tu emisión.",
@@ -79,6 +82,7 @@ const COPY = {
       notary: "Notaría",
       kyc: "Identidad",
       payments: "Pagos",
+      tech: "Tecnología",
     } as Record<NodeId, string>,
     legendCoord: "Coordinación Ownex",
     legendMoney: "Recorrido del dinero",
@@ -149,6 +153,13 @@ const COPY = {
         rule: "Proveedor de pagos autorizado.",
         withOwnex: "Ownex no recibe ni custodia fondos en ningún momento.",
       },
+      tech: {
+        name: "Tecnología DLT",
+        short: "Registro distribuido",
+        does: "Los valores se emiten representados mediante tecnología de registro distribuido: cada titularidad queda anotada de forma segura, trazable y actualizada.",
+        rule: "Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión, art. 6.",
+        withOwnex: "Permite gestionar a miles de inversores con la misma sencillez que a unos pocos, desde un único panel.",
+      },
     } as Record<NodeId, NodeCopy>,
     doTitle: "Qué hace Ownex",
     dos: [
@@ -178,6 +189,7 @@ const COPY = {
       notary: ["Public deed", "Registry filing", "Notarial attestation"],
       kyc: ["Identity checks", "Electronic signature", "Anti-money laundering"],
       payments: ["Paid from their bank", "Straight to the issuance", "Ownex holds no funds"],
+      tech: ["Secure and traceable", "Law 6/2023, art. 6", "Thousands of investors, one panel"],
     } as Record<NodeId, string[]>,
     eyebrow: "The platform",
     title: "Ownex, at the centre of your issuance.",
@@ -193,6 +205,7 @@ const COPY = {
       notary: "Notary",
       kyc: "Identity",
       payments: "Payments",
+      tech: "Technology",
     } as Record<NodeId, string>,
     legendCoord: "Ownex coordination",
     legendMoney: "Flow of money",
@@ -263,6 +276,13 @@ const COPY = {
         rule: "Authorised payment provider.",
         withOwnex: "Ownex never receives or holds funds.",
       },
+      tech: {
+        name: "DLT technology",
+        short: "Distributed ledger",
+        does: "The securities are issued in book-entry form using distributed ledger technology: every holding is recorded securely, traceably and up to date.",
+        rule: "Law 6/2023 on Securities Markets and Investment Services, art. 6.",
+        withOwnex: "Lets you manage thousands of investors as easily as a handful, from a single panel.",
+      },
     } as Record<NodeId, NodeCopy>,
     doTitle: "What Ownex does",
     dos: [
@@ -284,7 +304,7 @@ const COPY = {
 };
 
 /* Lineas del diagrama en el mismo sistema de % (viewBox 100x100, estirado). */
-const COORD_LINES: NodeId[] = ["brand", "community", "law", "esi", "erir", "notary", "kyc", "payments"];
+const COORD_LINES: NodeId[] = ["brand", "community", "law", "esi", "erir", "notary", "kyc", "payments", "tech"];
 
 export function EcosystemSection() {
   const t = useCopy(COPY);
