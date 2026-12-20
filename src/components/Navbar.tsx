@@ -20,18 +20,18 @@ import { useCopy, type Localized } from "../i18n/locale";
 */
 const NAV: Localized<{ label: string; href: string }[]> = {
   es: [
-    { label: "Cómo funciona", href: "#how" },
     { label: "Regulación", href: "#legal" },
-    { label: "Plataforma", href: "#platform" },
+    { label: "Cómo funciona", href: "#how" },
+    { label: "Casos", href: "#platform" },
     { label: "Planes", href: "#pricing" },
-    { label: "Recursos", href: "#resources" },
+    { label: "Preguntas", href: "#resources" },
   ],
   en: [
-    { label: "How it works", href: "#how" },
     { label: "Regulation", href: "#legal" },
-    { label: "Platform", href: "#platform" },
+    { label: "How it works", href: "#how" },
+    { label: "Cases", href: "#platform" },
     { label: "Plans", href: "#pricing" },
-    { label: "Resources", href: "#resources" },
+    { label: "FAQ", href: "#resources" },
   ],
 };
 
