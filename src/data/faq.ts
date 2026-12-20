@@ -73,107 +73,81 @@ import type { Localized } from "../i18n/locale";
 const NB = " ";
 
 export const faqItems: Localized<AccordionItem[]> = {
+  /*
+    RECORTE 20/12/2026 (peticion de Fernando: quitar redundancias). Fuera "¿Para
+    que negocios?" (lo cuentan los casos) y la parte de coste (esta en Planes).
+    "¿Quien responde?" se queda en una frase: el detalle esta en el apartado legal.
+  */
   es: [
     {
       id: "faq-crowdfunding",
       question: "¿Esto es crowdfunding?",
-      answer: [
-        "No. En una plataforma de crowdfunding tu proyecto compite con miles de otros ante inversores que no te conocen, y la relación termina cuando acaba la campaña.",
-        "Con Ownex la ronda se dirige solo a tu comunidad y bajo tu marca. Después del cierre, tus inversores siguen su posición, activan beneficios y participan en las decisiones desde su portal.",
-      ],
+      answer:
+        "No. La ronda se dirige a tu comunidad y bajo tu marca, y la relación sigue después del cierre: tus inversores consultan su posición y disfrutan de sus ventajas desde su portal.",
     },
     {
       id: "faq-equity",
-      question: "¿Qué reciben exactamente los inversores? ¿Acciones, deuda o híbridos?",
-      answer: [
-        "En equity, participan en el capital a través de un vehículo que agrupa a todos en una sola línea de tu cap table. La dilución depende del tamaño de la ronda y de la valoración.",
-        "En deuda, prestan a tu negocio a cambio de un cupón y de la devolución del principal al vencimiento. No hay dilución y es una forma de empezar cuando la caja lo permite.",
-        "Los instrumentos híbridos, como los convertibles o los préstamos participativos, combinan ambos y se diseñan según cada caso.",
-        "En esta web «accionista» se usa como término divulgativo. La posición jurídica exacta depende de la forma societaria del vehículo.",
-      ],
-    },
-    {
-      id: "faq-marcas",
-      question: "¿Para qué tipo de negocios está diseñado?",
+      question: "¿Qué reciben exactamente los inversores?",
       answer:
-        "Para empresas con una comunidad o una red de inversores propia y un plan de crecimiento que requiere capital: marcas de consumo, deporte y bienestar, restauración, hoteles, moda y proyectos inmobiliarios.",
+        "Depende del instrumento. Con acciones, entran en el capital, normalmente a través de un vehículo que los agrupa en una sola línea de tu cap table. Con deuda, prestan a cambio de un interés, sin dilución. Las estructuras híbridas se diseñan para cada caso.",
     },
     {
       id: "faq-capital",
       question: "¿Cuánto capital puede levantar un negocio?",
-      answer: `Desde unos 100.000${NB}€, para una marca que quiere socios entre sus clientes, hasta varios millones para financiar un proyecto. El importe lo deciden sobre todo las finanzas de tu negocio. En Planes puedes calcular lo que te costaría emitir.`,
+      answer: `Desde unos 100.000${NB}€ hasta varios millones. El importe lo deciden sobre todo las finanzas de tu negocio.`,
     },
     {
       id: "faq-quien-responde",
-      question: "¿Necesita el negocio licencia financiera? ¿Quién responde de qué?",
-      answer: [
-        "La sociedad emite al amparo de la Ley 6/2023 y responde de la información que da a sus inversores. Las funciones reguladas las prestan entidades autorizadas.",
-        "Una entidad autorizada (ESI o EAF) valida esa información y supervisa la comercialización, y la entidad del registro (ERIR) inscribe a cada titular. Ownex aporta la plataforma y coordina a todas las partes. No custodia el dinero ni lleva el registro.",
-      ],
+      question: "¿Necesita el negocio licencia financiera?",
+      answer:
+        "No. La sociedad emite al amparo de la Ley 6/2023 y las funciones reguladas las prestan entidades autorizadas. Ownex aporta la plataforma y coordina, sin custodiar fondos ni llevar el registro.",
     },
     {
       id: "faq-especulacion",
       question: "¿Tiene relación con activos especulativos?",
       answer:
-        "No. Tus inversores reciben valores de una sociedad real, emitidos con entidades reguladas bajo la ley española. La tecnología se usa para llevar el registro y automatizar el cumplimiento. Hoy no hay cotización ni compraventa diaria de posiciones.",
+        "No. Tus inversores reciben valores de una sociedad real, emitidos bajo la ley española. La tecnología se usa para llevar el registro y automatizar el cumplimiento.",
     },
     {
       id: "faq-coste-plazo",
-      question: "¿Cuánto cuesta y cuánto tiempo lleva?",
-      answer:
-        "De la estructuración a la emisión activa pasan entre 8 y 12 semanas. El coste tiene dos partes: una cuota fija de Ownex según el tamaño de tu emisión, sin porcentajes sobre lo que captas, y los honorarios de terceros (despacho, entidad autorizada, registro y notaría), que se repercuten a coste. Después, un plan anual a tu medida. En Planes tienes los precios y una calculadora.",
+      question: "¿Cuánto tiempo lleva?",
+      answer: "Entre 8 y 12 semanas, desde que planteamos la emisión hasta abrir la ronda.",
     },
   ],
   en: [
     {
       id: "faq-crowdfunding",
       question: "Is this crowdfunding?",
-      answer: [
-        "No. On a crowdfunding platform your project competes with thousands of others for investors who don't know you, and the relationship ends when the campaign does.",
-        "With Ownex the round is aimed only at your community and runs under your brand. After closing, your investors follow their position, activate benefits and take part in decisions from their portal.",
-      ],
+      answer:
+        "No. The round is aimed at your community and runs under your brand, and the relationship continues after closing: your investors check their position and enjoy their perks from their portal.",
     },
     {
       id: "faq-equity",
-      question: "What exactly do investors receive? Equity, debt or hybrids?",
-      answer: [
-        "With equity, they hold a stake through a vehicle that groups everyone into a single line of your cap table. Dilution depends on the size of the round and on the valuation.",
-        "With debt, they lend to your business in exchange for a coupon and repayment of the principal at maturity. There is no dilution, and it is a way to start when your cash flow allows it.",
-        "Hybrid instruments, such as convertibles or participating loans, combine both and are designed case by case.",
-        "This website uses “shareholder” as a plain-language term. The exact legal position depends on the corporate form of the vehicle.",
-      ],
-    },
-    {
-      id: "faq-marcas",
-      question: "What kind of businesses is it designed for?",
+      question: "What exactly do investors receive?",
       answer:
-        "For companies with a community or their own investor network and a growth plan that calls for capital: consumer brands, sport and wellness, restaurants, hotels, fashion and real estate projects.",
+        "It depends on the instrument. With shares, they join the capital, usually through a vehicle that groups them into a single line of your cap table. With debt, they lend in exchange for interest, with no dilution. Hybrid structures are designed case by case.",
     },
     {
       id: "faq-capital",
       question: "How much capital can a business raise?",
-      answer:
-        "From around €100,000, for a brand that wants shareholders among its customers, up to several million to fund a project. The amount is decided mostly by your business's finances. In Plans you can work out what issuing would cost you.",
+      answer: "From around €100,000 to several million. The amount is decided mostly by your business's finances.",
     },
     {
       id: "faq-quien-responde",
-      question: "Does the business need a financial licence? Who is responsible for what?",
-      answer: [
-        "The company issues under Law 6/2023 and is responsible for the information it gives its investors. The regulated functions are carried out by authorised entities.",
-        "An authorised firm (ESI or EAF) validates that information and supervises the marketing, and the registry entity (ERIR) records each holder. Ownex provides the platform and coordinates every party. It does not hold the money and does not keep the register.",
-      ],
+      question: "Does the business need a financial licence?",
+      answer:
+        "No. The company issues under Law 6/2023 and the regulated functions are carried out by authorised entities. Ownex provides the platform and coordinates, without holding funds or keeping the register.",
     },
     {
       id: "faq-especulacion",
       question: "Is this related to speculative assets?",
       answer:
-        "No. Your investors receive securities in a real company, issued with regulated entities under Spanish law. The technology is used to keep the register and automate compliance. Today there is no listing and no day-to-day trading of positions.",
+        "No. Your investors receive securities in a real company, issued under Spanish law. The technology is used to keep the register and automate compliance.",
     },
     {
       id: "faq-coste-plazo",
-      question: "How much does it cost and how long does it take?",
-      answer:
-        "It takes 8 to 12 weeks from structuring to a live issuance. The cost has two parts: a fixed Ownex fee based on the size of your issuance, with no percentage of what you raise, and third-party fees (law firm, authorised firm, registry and notary), passed on at cost. After that, an annual plan that suits you. Plans has the prices and a calculator.",
+      question: "How long does it take?",
+      answer: "Between 8 and 12 weeks, from shaping the issuance to opening the round.",
     },
   ],
 };

@@ -54,9 +54,9 @@ const ORDER: NodeId[] = ["ownex", "brand", "law", "esi", "erir", "notary", "kyc"
 
 const COPY = {
   es: {
-    eyebrow: "Cómo funciona",
-    title: "Tu primera ronda con tu comunidad, en una sola plataforma.",
-    body: "Ownex aporta la tecnología y coordina a cada parte de la emisión. Cada función regulada la presta una entidad autorizada, y los fondos nunca pasan por Ownex.",
+    eyebrow: "La plataforma",
+    title: "Ownex, en el centro de tu emisión.",
+    body: "Una sola plataforma y un solo interlocutor para todas las partes.",
     hint: "Pulsa cada pieza para ver su papel.",
     mobileLabels: {
       ownex: "Ownex",
@@ -99,20 +99,20 @@ const COPY = {
       law: {
         name: "Despacho de abogados",
         short: "Documentación legal",
-        does: "Redacta el acuerdo de emisión, la estructura del vehículo y el Documento de Oferta.",
+        does: "Redacta el acuerdo de emisión, la estructura del vehículo y el documento de la emisión.",
         rule: "Asesoramiento jurídico de la emisión.",
         withOwnex: "Ownex coordina el calendario y la entrega de documentos.",
       },
       esi: {
         name: "Entidad autorizada",
-        short: "ESI o EAF",
+        short: "ESI",
         does: "Valida la información que recibe el inversor antes de abrir la emisión y supervisa cómo se comercializa.",
         rule: "Entidad autorizada y supervisada por la CNMV.",
         withOwnex: "Ownex le facilita el expediente; la validación es solo suya.",
       },
       erir: {
-        name: "Entidad responsable de la inscripción y registro",
-        short: "ERIR",
+        name: "Registro (ERIR)",
+        short: "Entidad responsable de la inscripción y registro",
         does: "Inscribe a cada titular y expide su certificado de legitimación.",
         rule: "Designada en el documento de la emisión (Ley 6/2023, art. 8).",
         withOwnex: "La plataforma se integra con su registro de titulares.",
@@ -157,9 +157,9 @@ const COPY = {
     norms: ["Ley 6/2023 (LMVSI)", "Real Decreto 814/2023", "Ley 10/2010"],
   },
   en: {
-    eyebrow: "How it works",
-    title: "Your first round with your community, on one platform.",
-    body: "Ownex provides the technology and coordinates every party in the issuance. Every regulated function is carried out by an authorised entity, and funds never pass through Ownex.",
+    eyebrow: "The platform",
+    title: "Ownex, at the centre of your issuance.",
+    body: "One platform and one point of contact for every party.",
     hint: "Tap each piece to see its role.",
     mobileLabels: {
       ownex: "Ownex",
@@ -202,20 +202,20 @@ const COPY = {
       law: {
         name: "Law firm",
         short: "Legal documentation",
-        does: "Drafts the issuance resolution, the vehicle structure and the Offering Document.",
+        does: "Drafts the issuance resolution, the vehicle structure and the issuance document.",
         rule: "Legal advice on the issuance.",
         withOwnex: "Ownex coordinates the timeline and document delivery.",
       },
       esi: {
         name: "Authorised firm",
-        short: "ESI or EAF",
+        short: "ESI",
         does: "Validates the information the investor receives before the issuance opens and supervises how it is marketed.",
         rule: "Authorised and supervised by the CNMV.",
         withOwnex: "Ownex hands over the file; validation is theirs alone.",
       },
       erir: {
-        name: "Registry entity",
-        short: "ERIR",
+        name: "Registry (ERIR)",
+        short: "Entity responsible for registration",
         does: "Records each holder and issues their legitimation certificate.",
         rule: "Appointed in the issuance document (Law 6/2023, art. 8).",
         withOwnex: "The platform integrates with its register of holders.",
@@ -444,20 +444,8 @@ export function EcosystemSection() {
           <div className="glass-card flex flex-col p-6" aria-live="polite">
             <p className="label-caps mb-3">{node.short}</p>
             <h3 className="mb-5 text-headline text-foreground">{node.name}</h3>
-            <dl className="space-y-4">
-              <div>
-                <dt className="mb-1 text-micro uppercase text-text-tertiary">{t.doesLabel}</dt>
-                <dd className="text-body text-text-secondary">{node.does}</dd>
-              </div>
-              <div>
-                <dt className="mb-1 text-micro uppercase text-text-tertiary">{t.ruleLabel}</dt>
-                <dd className="text-body text-text-secondary">{node.rule}</dd>
-              </div>
-              <div>
-                <dt className="mb-1 text-micro uppercase text-text-tertiary">{t.withOwnexLabel}</dt>
-                <dd className="text-body text-foreground">{node.withOwnex}</dd>
-              </div>
-            </dl>
+            {/* 20/12/2026: solo "que hace". El marco legal ya esta en el apartado legal. */}
+            <p className="text-body text-text-secondary">{node.does}</p>
             <p className="mt-auto pt-6 text-caption text-text-tertiary">{t.hint}</p>
           </div>
         </Reveal>

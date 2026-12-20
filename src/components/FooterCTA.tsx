@@ -29,10 +29,10 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
 
 const COPY = {
   es: {
-    eyebrow: "Contáctanos",
-    titleA: "Pide tu presupuesto.",
-    titleB: "Analicemos tu caso.",
-    body: "Déjanos tus datos y analizamos la viabilidad, el instrumento y la estructura de tu emisión. Te enviamos un presupuesto cerrado.",
+    eyebrow: "Contacto",
+    titleA: "Hablemos.",
+    titleB: "Nosotros nos encargamos del resto.",
+    body: "Déjanos tus datos y una persona del equipo se pondrá en contacto contigo para coordinarlo todo.",
     home: "Ownex, ir al inicio",
     sections: "Secciones del sitio",
     legal: "Información legal",
@@ -48,10 +48,10 @@ const COPY = {
     },
   },
   en: {
-    eyebrow: "Contact us",
-    titleA: "Request your quote.",
-    titleB: "Let's analyse your case.",
-    body: "Leave us your details and we will analyse the viability, the instrument and the structure of your issuance. We will send you a fixed quote.",
+    eyebrow: "Contact",
+    titleA: "Let's talk.",
+    titleB: "We'll take care of the rest.",
+    body: "Leave us your details and someone from the team will get in touch to coordinate everything.",
     home: "Ownex, back to the top",
     sections: "Site sections",
     legal: "Legal information",

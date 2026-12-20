@@ -113,7 +113,7 @@ const COPY = {
     eyebrow: "Planes",
     title: "Un precio cerrado para emitir.",
     titleMuted: "Una suscripción para lo que viene después.",
-    lede: "Sin porcentajes sobre lo que captas: una cuota única para emitir y una suscripción para después.",
+    lede: "Sin porcentajes sobre lo que captas.",
     stepOne: "01",
     stepTwo: "02",
     emissionTitle: "La emisión",
@@ -214,7 +214,7 @@ const COPY = {
     over: "Más de 12\u00a0M€: lo diseñamos a medida.",
     note: "Precios sin IVA.",
     thenPlan: "Después, tu suscripción desde",
-    cta: "Pedir presupuesto cerrado",
+    cta: "Contactar",
     legalTitle: "Información importante",
     legal: [
       "Ownex no presta servicios de inversión ni garantiza el capital que se levante.",
@@ -225,7 +225,7 @@ const COPY = {
     eyebrow: "Plans",
     title: "A fixed price to issue.",
     titleMuted: "A subscription for what comes after.",
-    lede: "No percentage of what you raise: a one-off fee to issue and a subscription for afterwards.",
+    lede: "No percentage of what you raise.",
     stepOne: "01",
     stepTwo: "02",
     emissionTitle: "The issuance",
@@ -326,7 +326,7 @@ const COPY = {
     over: "Over €12M: we design it to measure.",
     note: "Prices exclude VAT.",
     thenPlan: "Then, your subscription from",
-    cta: "Request a fixed quote",
+    cta: "Contact us",
     legalTitle: "Important information",
     legal: [
       "Ownex does not provide investment services and does not guarantee the capital raised.",
@@ -535,7 +535,7 @@ export function PricingSection() {
             <ButtonLink
               href="#contact"
               className="mt-auto self-start"
-              onClick={() => track("cta_click", { location: "pricing", label: "Pedir presupuesto cerrado" })}
+              onClick={() => track("cta_click", { location: "pricing", label: "Contactar" })}
             >
               {t.cta}
               <ArrowRight aria-hidden="true" size={16} />

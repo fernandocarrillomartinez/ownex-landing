@@ -26,7 +26,7 @@ const COPY = {
     titleMuted: "Un proceso coordinado de principio a fin.",
     lede: "Desde 2023, la ley española permite realizar emisiones en tecnología de registros distribuidos para alcanzar a miles de inversores con plena validez legal.",
     items: [
-      { title: "Ley\u00a06/2023 (LMVSI)", body: "Ampara la emisión de valores en registros distribuidos.", ref: "Art.\u00a06" },
+      { title: "Ley\u00a06/2023 (LMVSI)", body: "Ley de los Mercados de Valores y de los Servicios de Inversión.", ref: "Art.\u00a06" },
       { title: "Entidad autorizada", body: "Una ESI supervisada por la CNMV interviene en cada emisión.", ref: "Art.\u00a036" },
       { title: "Registro en la ERIR", body: "Inscribe los valores a nombre de cada inversor.", ref: "Arts.\u00a08 y\u00a010" },
       { title: "Fondos directos", body: "Inversores identificados y pagos a la cuenta de la emisión, nunca a Ownex.", ref: "Ley\u00a010/2010" },
@@ -41,7 +41,7 @@ const COPY = {
     titleMuted: "A process coordinated from start to finish.",
     lede: "Since 2023, Spanish law has allowed issuances on distributed ledger technology that reach thousands of investors with full legal validity.",
     items: [
-      { title: "Law\u00a06/2023 (LMVSI)", body: "Provides for issuing securities on distributed ledgers.", ref: "Art.\u00a06" },
+      { title: "Law\u00a06/2023 (LMVSI)", body: "Spain's Securities Markets and Investment Services Law.", ref: "Art.\u00a06" },
       { title: "Authorised firm", body: "An investment firm supervised by the CNMV takes part in every issuance.", ref: "Art.\u00a036" },
       { title: "Registration with the ERIR", body: "Records the securities in each investor's name.", ref: "Arts.\u00a08 and\u00a010" },
       { title: "Direct funds", body: "Verified investors pay into the issuance's account, never to Ownex.", ref: "Law\u00a010/2010" },
