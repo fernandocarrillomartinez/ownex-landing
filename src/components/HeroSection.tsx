@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight, Banknote, Info, Layers, PieChart } from "lucide-react";
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
-import { GrowthCurve } from "./GrowthCurve";
+import { CapTableAnimation } from "./CapTableAnimation";
 import { RotatingWord } from "./RotatingWord";
 import { HeroPanelMockup } from "./ProductMockups";
 import { track } from "../lib/analytics";
@@ -507,7 +507,10 @@ export function HeroSection() {
             quitarlo pide JavaScript midiendo el ancho, y una parada de tabulador
             de mas al final del hero cuesta menos que esa maquinaria.
           */}
-          <GrowthCurve />
+          {/* 20/12/2026: el cap table animado sustituye a la curva de crecimiento. */}
+          <div className="mt-10 lg:col-span-2 lg:mb-4 lg:mt-0">
+            <CapTableAnimation />
+          </div>
 
           <ul
             tabIndex={0}
