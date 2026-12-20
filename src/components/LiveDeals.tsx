@@ -33,7 +33,7 @@ type Deal = {
 /* Fotos de Unsplash (licencia libre, uso comercial). Sustituir por fotos propias
    de cada cliente en cuanto las autoricen. */
 const PHOTO_PICKLEBALL = "https://images.unsplash.com/photo-1693142517898-2f986215e412?auto=format&fit=crop&w=1200&q=70";
-const PHOTO_STORE = "https://images.unsplash.com/photo-1756027843099-9aa45b538762?auto=format&fit=crop&w=1200&q=70";
+const PHOTO_STORE = "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=70";
 
 const COPY = {
   es: {
@@ -63,7 +63,7 @@ const COPY = {
       {
         icon: Shirt,
         photo: PHOTO_STORE,
-        photoAlt: "Interior de una tienda de ropa",
+        photoAlt: "Interior de una boutique de moda",
         sector: "Moda · Marca con comunidad",
         title: "Marca de moda española",
         amount: "800.000\u00a0€",
@@ -110,7 +110,7 @@ const COPY = {
       {
         icon: Shirt,
         photo: PHOTO_STORE,
-        photoAlt: "Inside a clothing store",
+        photoAlt: "Inside a fashion boutique",
         sector: "Fashion · Community brand",
         title: "Spanish fashion brand",
         amount: "€800,000",
