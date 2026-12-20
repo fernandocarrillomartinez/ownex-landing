@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sparkles, ArrowRight, BadgeCheck, CalendarClock, Check, ChevronDown, Layers, Minus, Plus, Receipt } from "lucide-react";
+import { Sparkles, ArrowRight, BadgeCheck, CalendarClock, Check, ChevronDown, Calculator, Layers, Minus, Plus, Receipt } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { AnimatedNumber } from "./ui/AnimatedNumber";
@@ -141,13 +141,13 @@ const COPY = {
       "Despacho de abogados especializado",
       "Coordinación de entidades reguladas",
       "Canalización de fondos de inversores y firma de contratos",
-      "Plan de lanzamiento y landing page a medida|addon",
       "Acompañamiento durante el proceso",
+      "Plan de lanzamiento y landing page a medida|addon",
     ],
     milestones: "Pago fraccionable por hitos.",
     apartTitle: "Gastos no incluidos en la cuota",
     apartEyebrow: "Terceros",
-    apartNote: "Se abonan directamente a cada entidad. Su estimación aparece en la calculadora.",
+    apartNote: "Se abonan directamente a cada entidad y ya están incluidos en la estimación de la calculadora. No hay ningún otro gasto.",
     includedEyebrow: "Cuota de Ownex",
     apartSub: "",
     apartList: [
@@ -226,7 +226,7 @@ const COPY = {
     to: "a",
     and: "y",
     over: "Más de 12\u00a0M€: lo diseñamos a medida.",
-    note: "Precios sin IVA.",
+    note: "Incluye la cuota de Ownex y los gastos de terceros: no hay ningún otro coste para emitir. El add-on de lanzamiento es opcional. Precios sin IVA.",
     thenPlan: "Después, tu suscripción desde",
     cta: "Contactar",
     legalTitle: "Información importante",
@@ -263,13 +263,13 @@ const COPY = {
       "Specialised law firm",
       "Coordination of regulated entities",
       "Channelling of investor funds and contract signing",
-      "Launch plan and custom landing page|addon",
       "Support throughout the process",
+      "Launch plan and custom landing page|addon",
     ],
     milestones: "Payable in milestones.",
     apartTitle: "Costs not included in the fee",
     apartEyebrow: "Third parties",
-    apartNote: "Payable directly to each entity. The calculator shows an estimate.",
+    apartNote: "Payable directly to each entity and already included in the calculator's estimate. There are no other costs.",
     includedEyebrow: "Ownex fee",
     apartSub: "",
     apartList: [
@@ -348,7 +348,7 @@ const COPY = {
     to: "to",
     and: "and",
     over: "Over €12M: we design it to measure.",
-    note: "Prices exclude VAT.",
+    note: "Includes the Ownex fee and third-party costs: there is no other cost to issue. The launch add-on is optional. Prices exclude VAT.",
     thenPlan: "Then, your subscription from",
     cta: "Contact us",
     legalTitle: "Important information",
@@ -612,7 +612,7 @@ export function PricingSection() {
                 {t.between} {f.euros(calc.low)} {t.and} {f.euros(calc.high)}
               </p>
             </div>
-            <p className="text-caption text-text-tertiary">{amountIdx === AMOUNTS.length - 1 ? t.over : t.note}</p>
+            <p className="text-caption text-text-secondary">{amountIdx === AMOUNTS.length - 1 ? t.over : t.note}</p>
             <p className="text-caption text-text-secondary">
               {t.thenPlan} <span className="font-medium text-foreground">{f.euros(PLANS[0].month)}{t.perMonth}</span>
             </p>
@@ -696,7 +696,10 @@ export function PricingSection() {
                 </li>
               ))}
             </ul>
-            <p className="relative mt-5 text-caption text-text-tertiary">{t.apartNote}</p>
+            <p className="relative mt-5 flex items-start gap-2 rounded-md border border-emerald-400/40 bg-background px-3 py-2 text-caption text-foreground">
+              <Calculator aria-hidden="true" size={16} className="mt-[1px] shrink-0 text-accent-ink" />
+              {t.apartNote}
+            </p>
           </Reveal>
         </div>
 
