@@ -83,7 +83,7 @@ const COPY = {
     round: "Round open",
     members: "shareholders",
     membersSub: "Meetings, reports and perks",
-    cta: "See plans and pricing",
+    cta: "See plans",
   },
 };
 
