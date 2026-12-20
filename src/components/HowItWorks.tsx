@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Check, Compass, Rocket, Scale, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Clock, Compass, Rocket, Scale, Users, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { cn } from "../lib/cn";
 import { FORMATS } from "../lib/formatNumber";
@@ -29,6 +29,7 @@ const COPY = {
     eyebrow: "Cómo funciona",
     title: "Emitir, en cuatro pasos.",
     titleMuted: "Ownex te acompaña en el proceso.",
+    duration: "De principio a fin, entre 8 y 12 semanas",
     steps: [
       {
         title: "Planteamos tu emisión",
@@ -58,6 +59,7 @@ const COPY = {
     eyebrow: "How it works",
     title: "Issuing, in four steps.",
     titleMuted: "Ownex supports you throughout.",
+    duration: "From start to finish, 8 to 12 weeks",
     steps: [
       {
         title: "We shape your issuance",
@@ -227,6 +229,13 @@ export function HowItWorks() {
             className="text-rise display-section text-[32px] text-foreground sm:text-display md:text-display-lg"
           >
             {t.title} <span className="text-text-tertiary">{t.titleMuted}</span>
+          </Reveal>
+          {/* Duracion total del proceso (20/12/2026, peticion de Fernando). */}
+          <Reveal delay={120} className="mt-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-accent-soft/50 px-4 py-2 text-label text-accent-ink">
+              <Clock aria-hidden="true" size={16} />
+              {t.duration}
+            </span>
           </Reveal>
         </div>
 

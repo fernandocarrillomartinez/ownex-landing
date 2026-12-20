@@ -64,12 +64,12 @@ import { useCopy, type Localized } from "../i18n/locale";
 */
 const valuePropsCopy: Localized<{ label: string; title: string; desc: string }[]> = {
   es: [
-    { label: "Acciones", title: "Socios con plenos derechos económicos", desc: "Acciones emitidas al amparo de la Ley\u00a06/2023 e inscritas a nombre de cada titular en el registro de la ERIR." },
+    { label: "Acciones", title: "Socios con plenos derechos económicos", desc: "Acciones emitidas conforme a la Ley\u00a06/2023 en España e inscritas a nombre de cada titular." },
     { label: "Deuda", title: "Financiación sin ceder capital", desc: "Préstamos u obligaciones con una rentabilidad fija para el inversor." },
     { label: "Instrumentos híbridos", title: "Estructuras a medida", desc: "Remuneración variable según los objetivos que se fijen." },
   ],
   en: [
-    { label: "Equity", title: "Shareholders with full economic rights", desc: "Shares issued under Spanish Law\u00a06/2023 and recorded in each holder's name in the ERIR's register." },
+    { label: "Equity", title: "Shareholders with full economic rights", desc: "Shares issued under Spain's Law\u00a06/2023 and recorded in each holder's name." },
     { label: "Debt", title: "Funding without giving up equity", desc: "Loans or bonds with a fixed return for the investor." },
     { label: "Hybrid instruments", title: "Tailored structures", desc: "Variable returns linked to the goals you set." },
   ],

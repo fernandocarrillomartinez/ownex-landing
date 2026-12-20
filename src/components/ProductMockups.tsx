@@ -94,7 +94,7 @@ const COPY = {
     dividends: "Repartir dividendos",
     newBenefit: "Crear nuevo beneficio",
     perksTitle: "Ventajas para socios",
-    perks: ["15\u00a0% en tienda", "Acceso anticipado", "Evento anual"],
+    perks: ["10\u00a0% de descuento en tiendas", "Acceso anticipado", "Envío prioritario 24\u00a0h", "Evento anual de marca"],
     fileTitle: "Expediente de la emisión",
     offeringOpen: "Captación abierta",
     file: [
@@ -149,7 +149,7 @@ const COPY = {
     dividends: "Distribute dividends",
     newBenefit: "Create new benefit",
     perksTitle: "Shareholder perks",
-    perks: ["15% in store", "Early access", "Annual event"],
+    perks: ["10% off in stores", "Early access", "24 h priority shipping", "Annual brand event"],
     fileTitle: "Issuance file",
     offeringOpen: "Offering open",
     /*

@@ -334,29 +334,51 @@ export function EcosystemSection() {
               const on = selected === id;
               const isCenter = id === "ownex";
               return (
+                isCenter ? (
+                  /* Nodo de Ownex con imagen de marca (20/12/2026): pastilla verde profundo,
+                     logotipo con el punto en esmeralda y un halo que late despacio. */
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setSelected(id)}
+                    onMouseEnter={() => setSelected(id)}
+                    onFocus={() => setSelected(id)}
+                    aria-pressed={on}
+                    aria-label={t.nodes[id].name}
+                    className={`ownex-hub absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full px-7 py-3 text-white transition-transform duration-300 motion-reduce:transition-none ${on ? "scale-105" : ""}`}
+                    style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                  >
+                    <span aria-hidden="true" className="hub-halo pointer-events-none absolute -inset-3 rounded-full border border-emerald-400/40" />
+                    <span aria-hidden="true" className="hub-halo hub-halo-2 pointer-events-none absolute -inset-6 rounded-full border border-emerald-400/20" />
+                    <span className="relative text-[20px] font-medium tracking-[-0.03em]">
+                      Ownex<span className="text-emerald-300">.</span>
+                    </span>
+                  </button>
+                ) : (
                 <button
-                  key={id}
-                  type="button"
-                  onClick={() => setSelected(id)}
-                  onMouseEnter={() => setSelected(id)}
-                  onFocus={() => setSelected(id)}
-                  aria-pressed={on}
-                  className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border text-left transition-[background-color,border-color,box-shadow,transform] duration-300 motion-reduce:transition-none ${
-                    isCenter ? "px-5 py-3" : "px-3 py-2"
-                  } ${
-                    on
-                      ? "scale-105 border-foreground bg-foreground text-background shadow-[0_12px_32px_-12px_rgb(14_15_12_/_0.45)]"
-                      : isCenter
-                        ? "border-emerald-400 bg-background text-foreground shadow-[0_8px_24px_-14px_rgb(14_15_12_/_0.35)]"
-                        : "border-border bg-background text-foreground hover:border-foreground/40"
-                  }`}
-                  style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-                >
-                  <Icon aria-hidden="true" className={isCenter ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
-                  <span className={`whitespace-nowrap ${isCenter ? "text-body font-semibold" : "text-label"}`}>
-                    {t.nodes[id].name}
-                  </span>
-                </button>
+                    key={id}
+                    type="button"
+                    onClick={() => setSelected(id)}
+                    onMouseEnter={() => setSelected(id)}
+                    onFocus={() => setSelected(id)}
+                    aria-pressed={on}
+                    className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border text-left transition-[background-color,border-color,box-shadow,transform] duration-300 motion-reduce:transition-none ${
+                      isCenter ? "px-5 py-3" : "px-3 py-2"
+                    } ${
+                      on
+                        ? "scale-105 border-foreground bg-foreground text-background shadow-[0_12px_32px_-12px_rgb(14_15_12_/_0.45)]"
+                        : isCenter
+                          ? "border-emerald-400 bg-background text-foreground shadow-[0_8px_24px_-14px_rgb(14_15_12_/_0.35)]"
+                          : "border-border bg-background text-foreground hover:border-foreground/40"
+                    }`}
+                    style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                  >
+                    <Icon aria-hidden="true" className={isCenter ? "h-5 w-5" : "h-4 w-4"} strokeWidth={1.75} />
+                    <span className={`whitespace-nowrap ${isCenter ? "text-body font-semibold" : "text-label"}`}>
+                      {t.nodes[id].name}
+                    </span>
+                  </button>
+                )
               );
             })}
 
@@ -423,18 +445,25 @@ export function EcosystemSection() {
                 >
                   <span
                     className={`flex items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-300 ${
-                      isCenter ? "h-16 w-16" : "h-11 w-11"
+                      isCenter ? "ownex-hub relative h-[72px] w-[72px] border-transparent" : "h-11 w-11"
                     } ${
-                      on
-                        ? "scale-110 border-foreground bg-foreground text-background"
-                        : isCenter
-                          ? "border-emerald-400 bg-background text-foreground"
+                      isCenter
+                        ? on ? "scale-105" : ""
+                        : on
+                          ? "scale-110 border-foreground bg-foreground text-background"
                           : "border-border bg-background text-foreground"
                     }`}
                   >
-                    <Icon aria-hidden="true" className={isCenter ? "h-6 w-6" : "h-[18px] w-[18px]"} strokeWidth={1.75} />
+                    {isCenter ? (
+                      <span className="relative text-[15px] font-medium tracking-[-0.03em] text-white">
+                        Ownex<span className="text-emerald-300">.</span>
+                      </span>
+                    ) : (
+                      <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                    )}
+                    {isCenter && <span aria-hidden="true" className="hub-halo pointer-events-none absolute -inset-2 rounded-full border border-emerald-400/40" />}
                   </span>
-                  <span className="text-center text-[11px] font-medium leading-tight text-foreground">{t.mobileLabels[id]}</span>
+                  {!isCenter && <span className="text-center text-[11px] font-medium leading-tight text-foreground">{t.mobileLabels[id]}</span>}
                 </button>
               );
             })}
