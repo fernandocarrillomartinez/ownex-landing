@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, Banknote, Info, Layers, PieChart } from "lucide-
 import { ButtonLink } from "./ui/Button";
 import { DotField } from "./DotField";
 import { GrowthCurve } from "./GrowthCurve";
+import { RotatingWord } from "./RotatingWord";
 import { HeroLiveStrip, HeroPanelMockup } from "./ProductMockups";
 import { track } from "../lib/analytics";
 import { useCopy, type Localized } from "../i18n/locale";
@@ -63,14 +64,14 @@ import { useCopy, type Localized } from "../i18n/locale";
 */
 const valuePropsCopy: Localized<{ label: string; title: string; desc: string }[]> = {
   es: [
-    { label: "Acciones", title: "Socios con derechos económicos", desc: "Participaciones de tu sociedad a través de un vehículo, con el control en tus manos." },
+    { label: "Acciones", title: "Socios con plenos derechos económicos", desc: "Sobre el capital de tu empresa, al amparo de la Ley\u00a06/2023 e inscritos en un registro oficial." },
     { label: "Deuda", title: "Financiación sin ceder capital", desc: "Préstamos u obligaciones con una rentabilidad fija para el inversor." },
-    { label: "Instrumentos híbridos", title: "Estructuras a medida", desc: "Convertibles y préstamos participativos, según tu caso." },
+    { label: "Instrumentos híbridos", title: "Estructuras a medida", desc: "Remuneración variable según los objetivos que se fijen." },
   ],
   en: [
-    { label: "Equity", title: "Shareholders with economic rights", desc: "Shares in your company through a vehicle, with control staying in your hands." },
+    { label: "Equity", title: "Shareholders with full economic rights", desc: "Over your company's capital, under Spanish Law\u00a06/2023 and recorded in an official register." },
     { label: "Debt", title: "Funding without giving up equity", desc: "Loans or bonds with a fixed return for the investor." },
-    { label: "Hybrid instruments", title: "Tailored structures", desc: "Convertibles and participating loans, depending on your case." },
+    { label: "Hybrid instruments", title: "Tailored structures", desc: "Variable returns linked to the goals you set." },
   ],
 };
 
@@ -82,8 +83,8 @@ const COPY = {
     eyebrow: "Levanta capital de miles de inversores",
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
-    titleAccent: "accionistas.",
-    lede: "Abre el capital de tu empresa a tu comunidad y a tus inversores. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
+    titleAccent: ["accionistas.", "inversores.", "socios."],
+    lede: "Abre el capital de tu empresa a tu comunidad y finánciate con inversores. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
     primary: "Contactar",
     secondary: "Ver cómo funciona",
     cards: "Cómo puedes emitir",
@@ -93,14 +94,14 @@ const COPY = {
     eyebrow: "Raise capital from thousands of investors",
     titleTop: "Turn your community",
     titleIn: "into ",
-    titleAccent: "shareholders.",
+    titleAccent: ["shareholders.", "investors.", "partners."],
     /*
       "Permíteles participar en su capital" -> "let them own a piece of it". Las dos
       objeciones que la frase contesta (el marco legal y el cap table) se conservan
       en el mismo orden: son el motivo por el que Jaime devolvio esta redaccion el
       29/08, y sin ellas la linea mejora de ritmo y pierde el argumento.
     */
-    lede: "Open your company's capital to your community and your investors. Ownex provides the platform and coordinates the process from start to finish.",
+    lede: "Open your company's capital to your community and raise funding from investors. Ownex provides the platform and coordinates the process from start to finish.",
     primary: "Contact us",
     secondary: "See how it works",
     cards: "How you can issue",
@@ -267,7 +268,7 @@ export function HeroSection() {
                   vez el hero cambia de lienzo, esta palabra tiene que volver a
                   `accent-ink` el mismo dia.
                 */}
-                <span className="text-emerald-400">{t.titleAccent}</span>
+                <RotatingWord words={t.titleAccent} className="text-emerald-400" />
               </span>
             </h1>
 
