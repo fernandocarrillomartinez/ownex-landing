@@ -50,11 +50,14 @@ const EXTRA = 3.5;
 
 /* Cada tramo, un verde mas intenso: de menta (S) a verde muy oscuro (XL). 20/12/2026. */
 const TIER_LOOK = [
-  { bg: "#E3F6EE", ink: "#0E0F0C", muted: "#3F5A4E", chip: "#FFFFFF" },
-  { bg: "#A7E3C8", ink: "#0E0F0C", muted: "#2F4A3E", chip: "#FFFFFF99" },
-  { bg: "#047857", ink: "#FFFFFF", muted: "#D1FAE5", chip: "#FFFFFF26" },
-  { bg: "#053B2D", ink: "#FFFFFF", muted: "#A7E3C8", chip: "#FFFFFF1F" },
+  { bg: "linear-gradient(160deg, #F1FBF6 0%, #D3F1E3 100%)", ink: "#0E0F0C", muted: "#3F5A4E", chip: "#FFFFFF", mark: "#04785714", track: "#04785722", bar: "#047857", ring: "#0E0F0C" },
+  { bg: "linear-gradient(160deg, #C4EEDB 0%, #8FD9B8 100%)", ink: "#0E0F0C", muted: "#24473A", chip: "#FFFFFFAA", mark: "#04785722", track: "#04785730", bar: "#065F46", ring: "#0E0F0C" },
+  { bg: "linear-gradient(160deg, #0B9468 0%, #047857 100%)", ink: "#FFFFFF", muted: "#D1FAE5", chip: "#FFFFFF2E", mark: "#FFFFFF1F", track: "#FFFFFF33", bar: "#FFFFFF", ring: "#0E0F0C" },
+  { bg: "linear-gradient(160deg, #075A43 0%, #032A20 100%)", ink: "#FFFFFF", muted: "#A7E3C8", chip: "#FFFFFF24", mark: "#FFFFFF17", track: "#FFFFFF26", bar: "#34D399", ring: "#34D399" },
 ] as const;
+/* Alturas de la escalera (solo desde lg) y relleno de la barra de capacidad. */
+const TIER_HEIGHT = ["lg:min-h-[250px]", "lg:min-h-[285px]", "lg:min-h-[320px]", "lg:min-h-[355px]"];
+const TIER_BAR = ["12%", "30%", "55%", "100%"];
 
 /*
   ESTIMACION DE TERCEROS - 20/12/2026. Lo que el emisor paga aparte, directamente
@@ -125,6 +128,7 @@ const COPY = {
     extraNote: "por encima de los incluidos",
     sizeLabel: "Talla",
     taglines: ["Tu primera ronda", "Para crecer", "Para escalar", "Grandes proyectos"],
+    yourTier: "Tu tramo",
     includedTitle: "Qué incluye tu emisión",
     includedSub: "",
     includedList: [
@@ -237,6 +241,7 @@ const COPY = {
     extraNote: "above those included",
     sizeLabel: "Size",
     taglines: ["Your first round", "To grow", "To scale", "Large projects"],
+    yourTier: "Your tier",
     includedTitle: "What your issuance includes",
     includedSub: "",
     includedList: [
@@ -382,58 +387,82 @@ export function PricingSection() {
           </h3>
           <p className="mt-2 text-body text-text-secondary">{t.emissionSub}</p>
         </Reveal>
-        <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        {/*
+          TRAMOS COMO ESCALERA - 20/12/2026, peticion de Fernando: mas visual. Desde
+          `lg` cada tarjeta es mas alta que la anterior (se leen como barras que
+          crecen), el verde se oscurece, la talla va en grande de marca de agua y
+          una barra indica hasta donde llega cada tramo. Pulsar un tramo lleva la
+          calculadora a su importe maximo.
+        */}
+        <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 lg:items-end">
           {TIERS.map((tier, i) => {
             const on = tier === calc.tier;
             const look = TIER_LOOK[i];
             return (
-              <Reveal
-                as="li"
-                key={tier.id}
-                delay={i * 60}
-                className="relative overflow-hidden rounded-lg shadow-[0_12px_32px_-18px_rgba(6,78,59,0.55)]"
-              >
-                {/*
-                  El realce del tramo activo va en un elemento propio y NO en la clase
-                  del <li>: `Reveal` anade `is-visible` directamente en el DOM, y si
-                  React reescribe la clase al cambiar de tramo la borra y la tarjeta
-                  se queda invisible (fallo visto el 20/12/2026 en S y M).
-                  Los colores van en el div interior por lo mismo.
-                */}
-                <div
-                  className="flex h-full flex-col p-4 transition-transform duration-300 sm:p-6"
-                  style={{ backgroundColor: look.bg, color: look.ink }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      aria-label={`${t.sizeLabel} ${tier.id}`}
-                      className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-md px-2 text-label"
-                      style={{ backgroundColor: look.chip }}
-                    >
-                      {tier.id}
-                    </span>
-                    <p className="text-body">{TIER_NAME_PLAIN[tier.id]}</p>
-                  </div>
-                  <p className="mt-4 text-caption" style={{ color: look.muted }}>
-                    {t.taglines[i]}
-                  </p>
-                  <p className="mt-3 text-micro uppercase" style={{ color: look.muted }}>
-                    {t.upTo} {f.compactEuros(tier.max)}
-                  </p>
-                  <p className="mt-2 text-[26px] font-medium leading-none tracking-[-0.03em] tabular sm:text-[34px]">
-                    {f.euros(tier.fee)}
-                  </p>
-                  <p className="mt-2 text-caption sm:mt-3" style={{ color: look.muted }}>
-                    {f.int(tier.included)} {t.includes}
-                  </p>
-                </div>
-                <span
-                  aria-hidden="true"
+              <Reveal as="li" key={tier.id} delay={i * 80} className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAmountIdx(AMOUNTS.indexOf(tier.max));
+                    track("pricing_calc", { amount: tier.max, investors, tier: tier.id });
+                  }}
+                  aria-pressed={on}
                   className={cn(
-                    "pointer-events-none absolute inset-0 rounded-[inherit] ring-[3px] ring-inset ring-foreground transition-opacity duration-300",
-                    on ? "opacity-100" : "opacity-0",
+                    "tier-card group relative flex h-full w-full flex-col overflow-hidden rounded-xl p-4 text-left transition-all duration-300 hover:-translate-y-1 sm:p-6",
+                    TIER_HEIGHT[i],
+                    on ? "shadow-[0_24px_48px_-20px_rgba(6,78,59,0.7)]" : "shadow-[0_12px_32px_-20px_rgba(6,78,59,0.5)]",
                   )}
-                />
+                  style={{ background: look.bg, color: look.ink }}
+                >
+                  {/* Talla en grande, de marca de agua */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-1 top-8 select-none text-[84px] font-semibold leading-none tracking-[-0.06em] transition-transform duration-500 group-hover:scale-110 sm:top-10 sm:text-[120px]"
+                    style={{ color: look.mark }}
+                  >
+                    {tier.id}
+                  </span>
+
+                  <span className="relative flex items-center justify-between gap-2">
+                    <span className="text-body">{TIER_NAME_PLAIN[tier.id]}</span>
+                    {on && (
+                      <span className="rounded-full px-2 py-[2px] text-micro uppercase" style={{ backgroundColor: look.chip }}>
+                        {t.yourTier}
+                      </span>
+                    )}
+                  </span>
+                  <span className="relative mt-1 text-caption" style={{ color: look.muted }}>
+                    {t.taglines[i]}
+                  </span>
+
+                  <span className="relative mt-auto pt-6">
+                    <span className="block text-micro uppercase" style={{ color: look.muted }}>
+                      {t.upTo} {f.compactEuros(tier.max)}
+                    </span>
+                    <span className="mt-2 block h-1 overflow-hidden rounded-full" style={{ backgroundColor: look.track }}>
+                      <span
+                        className="tier-bar block h-full rounded-full"
+                        style={{ width: TIER_BAR[i], backgroundColor: look.bar }}
+                      />
+                    </span>
+                    <span className="mt-4 block text-[28px] font-medium leading-none tracking-[-0.03em] tabular sm:text-[38px]">
+                      {f.euros(tier.fee)}
+                    </span>
+                    <span className="mt-2 block text-caption" style={{ color: look.muted }}>
+                      {f.int(tier.included)} {t.includes}
+                    </span>
+                  </span>
+
+                  {/* Realce del tramo activo: elemento propio, nunca en la clase del <li> de Reveal. */}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "pointer-events-none absolute inset-0 rounded-[inherit] ring-[3px] ring-inset transition-opacity duration-300",
+                      on ? "opacity-100" : "opacity-0",
+                    )}
+                    style={{ "--tw-ring-color": look.ring } as React.CSSProperties}
+                  />
+                </button>
               </Reveal>
             );
           })}
