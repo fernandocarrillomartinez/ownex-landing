@@ -108,14 +108,14 @@ const INVESTORS = [
   250, 500, 1_000, 1_500, 2_000, 2_500, 3_000, 4_000, 5_000, 6_000, 8_000, 9_000, 10_000, 12_000, 15_000, 18_000, 20_000,
 ];
 
-const TIER_NAME_PLAIN: Record<TierId, string> = { S: "Start", M: "Move", L: "Launch", XL: "eXpLore" };
+const TIER_NAME_PLAIN: Record<TierId, string> = { S: "Start", M: "Move", L: "Launch", XL: "Explore" };
 
 
 const COPY = {
   es: {
     eyebrow: "Planes",
     title: "Un precio cerrado para emitir.",
-    titleMuted: "Una suscripción para lo que viene después.",
+    titleMuted: "Una suscripción para gestionar a los socios después.",
     lede: "Sin porcentajes sobre lo que captas.",
     stepOne: "01",
     stepTwo: "02",
@@ -230,7 +230,7 @@ const COPY = {
   en: {
     eyebrow: "Plans",
     title: "A fixed price to issue.",
-    titleMuted: "A subscription for what comes after.",
+    titleMuted: "A subscription to manage your shareholders afterwards.",
     lede: "No percentage of what you raise.",
     stepOne: "01",
     stepTwo: "02",

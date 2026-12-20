@@ -2587,3 +2587,8 @@ html.js .reveal.is-visible .tier-bar { transform: scaleX(1); }
 .tier-result { animation: tier-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes tier-pop { from { transform: scale(0.97); opacity: 0.6; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .tier-result { animation: none; } }
+
+/* Barra de la ronda en las tarjetas de casos: se llena al entrar en pantalla. */
+html.js .reveal .case-bar { transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { html.js .reveal .case-bar { transform: none; transition: none; } }

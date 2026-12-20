@@ -1,4 +1,4 @@
-import { ArrowRight, BedDouble, Building2, Dumbbell, Gift, Lock, Shirt, UtensilsCrossed, Wine, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, BedDouble, Building2, Dumbbell, Gift, Lock, Shirt, UtensilsCrossed, Wine, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { track } from "../lib/analytics";
@@ -24,7 +24,7 @@ const BRANDS: BrandStyle[] = [
   { color: "#6B1E2E", ink: "#F7E7D9", icon: Wine, font: { fontWeight: 500, letterSpacing: "0.02em", fontStyle: "italic" } },
   { color: "#1D4ED8", ink: "#FFFFFF", icon: Dumbbell, font: { fontWeight: 700, letterSpacing: "-0.03em" } },
   { color: "#C2410C", ink: "#FFF7ED", icon: UtensilsCrossed, font: { fontWeight: 600, letterSpacing: "0.04em" } },
-  { color: "#0F5257", ink: "#E6F4F1", icon: BedDouble, font: { fontWeight: 400, letterSpacing: "0.12em", textTransform: "uppercase" } },
+  { color: "#0F5257", ink: "#E6F4F1", icon: BedDouble, font: { fontWeight: 400, letterSpacing: "0.05em", textTransform: "uppercase" } },
   { color: "#3F4A3C", ink: "#EEF2E8", icon: Building2, font: { fontWeight: 500, letterSpacing: "-0.01em" } },
 ];
 
@@ -32,18 +32,27 @@ type Case = {
   brand: string;
   slug: string;
   sector: string;
+  /* 20/12/2026: datos que dan verosimilitud a la tarjeta, como una ronda real. */
+  place: string;
+  since: string;
   funds: string;
   amount: string;
   investors: string;
   instrument: string;
+  raised: number;
+  members: string;
   perks: string[];
 };
 
 const COPY = {
   es: {
     eyebrow: "Casos",
-    title: "Negocios distintos. Una misma plataforma.",
-    titleMuted: "Financiación y ventajas para su comunidad.",
+    title: "Todo tipo de sectores.",
+    titleMuted: "Una única plataforma para levantar financiación y conceder ventajas a la comunidad.",
+    open: "Ronda abierta",
+    closed: "Ronda cerrada",
+    of: "de",
+    community: "Comunidad",
     lede: "Ownex permite que las empresas levanten financiación de su comunidad, concediendo además beneficios y privilegios a sus socios desde una única plataforma.",
     funds: "Financia",
     round: "Ronda",
@@ -55,68 +64,96 @@ const COPY = {
         brand: "Atelier Nube",
         slug: "ateliernube",
         sector: "Moda",
+        place: "Madrid",
+        since: "Desde 2016",
         funds: "Dos tiendas propias en Madrid y Lisboa",
         amount: "800.000\u00a0€",
         investors: "6.000 clientes",
         instrument: "Acciones",
-        perks: ["Colecciones 48 h antes", "15\u00a0% de descuento permanente"],
+        raised: 100,
+        members: "1.180 socios",
+        perks: ["Acceso prioritario a colecciones 48\u00a0h antes", "15\u00a0% de descuento permanente"],
       },
       {
         brand: "Bodega Vallecruz",
         slug: "vallecruz",
         sector: "Vino",
+        place: "Ribera del Duero",
+        since: "Desde 1998",
         funds: "Una nueva nave de crianza",
         amount: "1,5\u00a0M€",
         investors: "2.400 clientes",
         instrument: "Acciones",
+        raised: 82,
+        members: "640 socios",
         perks: ["Botella numerada de cada añada", "Visita y cata privada"],
       },
       {
         brand: "Punto Pádel",
         slug: "puntopadel",
         sector: "Deporte",
-        funds: "Tres centros nuevos",
-        amount: "4\u00a0M€",
-        investors: "1.300 socios",
+        place: "Valencia",
+        since: "Desde 2019",
+        funds: "Tres pistas nuevas de pádel",
+        amount: "350.000\u00a0€",
+        investors: "1.300 socios del club",
         instrument: "Híbrido",
+        raised: 64,
+        members: "210 socios",
         perks: ["Reserva de pista prioritaria", "Torneo anual de socios"],
       },
       {
         brand: "Casa Brasa",
         slug: "casabrasa",
         sector: "Restauración",
-        funds: "Dos locales propios",
+        place: "Madrid · Barcelona",
+        since: "Desde 2012",
+        funds: "La apertura de dos locales nuevos en Madrid y Barcelona",
         amount: "3\u00a0M€",
         investors: "1.000 clientes",
         instrument: "Acciones",
+        raised: 47,
+        members: "390 socios",
         perks: ["Mesa reservada para socios", "Menú de socio cada temporada"],
       },
       {
         brand: "Faro Azul Hoteles",
         slug: "faroazul",
         sector: "Hoteles",
-        funds: "La reforma de su hotel de costa",
+        place: "Marbella",
+        since: "Desde 2005",
+        funds: "La reforma de su hotel de Marbella",
         amount: "6\u00a0M€",
         investors: "1.500 huéspedes",
         instrument: "Deuda",
-        perks: ["Mejor habitación disponible", "Salida tardía en cada estancia"],
+        raised: 91,
+        members: "520 inversores",
+        perks: ["Mejor habitación disponible", "Late checkout en cada estancia"],
       },
       {
         brand: "Olivar Living",
         slug: "olivarliving",
         sector: "Inmobiliario",
-        funds: "Una promoción de 40 viviendas",
+        place: "Murcia",
+        since: "Desde 2010",
+        funds: "Una promoción de 40 viviendas en Murcia",
         amount: "4\u00a0M€",
         investors: "150 inversores",
         instrument: "Deuda",
+        raised: 100,
+        members: "150 inversores",
         perks: ["Prioridad en la siguiente promoción", "Informe mensual de obra"],
       },
     ] as Case[],
   },
   en: {
     eyebrow: "Cases",
-    title: "Different businesses. One platform.",
-    titleMuted: "Funding and perks for their community.",
+    title: "Every kind of sector.",
+    titleMuted: "A single platform to raise finance and grant perks to the community.",
+    open: "Round open",
+    closed: "Round closed",
+    of: "of",
+    community: "Community",
     lede: "Ownex enables companies to raise finance from their community while granting benefits and privileges to their shareholders, all from a single platform.",
     funds: "Funds",
     round: "Round",
@@ -128,60 +165,84 @@ const COPY = {
         brand: "Atelier Nube",
         slug: "ateliernube",
         sector: "Fashion",
+        place: "Madrid",
+        since: "Since 2016",
         funds: "Two own stores in Madrid and Lisbon",
         amount: "€800,000",
         investors: "6,000 customers",
         instrument: "Shares",
-        perks: ["Collections 48 h early", "15% permanent discount"],
+        raised: 100,
+        members: "1,180 shareholders",
+        perks: ["Priority access to collections 48 h early", "15% permanent discount"],
       },
       {
         brand: "Bodega Vallecruz",
         slug: "vallecruz",
         sector: "Wine",
+        place: "Ribera del Duero",
+        since: "Since 1998",
         funds: "A new ageing cellar",
         amount: "€1.5M",
         investors: "2,400 customers",
         instrument: "Shares",
+        raised: 82,
+        members: "640 shareholders",
         perks: ["A numbered bottle of every vintage", "Private visit and tasting"],
       },
       {
         brand: "Punto Pádel",
         slug: "puntopadel",
         sector: "Sport",
-        funds: "Three new centres",
-        amount: "€4M",
-        investors: "1,300 members",
+        place: "Valencia",
+        since: "Since 2019",
+        funds: "Three new padel courts",
+        amount: "€350,000",
+        investors: "1,300 club members",
         instrument: "Hybrid",
+        raised: 64,
+        members: "210 shareholders",
         perks: ["Priority court booking", "Annual members' tournament"],
       },
       {
         brand: "Casa Brasa",
         slug: "casabrasa",
         sector: "Restaurants",
-        funds: "Two company-owned venues",
+        place: "Madrid · Barcelona",
+        since: "Since 2012",
+        funds: "Opening two new venues in Madrid and Barcelona",
         amount: "€3M",
         investors: "1,000 customers",
         instrument: "Shares",
+        raised: 47,
+        members: "390 shareholders",
         perks: ["A table kept for members", "Seasonal members' menu"],
       },
       {
         brand: "Faro Azul Hoteles",
         slug: "faroazul",
         sector: "Hotels",
-        funds: "The refurbishment of its seaside hotel",
+        place: "Marbella",
+        since: "Since 2005",
+        funds: "The refurbishment of its Marbella hotel",
         amount: "€6M",
         investors: "1,500 guests",
         instrument: "Debt",
-        perks: ["Best available room", "Late check-out on every stay"],
+        raised: 91,
+        members: "520 investors",
+        perks: ["Best available room", "Late checkout on every stay"],
       },
       {
         brand: "Olivar Living",
         slug: "olivarliving",
         sector: "Real estate",
-        funds: "A 40-home development",
+        place: "Murcia",
+        since: "Since 2010",
+        funds: "A 40-home development in Murcia",
         amount: "€4M",
         investors: "150 investors",
         instrument: "Debt",
+        raised: 100,
+        members: "150 investors",
         perks: ["Priority on the next development", "Monthly construction report"],
       },
     ] as Case[],
@@ -193,7 +254,7 @@ export function BrandCases() {
   return (
     <section id="portal" aria-labelledby="portal-title" className="section-padding bg-background theme-light-alt">
       <div className="shell">
-        <div className="mb-8 max-w-[760px] sm:mb-12">
+        <div className="mb-8 max-w-[980px] sm:mb-12">
           <Reveal as="p" className="rule-grow label-caps mb-4 sm:mb-5">
             {t.eyebrow}
           </Reveal>
@@ -201,7 +262,7 @@ export function BrandCases() {
             as="h2"
             id="portal-title"
             delay={60}
-            className="text-rise display-section mb-5 text-[32px] text-foreground sm:text-display md:text-display-lg"
+            className="text-rise display-section mb-5 text-[28px] text-foreground sm:text-headline md:text-display"
           >
             {t.title} <span className="text-text-tertiary">{t.titleMuted}</span>
           </Reveal>
@@ -240,8 +301,13 @@ export function BrandCases() {
                     >
                       <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
                     </span>
-                    <span className="text-[22px] leading-tight" style={b.font}>
-                      {c.brand}
+                    <span className="min-w-0">
+                      <span className="block whitespace-nowrap text-[20px] leading-tight" style={b.font}>
+                        {c.brand}
+                      </span>
+                      <span className="mt-1 block text-caption opacity-75">
+                        {c.place} · {c.since}
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -251,11 +317,34 @@ export function BrandCases() {
                     <p className="label-caps mb-1">{t.funds}</p>
                     <p className="text-body text-foreground">{c.funds}</p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-caption">
-                    <span className="rounded-md bg-card-hover px-2 py-1 font-medium text-foreground tabular">{c.amount}</span>
-                    <span className="rounded-md bg-card-hover px-2 py-1 text-text-secondary">{c.investors}</span>
-                    <span className="rounded-md border border-border px-2 py-1 text-text-secondary">{c.instrument}</span>
+                  {/* Estado de la ronda, como en un portal real */}
+                  <div className="rounded-md bg-card-hover p-3">
+                    <div className="flex items-center justify-between gap-2 text-caption">
+                      <span className="inline-flex items-center gap-2 font-medium text-foreground">
+                        {c.raised < 100 ? (
+                          <span className="how-live h-2 w-2 rounded-full bg-emerald-400" />
+                        ) : (
+                          <Check aria-hidden="true" className="h-3 w-3 text-accent-ink" strokeWidth={3} />
+                        )}
+                        {c.raised < 100 ? t.open : t.closed}
+                      </span>
+                      <span className="text-text-secondary tabular">{c.members}</span>
+                    </div>
+                    <div className="mt-2 h-[6px] overflow-hidden rounded-full bg-border">
+                      <div className="case-bar h-full rounded-full" style={{ width: `${c.raised}%`, backgroundColor: b.color }} />
+                    </div>
+                    <div className="mt-2 flex items-baseline justify-between gap-2 text-caption">
+                      <span className="font-medium text-foreground tabular">
+                        {c.raised}{"\u00a0"}% {t.of} {c.amount}
+                      </span>
+                      <span className="rounded border border-border px-2 py-[1px] text-micro uppercase text-text-secondary">
+                        {c.instrument}
+                      </span>
+                    </div>
                   </div>
+                  <p className="text-caption text-text-tertiary">
+                    {t.community}: {c.investors}
+                  </p>
                   <div className="mt-auto border-t border-border pt-4">
                     <p className="label-caps mb-2">{t.perks}</p>
                     <ul className="flex flex-col gap-2">
