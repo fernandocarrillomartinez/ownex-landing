@@ -25,12 +25,12 @@ import { useCopy } from "../i18n/locale";
 const COPY = {
   es: {
     button: "Contactar",
-    title: "Cuéntanos tu proyecto.",
+    title: "Contacta con nosotros.",
     close: "Cerrar",
   },
   en: {
     button: "Contact",
-    title: "Tell us about your project.",
+    title: "Contact us.",
     close: "Close",
   },
 };

@@ -93,6 +93,8 @@ const COPY = {
     now: "ahora",
     dividends: "Repartir dividendos",
     newBenefit: "Crear nuevo beneficio",
+    perksTitle: "Ventajas para socios",
+    perks: ["15\u00a0% en tienda", "Acceso anticipado", "Evento anual"],
     fileTitle: "Expediente de la emisión",
     offeringOpen: "Captación abierta",
     file: [
@@ -146,6 +148,8 @@ const COPY = {
     now: "now",
     dividends: "Distribute dividends",
     newBenefit: "Create new benefit",
+    perksTitle: "Shareholder perks",
+    perks: ["15% in store", "Early access", "Annual event"],
     fileTitle: "Issuance file",
     offeringOpen: "Offering open",
     /*
@@ -627,13 +631,31 @@ export function HeroPanelMockup() {
         `mockup-badge` es la misma pieza que las etiquetas de estado del panel y
         se leia como dato, no como algo que se pulsa.
       */}
+      {/*
+        VENTAJAS PARA SOCIOS - 20/12/2026, peticion de Fernando: la portada tiene
+        que dejar ver que, ademas de financiarse, cada emisor da ventajas a sus
+        inversores. Fila de ventajas activas y el boton de crear beneficio en verde.
+      */}
+      <div className="mt-2 rounded-sm border border-mockup-line bg-mockup-surface px-3 py-[10px] lg:mt-3">
+        <span className="flex items-center gap-[6px] text-mk-micro uppercase text-mockup-muted">
+          <Gift className="h-[12px] w-[12px] shrink-0 text-mockup-accent" strokeWidth={2} />
+          {t.perksTitle}
+        </span>
+        <span className="mt-2 flex flex-wrap gap-[6px]">
+          {t.perks.map((perk) => (
+            <span key={perk} className="perk-chip rounded-full bg-emerald-400/15 px-2 py-[3px] text-mk-micro font-medium text-mockup-ink">
+              {perk}
+            </span>
+          ))}
+        </span>
+      </div>
       <div className="mt-2 grid grid-cols-2 gap-2 lg:mt-3">
         <div className="flex items-center justify-center gap-[6px] rounded-[4px] border border-mockup-line bg-mockup-surface px-2 py-[10px] text-mk-caption font-medium text-mockup-ink shadow-[0_1px_2px_rgb(14_15_12_/_0.05)]">
           <Banknote className="h-[14px] w-[14px] shrink-0 text-mockup-accent" strokeWidth={2} />
           {t.dividends}
         </div>
-        <div className="flex items-center justify-center gap-[6px] rounded-[4px] border border-mockup-line bg-mockup-surface px-2 py-[10px] text-mk-caption font-medium text-mockup-ink shadow-[0_1px_2px_rgb(14_15_12_/_0.05)]">
-          <Gift className="h-[14px] w-[14px] shrink-0 text-mockup-accent" strokeWidth={2} />
+        <div className="flex items-center justify-center gap-[6px] rounded-[4px] bg-emerald-400 px-2 py-[10px] text-mk-caption font-medium text-on-accent shadow-[0_6px_16px_-6px_rgb(4_120_87_/_0.6)]">
+          <Gift className="h-[14px] w-[14px] shrink-0" strokeWidth={2} />
           {t.newBenefit}
         </div>
       </div>

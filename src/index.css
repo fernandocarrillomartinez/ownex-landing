@@ -2571,3 +2571,19 @@ html.js .reveal.is-visible .tier-bar { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal .tier-bar { transform: none; transition: none; }
 }
+
+/* Plan Elite (20/12/2026): el mas completo, con imagen propia. Verde profundo con
+   brillo esmeralda y filo luminoso, para distinguirlo de Essential y de Plus. */
+/* `.theme-dark + .theme-dark` quita el padding superior a secciones oscuras
+   seguidas; Plus y Elite son tarjetas oscuras contiguas, asi que se repone. */
+.elite-card.theme-dark { padding-top: 24px; }
+@media (min-width: 640px) { .elite-card.theme-dark { padding-top: 32px; } }
+.elite-card {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(16 185 129 / 28%) 0%, transparent 55%),
+    linear-gradient(160deg, #064E3B 0%, #022C22 100%);
+  box-shadow: inset 0 0 0 1px rgb(52 211 153 / 45%), 0 24px 48px -24px rgb(4 120 87 / 70%);
+}
+.tier-result { animation: tier-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes tier-pop { from { transform: scale(0.97); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tier-result { animation: none; } }

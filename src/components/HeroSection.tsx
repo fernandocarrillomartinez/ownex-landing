@@ -84,7 +84,7 @@ const COPY = {
     titleTop: "Convierte a tu comunidad",
     titleIn: "en ",
     titleAccent: ["accionistas.", "inversores.", "socios."],
-    lede: "Abre el capital de tu empresa a tu comunidad y finánciate con inversores. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
+    lede: "Financia tu empresa con tu comunidad y ofrece a cada inversor ventajas exclusivas de tu marca. Ownex aporta la plataforma y coordina el proceso de principio a fin.",
     primary: "Contactar",
     secondary: "Ver cómo funciona",
     cards: "Cómo puedes emitir",
@@ -101,7 +101,7 @@ const COPY = {
       en el mismo orden: son el motivo por el que Jaime devolvio esta redaccion el
       29/08, y sin ellas la linea mejora de ritmo y pierde el argumento.
     */
-    lede: "Open your company's capital to your community and raise funding from investors. Ownex provides the platform and coordinates the process from start to finish.",
+    lede: "Fund your company with your community and give every investor exclusive perks from your brand. Ownex provides the platform and coordinates the process from start to finish.",
     primary: "Contact us",
     secondary: "See how it works",
     cards: "How you can issue",
@@ -164,7 +164,7 @@ export function HeroSection() {
 
         En telefono no cambia nada: alli el que asoma es la franja de la ronda.
       */}
-      <div className="pointer-events-none relative z-10 w-full pt-[68px] pb-12 sm:pt-32 sm:pb-20 lg:pt-24">
+      <div className="pointer-events-none relative z-10 w-full pt-[68px] pb-12 sm:pt-32 sm:pb-20 lg:pb-12 lg:pt-24">
         <div className="shell [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
           {/*
             Retícula del hero. Hasta `lg` es una sola columna y el orden del DOM
@@ -512,7 +512,7 @@ export function HeroSection() {
           <ul
             tabIndex={0}
             aria-label={t.cards}
-            className="pointer-events-auto -mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:pointer-events-none sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-2 [&::-webkit-scrollbar]:hidden"
+            className="pointer-events-auto -mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:pointer-events-none sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:relative lg:z-10 lg:col-span-2 [&::-webkit-scrollbar]:hidden"
           >
             {valueProps.map(({ label, title, desc }, index) => {
               const Icon = valuePropIcons[index];

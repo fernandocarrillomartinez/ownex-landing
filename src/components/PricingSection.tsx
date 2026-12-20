@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
+import { Sparkles, ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { AnimatedNumber } from "./ui/AnimatedNumber";
@@ -133,12 +133,13 @@ const COPY = {
     includedSub: "",
     includedList: [
       "Plataforma a medida para tu emisión",
-      "Coordinación de todas las partes",
       "Identificación (KYC) y alta de inversores",
-      "Pagos y firma de contratos",
       "Emisión de los valores bajo la Ley\u00a06/2023",
       "Despacho de abogados especializado",
+      "Coordinación de entidades reguladas",
+      "Canalización de fondos de inversores y firma de contratos",
       "Plan de lanzamiento",
+      "Acompañamiento durante el proceso",
     ],
     milestones: "Pago fraccionable por hitos.",
     apartTitle: "Gastos no incluidos en la cuota",
@@ -150,11 +151,12 @@ const COPY = {
       { name: "Constitución de SPV, en su caso", desc: "" },
     ],
     afterTitle: "Después de la emisión",
-    afterSub: "Mensual, para gestionar a tus inversores y sacarles partido.",
+    afterSub: "Mensual, para aportar valor a tus inversores y mantener incentivada a la comunidad.",
     perMonth: "/mes",
     perYearLine: "al año",
     commitment: "Permanencia mínima de 12 meses. 10\u00a0% de descuento si pagas el año por adelantado.",
     recommended: "Recomendado",
+    complete: "Experiencia completa",
     allOf: "Todo lo de",
     plans: {
       essential: {
@@ -163,7 +165,7 @@ const COPY = {
         features: [
           "Portal de tu marca y panel del emisor",
           "Portal del inversor",
-          "Relación con inversores: comunicaciones, juntas e informe anual",
+          "Relación con inversores: comunicación, juntas e informe anual",
         ],
       },
       plus: {
@@ -171,9 +173,9 @@ const COPY = {
         pitch: "Tu comunidad, trabajando para tu marca.",
         features: [
           "Programa de ventajas para socios",
-          "Gestión de la SPV",
+          "Reporting periódico a inversores",
           "Asesoramiento en fidelización",
-          "Reporting periódico",
+          "Gestión de la SPV (en su caso)",
         ],
       },
       elite: {
@@ -195,7 +197,7 @@ const COPY = {
       investor: "Portal del inversor: recuperación de acceso y operativa básica",
       relations: "Relación con inversores: comunicaciones, informe anual, convocatorias y trámites legales",
       partners: "Programa de socios (ventajas no económicas)",
-      spv: "Gestión de la SPV a través de gestoría",
+      spv: "Gestión y llevanza de la SPV como persona jurídica independiente",
       loyalty: "Asesoramiento en fidelización y engagement",
       reporting: "Reporting periódico a inversores",
       clv: "Métricas CLV",
@@ -246,12 +248,13 @@ const COPY = {
     includedSub: "",
     includedList: [
       "Custom platform for your issuance",
-      "Coordination of every party",
       "Identity checks (KYC) and investor onboarding",
-      "Payments and contract signing",
       "Issuance of the securities under Law\u00a06/2023",
       "Specialised law firm",
+      "Coordination of regulated entities",
+      "Channelling of investor funds and contract signing",
       "Launch plan",
+      "Support throughout the process",
     ],
     milestones: "Payable in milestones.",
     apartTitle: "Costs not included in the fee",
@@ -263,11 +266,12 @@ const COPY = {
       { name: "SPV incorporation, where applicable", desc: "" },
     ],
     afterTitle: "After the issuance",
-    afterSub: "Monthly, to manage your investors and make the most of them.",
+    afterSub: "Monthly, to bring value to your investors and keep your community engaged.",
     perMonth: "/month",
     perYearLine: "per year",
     commitment: "Minimum commitment of 12 months. 10% off if you pay the year upfront.",
     recommended: "Recommended",
+    complete: "Full experience",
     allOf: "Everything in",
     plans: {
       essential: {
@@ -284,9 +288,9 @@ const COPY = {
         pitch: "Your community, working for your brand.",
         features: [
           "Perks programme for shareholders",
-          "SPV management",
+          "Periodic investor reporting",
           "Loyalty advice",
-          "Periodic reporting",
+          "SPV management (where applicable)",
         ],
       },
       elite: {
@@ -308,7 +312,7 @@ const COPY = {
       investor: "Investor portal: access recovery and basic operations",
       relations: "Investor relations: communications, annual report, meetings and legal formalities",
       partners: "Shareholder programme (non-financial perks)",
-      spv: "SPV management through an administrative firm",
+      spv: "Management and upkeep of the SPV as a separate legal entity",
       loyalty: "Advice on loyalty and engagement",
       reporting: "Periodic investor reporting",
       clv: "CLV metrics",
@@ -518,10 +522,34 @@ export function PricingSection() {
               />
             </label>
 
-            <p className="text-caption text-text-tertiary">
-              {calc.tier.id} · {TIER_NAME_PLAIN[calc.tier.id]} · {t.upTo} {f.compactEuros(calc.tier.max)}
-              {calc.extra > 0 && ` · ${f.int(calc.extra)} ${t.extraLine}`}
-            </p>
+            {/* Tramo resultante, bien visible (20/12/2026): mismo color que su tarjeta de arriba. */}
+            {(() => {
+              const look = TIER_LOOK[TIERS.indexOf(calc.tier)];
+              return (
+                <div
+                  key={calc.tier.id}
+                  className="tier-result flex items-center gap-4 rounded-lg p-4"
+                  style={{ background: look.bg, color: look.ink }}
+                >
+                  <span
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-[26px] font-medium tracking-[-0.03em]"
+                    style={{ backgroundColor: look.chip }}
+                  >
+                    {calc.tier.id}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-micro uppercase" style={{ color: look.muted }}>
+                      {t.yourTier}
+                    </span>
+                    <span className="block text-title">{TIER_NAME_PLAIN[calc.tier.id]}</span>
+                    <span className="block text-caption" style={{ color: look.muted }}>
+                      {t.upTo} {f.compactEuros(calc.tier.max)}
+                      {calc.extra > 0 && ` · ${f.int(calc.extra)} ${t.extraLine}`}
+                    </span>
+                  </span>
+                </div>
+              );
+            })()}
           </div>
 
           <div className="theme-dark flex flex-col gap-5 bg-background p-6 text-foreground sm:p-10" aria-live="polite">
@@ -624,13 +652,19 @@ export function PricingSection() {
                 key={p.id}
                 delay={i * 80}
                 className={cn(
-                  "relative flex w-[84%] shrink-0 snap-start flex-col rounded-lg p-6 sm:w-[60%] sm:p-8 lg:w-auto lg:shrink",
-                  star ? "theme-dark bg-background text-foreground" : "glass-card",
+                  "relative flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-lg p-6 sm:w-[60%] sm:p-8 lg:w-auto lg:shrink",
+                  star ? "theme-dark bg-background text-foreground" : p.id === "elite" ? "elite-card theme-dark text-foreground" : "glass-card",
                 )}
               >
                 {star && (
                   <span className="absolute right-6 top-6 rounded-full bg-accent-soft px-3 py-1 text-micro uppercase text-on-accent-soft">
                     {t.recommended}
+                  </span>
+                )}
+                {p.id === "elite" && (
+                  <span className="mb-4 inline-flex w-fit items-center gap-1 rounded-full border border-emerald-400/60 px-3 py-1 text-micro uppercase text-emerald-300 lg:absolute lg:right-6 lg:top-6 lg:mb-0">
+                    <Sparkles aria-hidden="true" size={12} />
+                    {t.complete}
                   </span>
                 )}
                 <p className="text-title text-foreground">{c.name}</p>

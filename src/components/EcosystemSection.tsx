@@ -56,7 +56,7 @@ const COPY = {
   es: {
     eyebrow: "La plataforma",
     title: "Ownex, en el centro de tu emisión.",
-    body: "Una sola plataforma y un solo interlocutor para todas las partes.",
+    body: "La plataforma de Ownex coordina todas las partes y entidades reguladas.",
     hint: "Pulsa cada pieza para ver su papel.",
     mobileLabels: {
       ownex: "Ownex",
@@ -159,7 +159,7 @@ const COPY = {
   en: {
     eyebrow: "The platform",
     title: "Ownex, at the centre of your issuance.",
-    body: "One platform and one point of contact for every party.",
+    body: "The Ownex platform coordinates every party and regulated entity.",
     hint: "Tap each piece to see its role.",
     mobileLabels: {
       ownex: "Ownex",

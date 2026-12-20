@@ -94,13 +94,13 @@ export const faqItems: Localized<AccordionItem[]> = {
     {
       id: "faq-capital",
       question: "¿Cuánto capital puede levantar un negocio?",
-      answer: `Desde unos 100.000${NB}€ hasta varios millones. El importe lo deciden sobre todo las finanzas de tu negocio.`,
+      answer: `Desde unos 100.000${NB}€ hasta 12${NB}M€, el límite de la exención de folleto. Dentro de ese margen, el importe depende fundamentalmente de la capacidad de financiación de cada negocio.`,
     },
     {
       id: "faq-quien-responde",
       question: "¿Necesita el negocio licencia financiera?",
       answer:
-        "No. La sociedad emite al amparo de la Ley 6/2023 y las funciones reguladas las prestan entidades autorizadas. Ownex aporta la plataforma y coordina, sin custodiar fondos ni llevar el registro.",
+        "No. Cualquier empresa puede emitir bajo este modelo sin necesidad de licencia alguna, desde compañías consolidadas hasta marcas pequeñas con comunidades grandes. La emisión se realiza al amparo de la Ley 6/2023, las funciones reguladas las prestan entidades autorizadas y Ownex coordina el proceso.",
     },
     {
       id: "faq-especulacion",
@@ -110,8 +110,8 @@ export const faqItems: Localized<AccordionItem[]> = {
     },
     {
       id: "faq-coste-plazo",
-      question: "¿Cuánto tiempo lleva?",
-      answer: "Entre 8 y 12 semanas, desde que planteamos la emisión hasta abrir la ronda.",
+      question: "¿Cuánto dura el proceso?",
+      answer: "Entre 8 y 12 semanas, desde el planteamiento de la emisión hasta la apertura de la ronda.",
     },
   ],
   en: [
@@ -130,13 +130,13 @@ export const faqItems: Localized<AccordionItem[]> = {
     {
       id: "faq-capital",
       question: "How much capital can a business raise?",
-      answer: "From around €100,000 to several million. The amount is decided mostly by your business's finances.",
+      answer: "From around €100,000 up to €12M, the limit of the prospectus exemption. Within that range, the amount depends essentially on each business's capacity to raise finance.",
     },
     {
       id: "faq-quien-responde",
       question: "Does the business need a financial licence?",
       answer:
-        "No. The company issues under Law 6/2023 and the regulated functions are carried out by authorised entities. Ownex provides the platform and coordinates, without holding funds or keeping the register.",
+        "No. Any company can issue under this model without needing any licence, from established companies to small brands with large communities. The issuance takes place under Law 6/2023, the regulated functions are carried out by authorised entities and Ownex coordinates the process.",
     },
     {
       id: "faq-especulacion",
@@ -146,8 +146,8 @@ export const faqItems: Localized<AccordionItem[]> = {
     },
     {
       id: "faq-coste-plazo",
-      question: "How long does it take?",
-      answer: "Between 8 and 12 weeks, from shaping the issuance to opening the round.",
+      question: "How long does the process last?",
+      answer: "Between 8 and 12 weeks, from structuring the issuance to opening the round.",
     },
   ],
 };
