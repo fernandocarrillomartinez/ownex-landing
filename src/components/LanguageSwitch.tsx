@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react";
 import { LOCALES, useLocale, type Locale } from "../i18n/locale";
-import { HOME } from "../i18n/routes";
+import { CALCULATOR, HOME } from "../i18n/routes";
+import { usePage } from "../lib/page";
 import { track } from "../lib/analytics";
 import { cn } from "../lib/cn";
 
@@ -35,13 +36,14 @@ const GROUP_LABEL: Record<Locale, string> = { es: "Idioma", en: "Language" };
 
 export function LanguageSwitch({ className }: { className?: string }) {
   const locale = useLocale();
+  const routes = usePage() === "calculator" ? CALCULATOR : HOME;
 
   const onSwitch = (target: Locale) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     track("language_switch", { from: locale, to: target });
-    window.location.assign(`${HOME[target]}${window.location.hash}`);
+    window.location.assign(`${routes[target]}${window.location.hash}`);
   };
 
   return (
@@ -64,7 +66,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
             </span>
           ) : (
             <a
-              href={HOME[option]}
+              href={routes[option]}
               hrefLang={option}
               lang={option}
               onClick={onSwitch(option)}

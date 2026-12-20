@@ -44,3 +44,25 @@ export const HEAD: Localized<HeadMeta> = {
     ogImageAlt: "Ownex. Turn your community into shareholders.",
   },
 };
+
+/** Pagina suelta de la calculadora de costes de emision (21/12/2026). */
+export const CALC_HEAD: Localized<HeadMeta> = {
+  es: {
+    title: "Calculadora de costes de emisión | Ownex",
+    description:
+      "Calcula cuánto cuesta lanzar tu emisión con Ownex: la cuota según el importe objetivo y una estimación de los gastos de terceros.",
+    ogTitle: "Calculadora de costes de emisión | Ownex",
+    ogDescription: "Calcula cuánto cuesta lanzar tu emisión con Ownex, con la cuota y los gastos de terceros estimados.",
+    ogImage: HEAD.es.ogImage,
+    ogImageAlt: HEAD.es.ogImageAlt,
+  },
+  en: {
+    title: "Issuance cost calculator | Ownex",
+    description:
+      "Work out what it costs to launch your issuance with Ownex: the fee for your target amount and an estimate of third-party costs.",
+    ogTitle: "Issuance cost calculator | Ownex",
+    ogDescription: "Work out what it costs to launch your issuance with Ownex, with the fee and estimated third-party costs.",
+    ogImage: HEAD.en.ogImage,
+    ogImageAlt: HEAD.en.ogImageAlt,
+  },
+};

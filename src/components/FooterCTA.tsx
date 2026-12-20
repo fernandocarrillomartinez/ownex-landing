@@ -4,7 +4,8 @@ import { clearConsent } from "../lib/consent";
 import { hasConsentedAnalytics } from "../lib/env";
 import { Reveal } from "./ui/Reveal";
 import { useCopy, type Localized } from "../i18n/locale";
-import { LEGAL, RESOURCES_HUB } from "../i18n/routes";
+import { CALCULATOR, HOME, LEGAL, RESOURCES_HUB } from "../i18n/routes";
+import { usePage } from "../lib/page";
 
 /* El hub, con su URL real: es la unica via por la que el buscador llega a los
    diez articulos desde la portada, y cada idioma enlaza el suyo. */
@@ -16,6 +17,7 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
     { href: "#pricing", label: "Planes" },
     { href: "#faq", label: "Preguntas" },
     { href: RESOURCES_HUB.es, label: "Recursos" },
+    { href: CALCULATOR.es, label: "Calculadora de costes de emisión" },
   ],
   en: [
     { href: "#legal", label: "Regulation" },
@@ -24,6 +26,7 @@ const navLinks: Localized<{ href: string; label: string }[]> = {
     { href: "#pricing", label: "Plans" },
     { href: "#faq", label: "FAQ" },
     { href: RESOURCES_HUB.en, label: "Resources" },
+    { href: CALCULATOR.en, label: "Issuance cost calculator" },
   ],
 };
 
@@ -178,7 +181,12 @@ export function ContactSection() {
 
 export function FooterCTA() {
   const t = useCopy(COPY);
-  const links = useCopy(navLinks);
+  const page = usePage();
+  const home = useCopy(HOME);
+  /* En la pagina de la calculadora las anclas de la landing no existen: se
+     enlazan con su ruta delante para volver a la portada. */
+  const prefix = page === "calculator" ? home : "";
+  const links = useCopy(navLinks).map((l) => (l.href.startsWith("#") ? { ...l, href: prefix + l.href } : l));
   const legalPaths = useCopy(LEGAL);
 
   const legalLinks = [
@@ -194,7 +202,7 @@ export function FooterCTA() {
         <div className="shell py-12">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-4">
-              <a href="#hero" className="inline-flex min-h-touch items-center" aria-label={t.home}>
+              <a href={page === "calculator" ? home : "#hero"} className="inline-flex min-h-touch items-center" aria-label={t.home}>
                 <span className="text-[16px] font-medium tracking-tight text-foreground">
                   Ownex<span className="text-accent-ink">.</span>
                 </span>

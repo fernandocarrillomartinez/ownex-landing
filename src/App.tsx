@@ -22,16 +22,20 @@ import { useSectionView } from "./lib/useSectionView";
 import { useSpotlight } from "./lib/useSpotlight";
 import { initAnalytics, track, sourceProperties } from "./lib/analytics";
 import { LocaleProvider, useCopy, type Locale } from "./i18n/locale";
+import { PageProvider, usePage, type PageKind } from "./lib/page";
+import { CalculatorHeader } from "./components/CalculatorHeader";
 
 /**
  * La pagina entera, en el idioma que dicte la URL (ver `i18n/locale.tsx`). El
  * proveedor va por fuera de todo lo demas para que cualquier componente pueda leer
  * el idioma sin recibirlo por props.
  */
-export function App({ locale }: { locale: Locale }) {
+export function App({ locale, page = "home" }: { locale: Locale; page?: PageKind }) {
   return (
     <LocaleProvider locale={locale}>
-      <Page />
+      <PageProvider page={page}>
+        <Page />
+      </PageProvider>
     </LocaleProvider>
   );
 }
@@ -40,6 +44,7 @@ const SKIP = { es: "Saltar al contenido", en: "Skip to content" };
 
 function Page() {
   const skip = useCopy(SKIP);
+  const page = usePage();
   useReveal();
   useSectionView();
   useSpotlight();
@@ -75,8 +80,14 @@ function Page() {
         {skip}
       </a>
 
-      <ScrollProgress />
-      <Navbar />
+      {page === "calculator" ? (
+        <CalculatorHeader />
+      ) : (
+        <>
+          <ScrollProgress />
+          <Navbar />
+        </>
+      )}
 
       <main id="main" tabIndex={-1} className="outline-none">
         {/*
@@ -94,6 +105,11 @@ function Page() {
           (ver RequestModal). Fuera del recorrido, sin borrar: el desajuste, la
           tesis, las cifras, el marco de producto y la calculadora de capital.
         */}
+        {page === "calculator" ? (
+          /* Pagina suelta para prospects (21/12/2026): solo la calculadora de costes. */
+          <PricingSection standalone />
+        ) : (
+        <>
         <div id="value">
           <HeroSection />
         </div>
@@ -116,6 +132,8 @@ function Page() {
           <FAQSection />
           <ResourcesSection />
         </div>
+        </>
+        )}
       </main>
 
       <FooterCTA />

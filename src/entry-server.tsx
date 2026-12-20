@@ -1,9 +1,10 @@
 import { renderToString } from "react-dom/server";
 import { App } from "./App";
 import type { Locale } from "./i18n/locale";
+import type { PageKind } from "./lib/page";
 
-export { HEAD } from "./i18n/head";
-export { HOME, OG_LOCALE } from "./i18n/routes";
+export { HEAD, CALC_HEAD } from "./i18n/head";
+export { HOME, CALCULATOR, OG_LOCALE } from "./i18n/routes";
 export { env } from "./lib/env";
 
 /**
@@ -17,6 +18,6 @@ export { env } from "./lib/env";
  * Desde el 16/09/2026 se llama una vez por idioma: `scripts/prerender.mjs` escribe
  * `dist/index.html` en espanol y `dist/en/index.html` en ingles.
  */
-export function render(locale: Locale) {
-  return renderToString(<App locale={locale} />);
+export function render(locale: Locale, page: PageKind = "home") {
+  return renderToString(<App locale={locale} page={page} />);
 }

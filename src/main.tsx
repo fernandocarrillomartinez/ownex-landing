@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 import { localeFromPath } from "./i18n/locale";
+import { pageFromPath } from "./lib/page";
 import "./index.css";
 
 /**
@@ -20,6 +21,7 @@ document.documentElement.classList.add("js");
   `vite dev`, que sirve siempre el `index.html` espanol.
 */
 const locale = localeFromPath(window.location.pathname);
+const page = pageFromPath(window.location.pathname);
 document.documentElement.lang = locale;
 
 const container = document.getElementById("root");
@@ -28,11 +30,11 @@ if (container) {
   // El HTML llega prerenderizado desde el build, asi que se hidrata en lugar de
   // volver a pintarlo. En desarrollo el contenedor esta vacio y se monta normal.
   if (container.hasChildNodes()) {
-    hydrateRoot(container, <App locale={locale} />);
+    hydrateRoot(container, <App locale={locale} page={page} />);
   } else {
     createRoot(container).render(
       <StrictMode>
-        <App locale={locale} />
+        <App locale={locale} page={page} />
       </StrictMode>,
     );
   }

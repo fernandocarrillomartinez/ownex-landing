@@ -112,6 +112,21 @@ const INVESTORS = [
 const TIER_NAME_PLAIN: Record<TierId, string> = { S: "Start", M: "Move", L: "Launch", XL: "Explore" };
 
 
+const STANDALONE = {
+  es: {
+    eyebrow: "Calculadora de costes de emisión",
+    title: "¿Cuánto cuesta emitir con Ownex?",
+    titleMuted: "Calcula el coste total de tu emisión.",
+    lede: "Indica el importe objetivo y el número de inversores previsto. Verás la cuota de Ownex y una estimación de los gastos de terceros.",
+  },
+  en: {
+    eyebrow: "Issuance cost calculator",
+    title: "What does it cost to issue with Ownex?",
+    titleMuted: "Work out the total cost of your issuance.",
+    lede: "Set the target amount and the expected number of investors. You will see the Ownex fee and an estimate of third-party costs.",
+  },
+};
+
 const COPY = {
   es: {
     eyebrow: "Planes",
@@ -377,8 +392,14 @@ function AddonTag({ label }: { label: string }) {
   );
 }
 
-export function PricingSection() {
+/**
+ * `standalone` (21/12/2026): version para la pagina suelta `/calculadora/`, que se
+ * envia a prospects. Cambia la cabecera y quita los planes de despues de la
+ * emision; los tramos, la calculadora y lo que incluye la cuota quedan igual.
+ */
+export function PricingSection({ standalone = false }: { standalone?: boolean } = {}) {
   const t = useCopy(COPY);
+  const sa = useCopy(STANDALONE);
   const f = FORMATS[useLocale()];
   const [amountIdx, setAmountIdx] = useState(6);
   const [invIdx, setInvIdx] = useState(2);
@@ -401,25 +422,26 @@ export function PricingSection() {
       <div className="shell">
         <div className="mb-8 max-w-[820px] sm:mb-12">
           <Reveal as="p" className="rule-grow label-caps mb-4 sm:mb-5">
-            {t.eyebrow}
+            {standalone ? sa.eyebrow : t.eyebrow}
           </Reveal>
           <Reveal
-            as="h2"
+            as={standalone ? "h1" : "h2"}
             id="pricing-title"
             delay={60}
             className="text-rise display-section mb-5 text-[32px] text-foreground sm:text-display md:text-display-lg"
           >
-            {t.title} <span className="text-text-tertiary">{t.titleMuted}</span>
+            {standalone ? sa.title : t.title}{" "}
+            <span className="text-text-tertiary">{standalone ? sa.titleMuted : t.titleMuted}</span>
           </Reveal>
           <Reveal as="p" delay={120} className="max-w-reading text-body-lg text-text-secondary">
-            {t.lede}
+            {standalone ? sa.lede : t.lede}
           </Reveal>
         </div>
 
         {/* ── 1. Emision: cuatro tramos con nombre ── */}
         <Reveal className="mb-5 max-w-[720px]">
           <h3 className="flex items-baseline gap-3 text-headline text-foreground">
-            <span className="text-label font-semibold text-accent-ink tabular">{t.stepOne}</span>
+            {!standalone && <span className="text-label font-semibold text-accent-ink tabular">{t.stepOne}</span>}
             {t.emissionTitle}
           </h3>
           <p className="mt-2 text-body text-text-secondary">{t.emissionSub}</p>
@@ -703,6 +725,8 @@ export function PricingSection() {
           </Reveal>
         </div>
 
+        {!standalone && (
+          <>
         {/* ── 2. Despues de la emision: tres planes ── */}
         <Reveal className="mb-5 mt-12 max-w-[720px] border-t border-border pt-10 sm:mt-20 sm:pt-16">
           <h3 className="flex items-baseline gap-3 text-headline text-foreground">
@@ -839,11 +863,14 @@ export function PricingSection() {
           </details>
         </Reveal>
 
+          </>
+        )}
+
         {/* ── Aviso legal ── */}
         <Reveal className="mt-6 rounded-lg border border-border p-5 sm:p-6">
           <p className="label-caps mb-3">{t.legalTitle}</p>
           <ul className="flex flex-col gap-2">
-            {t.legal.map((line) => (
+            {(standalone ? t.legal.slice(0, 1) : t.legal).map((line) => (
               <li key={line} className="text-caption text-text-tertiary">
                 {line}
               </li>

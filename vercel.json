@@ -12,6 +12,16 @@
       "source": "/en/articles",
       "destination": "/en/articles/",
       "permanent": true
+    },
+    {
+      "source": "/calculadora",
+      "destination": "/calculadora/",
+      "permanent": true
+    },
+    {
+      "source": "/en/cost-calculator",
+      "destination": "/en/cost-calculator/",
+      "permanent": true
     }
   ],
   "headers": [

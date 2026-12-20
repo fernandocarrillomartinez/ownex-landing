@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distIndex = resolve(root, "dist/index.html");
 
-const { render, HEAD, HOME, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
+const { render, HEAD, CALC_HEAD, HOME, CALCULATOR, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
 
 const template = readFileSync(distIndex, "utf8");
 
@@ -55,9 +55,10 @@ function meta(html, attr, key, value) {
   return replaceOnce(html, pattern, `<meta ${attr}="${key}" content="${escapeAttr(value)}" />`, key);
 }
 
-function withHead(html, locale) {
-  const head = HEAD[locale];
-  const url = absolute(HOME[locale]);
+/* `heads` y `paths` permiten reutilizarla para la pagina de la calculadora (21/12/2026). */
+function withHead(html, locale, heads = HEAD, paths = HOME) {
+  const head = heads[locale];
+  const url = absolute(paths[locale]);
   const image = absolute(head.ogImage);
 
   let out = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${locale}">`, "html lang");
@@ -85,8 +86,8 @@ function withHead(html, locale) {
     espanol, que es el mercado de la operacion y la version que manda.
   */
   const alternates = [
-    ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${absolute(HOME[l])}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${absolute(HOME.es)}" />`,
+    ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${absolute(paths[l])}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${absolute(paths.es)}" />`,
     ...LOCALES.filter((l) => l !== locale).map(
       (l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`,
     ),
@@ -104,6 +105,18 @@ for (const locale of LOCALES) {
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, page);
   console.log(`Prerenderizado listo (${locale}): ${target.replace(root + "/", "")}`);
+}
+
+/* Pagina suelta de la calculadora de costes, en /calculadora/ y /en/cost-calculator/. */
+for (const locale of LOCALES) {
+  const page = withHead(template, locale, CALC_HEAD, CALCULATOR).replace(
+    '<div id="root"></div>',
+    `<div id="root">${render(locale, "calculator")}</div>`,
+  );
+  const target = resolve(root, `dist${CALCULATOR[locale]}index.html`);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, page);
+  console.log(`Prerenderizado listo (calculadora, ${locale}): ${target.replace(root + "/", "")}`);
 }
 
 rmSync(resolve(root, "dist-ssr"), { recursive: true, force: true });
