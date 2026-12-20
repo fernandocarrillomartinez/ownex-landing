@@ -3,6 +3,7 @@ import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { track } from "../lib/analytics";
 import { useCopy } from "../i18n/locale";
+import { CaseArt } from "./CaseArt";
 
 /**
  * CASOS CON MARCAS INVENTADAS - WEB NUEVA, 20/12/2026.
@@ -53,7 +54,7 @@ const COPY = {
     closed: "Ronda cerrada",
     of: "de",
     community: "Comunidad",
-    lede: "Ownex permite que las empresas levanten financiación de su comunidad, concediendo además beneficios y privilegios a sus socios desde una única plataforma.",
+    lede: "Ownex permite que las empresas levanten financiación de su comunidad, concediendo además beneficios y privilegios a sus socios desde su propia plataforma.",
     funds: "Financia",
     round: "Ronda",
     perks: "Ventajas para sus socios",
@@ -72,7 +73,7 @@ const COPY = {
         instrument: "Acciones",
         raised: 100,
         members: "1.180 socios",
-        perks: ["Acceso prioritario a colecciones 48\u00a0h antes", "15\u00a0% de descuento permanente"],
+        perks: ["Pre-acceso a colecciones 48\u00a0h antes", "15\u00a0% de descuento permanente"],
       },
       {
         brand: "Bodega Vallecruz",
@@ -154,7 +155,7 @@ const COPY = {
     closed: "Round closed",
     of: "of",
     community: "Community",
-    lede: "Ownex enables companies to raise finance from their community while granting benefits and privileges to their shareholders, all from a single platform.",
+    lede: "Ownex enables companies to raise finance from their community while granting benefits and privileges to their shareholders from their own platform.",
     funds: "Funds",
     round: "Round",
     perks: "Perks for its shareholders",
@@ -173,7 +174,7 @@ const COPY = {
         instrument: "Shares",
         raised: 100,
         members: "1,180 shareholders",
-        perks: ["Priority access to collections 48 h early", "15% permanent discount"],
+        perks: ["Pre-access to collections 48 h early", "15% permanent discount"],
       },
       {
         brand: "Bodega Vallecruz",
@@ -283,8 +284,19 @@ export function BrandCases() {
                 className="glass-card flex w-[82%] shrink-0 snap-start flex-col overflow-hidden sm:w-auto"
               >
                 {/* Cabecera con la marca: su portal en Ownex */}
-                <div className="p-5" style={{ backgroundColor: b.color, color: b.ink }}>
-                  <div className="mb-6 flex items-center justify-between gap-3">
+                <div className="relative overflow-hidden p-5" style={{ backgroundColor: b.color, color: b.ink }}>
+                  {/* Escena del proyecto, detras de la marca (CaseArt.tsx) */}
+                  <CaseArt
+                    index={i}
+                    color={b.ink}
+                    className="case-art pointer-events-none absolute -bottom-1 right-0 h-[118px] w-[62%] opacity-50"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{ background: `linear-gradient(90deg, ${b.color} 28%, transparent 75%)` }}
+                  />
+                  <div className="relative mb-10 flex items-center justify-between gap-3">
                     <span
                       className="inline-flex items-center gap-1 rounded-full px-2 py-[3px] text-[11px]"
                       style={{ backgroundColor: "#FFFFFF24" }}
@@ -294,7 +306,7 @@ export function BrandCases() {
                     </span>
                     <span className="text-micro uppercase opacity-80">{c.sector}</span>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="relative flex items-center gap-3">
                     <span
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md"
                       style={{ backgroundColor: b.ink, color: b.color }}

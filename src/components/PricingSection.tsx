@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Sparkles, ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
+import { Sparkles, ArrowRight, BadgeCheck, CalendarClock, Check, ChevronDown, Minus, Receipt } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { AnimatedNumber } from "./ui/AnimatedNumber";
@@ -120,7 +120,7 @@ const COPY = {
     stepOne: "01",
     stepTwo: "02",
     emissionTitle: "La emisión",
-    emissionSub: "Pago único según el importe máximo de la emisión.",
+    emissionSub: "Pago único según el importe objetivo de la emisión.",
     upTo: "Hasta",
     includes: "inversores incluidos",
     extra: "Inversor adicional",
@@ -143,6 +143,9 @@ const COPY = {
     ],
     milestones: "Pago fraccionable por hitos.",
     apartTitle: "Gastos no incluidos en la cuota",
+    apartEyebrow: "Terceros",
+    apartNote: "Se abonan directamente a cada entidad. Su estimación aparece en la calculadora.",
+    includedEyebrow: "Cuota de Ownex",
     apartSub: "",
     apartList: [
       { name: "ESI", desc: "" },
@@ -161,7 +164,7 @@ const COPY = {
     plans: {
       essential: {
         name: "Essential",
-        pitch: "Tus inversores, siempre atendidos.",
+        pitch: "Plan básico para gestionar a tus inversores.",
         features: [
           "Portal de tu marca y panel del emisor",
           "Portal del inversor",
@@ -206,7 +209,7 @@ const COPY = {
     },
     calcTitle: "Calcula el coste de tu emisión",
     calcSub: "",
-    amount: "Importe máximo de la emisión",
+    amount: "Importe objetivo de la emisión",
     investors: "Inversores previstos",
     emissionFee: "Honorarios de Ownex",
     emissionNote: "Plataforma, coordinación, despacho y lanzamiento.",
@@ -235,7 +238,7 @@ const COPY = {
     stepOne: "01",
     stepTwo: "02",
     emissionTitle: "The issuance",
-    emissionSub: "One-off payment based on the issuance's maximum amount.",
+    emissionSub: "One-off payment based on the issuance's target amount.",
     upTo: "Up to",
     includes: "investors included",
     extra: "Additional investor",
@@ -258,6 +261,9 @@ const COPY = {
     ],
     milestones: "Payable in milestones.",
     apartTitle: "Costs not included in the fee",
+    apartEyebrow: "Third parties",
+    apartNote: "Payable directly to each entity. The calculator shows an estimate.",
+    includedEyebrow: "Ownex fee",
     apartSub: "",
     apartList: [
       { name: "ESI", desc: "" },
@@ -276,7 +282,7 @@ const COPY = {
     plans: {
       essential: {
         name: "Essential",
-        pitch: "Your investors, always looked after.",
+        pitch: "Core plan to manage your investors.",
         features: [
           "Your brand's portal and issuer dashboard",
           "Investor portal",
@@ -321,7 +327,7 @@ const COPY = {
     },
     calcTitle: "Work out what your issuance costs",
     calcSub: "",
-    amount: "Maximum issuance amount",
+    amount: "Target issuance amount",
     investors: "Expected investors",
     emissionFee: "Ownex fees",
     emissionNote: "Platform, coordination, law firm and launch.",
@@ -601,35 +607,60 @@ export function PricingSection() {
         </Reveal>
 
         {/* ── Que incluye y que va aparte ── */}
+        {/*
+          QUE INCLUYE / GASTOS NO INCLUIDOS - 20/12/2026, peticion de Fernando: menos
+          sobrio. Lo incluido lleva el brillo y los checks en verde de la marca; lo no
+          incluido, fondo gris con rayado suave, para que se lea como "otra cosa".
+        */}
         <div className="mt-6 grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <Reveal className="rounded-lg border border-border p-5 sm:p-6">
-            <h4 className="text-title text-foreground">{t.includedTitle}</h4>
-            {t.includedSub && <p className="mt-1 text-body text-text-secondary">{t.includedSub}</p>}
-            <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <Reveal className="included-card relative overflow-hidden rounded-lg border border-border p-5 sm:p-7">
+            <div className="relative flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-emerald-400 text-on-accent shadow-[0_8px_20px_-8px_rgba(4,120,87,0.6)]">
+                <BadgeCheck aria-hidden="true" size={22} strokeWidth={1.75} />
+              </span>
+              <span>
+                <span className="block text-micro uppercase text-accent-ink">{t.includedEyebrow}</span>
+                <span className="block text-title text-foreground">{t.includedTitle}</span>
+              </span>
+            </div>
+            <ul className="relative mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {t.includedList.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-body text-text-secondary">
-                  <Check aria-hidden="true" size={16} className="mt-[4px] shrink-0 text-accent-ink" />
+                <li key={item} className="flex items-start gap-3 text-body text-foreground">
+                  <span className="mt-[2px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-on-accent-soft">
+                    <Check aria-hidden="true" size={12} strokeWidth={3} />
+                  </span>
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 border-t border-border pt-4 text-caption text-text-tertiary">{t.milestones}</p>
+            <p className="relative mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-accent-soft/40 px-3 py-1 text-caption text-accent-ink">
+              <CalendarClock aria-hidden="true" size={14} />
+              {t.milestones}
+            </p>
           </Reveal>
 
-          <Reveal delay={60} className="rounded-lg border border-dashed border-border bg-card-hover/40 p-5 sm:p-6">
-            <h4 className="text-title text-foreground">{t.apartTitle}</h4>
-            {t.apartSub && <p className="mt-1 text-body text-text-secondary">{t.apartSub}</p>}
-            <ul className="mt-5 flex flex-col gap-3">
+          <Reveal delay={60} className="excluded-card relative overflow-hidden rounded-lg border border-border p-5 sm:p-7">
+            <div className="relative flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-background text-text-secondary">
+                <Receipt aria-hidden="true" size={20} strokeWidth={1.75} />
+              </span>
+              <span>
+                <span className="block text-micro uppercase text-text-tertiary">{t.apartEyebrow}</span>
+                <span className="block text-title text-foreground">{t.apartTitle}</span>
+              </span>
+            </div>
+            <ul className="relative mt-6 flex flex-col gap-2">
               {t.apartList.map((item) => (
-                <li key={item.name} className="flex items-start gap-2 text-body">
-                  <Minus aria-hidden="true" size={16} className="mt-[4px] shrink-0 text-text-tertiary" />
-                  <span>
-                    <span className="font-medium text-foreground">{item.name}</span>
-                    {item.desc && <span className="block text-caption text-text-tertiary">{item.desc}</span>}
-                  </span>
+                <li
+                  key={item.name}
+                  className="flex items-center gap-3 rounded-md border border-border bg-background/80 px-3 py-2 text-body text-foreground"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-text-tertiary" />
+                  {item.name}
                 </li>
               ))}
             </ul>
+            <p className="relative mt-5 text-caption text-text-tertiary">{t.apartNote}</p>
           </Reveal>
         </div>
 

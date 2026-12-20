@@ -42,7 +42,7 @@ export function GrowthCurve() {
       ancho de la ventana: un hijo de 100vw dentro de la reticula ensanchaba la
       columna y provocaba scroll horizontal en movil.
     */
-    <div aria-hidden="true" className="pointer-events-none relative h-[120px] sm:h-[calc(100vw*220/1440)] lg:col-span-2 lg:-mb-32 lg:-mt-16">
+    <div aria-hidden="true" className="pointer-events-none relative h-[120px] sm:h-[calc(100vw*220/1440)] lg:col-span-2 lg:-mb-12 lg:-mt-16">
       <div className="growth-curve absolute inset-y-0 left-1/2 w-screen -translate-x-1/2">
       <svg viewBox="0 -36 1440 220" preserveAspectRatio="xMaxYMid slice" className="h-full w-full">
         <defs>

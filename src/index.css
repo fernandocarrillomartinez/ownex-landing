@@ -2592,3 +2592,16 @@ html.js .reveal.is-visible .tier-bar { transform: scaleX(1); }
 html.js .reveal .case-bar { transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
 html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { html.js .reveal .case-bar { transform: none; transition: none; } }
+
+/* Recuadros "Que incluye" y "Gastos no incluidos" (planes), 20/12/2026. */
+.included-card {
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(16 185 129 / 14%) 0%, transparent 60%),
+    radial-gradient(circle at 1px 1px, rgb(4 120 87 / 12%) 1px, transparent 0) 0 0 / 22px 22px,
+    #FFFFFF;
+}
+.excluded-card {
+  background:
+    repeating-linear-gradient(135deg, rgb(14 15 12 / 3%) 0 2px, transparent 2px 12px),
+    #F4F6F4;
+}

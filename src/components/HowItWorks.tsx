@@ -28,7 +28,7 @@ const COPY = {
   es: {
     eyebrow: "Cómo funciona",
     title: "Emitir, en cuatro pasos.",
-    titleMuted: "Con Ownex a tu lado en todos.",
+    titleMuted: "Ownex te acompaña en el proceso.",
     steps: [
       {
         title: "Planteamos tu emisión",
@@ -57,7 +57,7 @@ const COPY = {
   en: {
     eyebrow: "How it works",
     title: "Issuing, in four steps.",
-    titleMuted: "With Ownex beside you in each one.",
+    titleMuted: "Ownex supports you throughout.",
     steps: [
       {
         title: "We shape your issuance",
