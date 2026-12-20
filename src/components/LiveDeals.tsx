@@ -19,6 +19,8 @@ import { useCopy } from "../i18n/locale";
 
 type Deal = {
   icon: LucideIcon;
+  photo: string;
+  photoAlt: string;
   sector: string;
   title: string;
   amount: string;
@@ -28,17 +30,25 @@ type Deal = {
   perks?: string[];
 };
 
+/* Fotos de Unsplash (licencia libre, uso comercial). Sustituir por fotos propias
+   de cada cliente en cuanto las autoricen. */
+const PHOTO_PICKLEBALL = "https://images.unsplash.com/photo-1693142517898-2f986215e412?auto=format&fit=crop&w=1200&q=70";
+const PHOTO_STORE = "https://images.unsplash.com/photo-1756027843099-9aa45b538762?auto=format&fit=crop&w=1200&q=70";
+
 const COPY = {
   es: {
     eyebrow: "Operaciones en estudio",
     live: "En curso",
-    title: "Empresas reales, operaciones en marcha.",
+    title: "Emisiones reales en curso con Ownex.",
     titleMuted: "Datos anonimizados por confidencialidad.",
     phases: ["Análisis", "Estructuración", "Lanzamiento"],
+    phaseNow: "Fase actual",
     perksTitle: "Privilegios para sus socios",
     deals: [
       {
         icon: Target,
+        photo: PHOTO_PICKLEBALL,
+        photoAlt: "Pista de pickleball con pala y bola",
         sector: "Deporte · Red de centros",
         title: "Operador de centros de pickleball",
         amount: "6\u00a0M€",
@@ -52,6 +62,8 @@ const COPY = {
       },
       {
         icon: Shirt,
+        photo: PHOTO_STORE,
+        photoAlt: "Interior de una tienda de ropa",
         sector: "Moda · Marca con comunidad",
         title: "Marca de moda española",
         amount: "800.000\u00a0€",
@@ -74,13 +86,16 @@ const COPY = {
   en: {
     eyebrow: "Deals in progress",
     live: "Live",
-    title: "Real companies, deals under way.",
+    title: "Real issuances under way with Ownex.",
     titleMuted: "Details anonymised for confidentiality.",
     phases: ["Analysis", "Structuring", "Launch"],
+    phaseNow: "Current stage",
     perksTitle: "Perks for its shareholders",
     deals: [
       {
         icon: Target,
+        photo: PHOTO_PICKLEBALL,
+        photoAlt: "Pickleball court with paddle and ball",
         sector: "Sport · Network of venues",
         title: "Pickleball venue operator",
         amount: "€6M",
@@ -94,6 +109,8 @@ const COPY = {
       },
       {
         icon: Shirt,
+        photo: PHOTO_STORE,
+        photoAlt: "Inside a clothing store",
         sector: "Fashion · Community brand",
         title: "Spanish fashion brand",
         amount: "€800,000",
@@ -132,24 +149,31 @@ export function LiveDeals() {
           {t.deals.map((d, i) => {
             const Icon = d.icon;
             return (
-              <Reveal as="li" key={d.title} delay={i * 100} className="deal-card relative flex flex-col overflow-hidden rounded-xl p-6 sm:p-8">
-                <Icon aria-hidden="true" strokeWidth={1} className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 text-white/5" />
-
-                {/* Cabecera */}
-                <div className="relative flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-emerald-400 text-on-accent">
-                      <Icon aria-hidden="true" size={22} strokeWidth={1.75} />
-                    </span>
-                    <span>
-                      <span className="block text-micro uppercase text-text-tertiary">{d.sector}</span>
-                      <span className="block text-title text-foreground">{d.title}</span>
-                    </span>
-                  </div>
+              <Reveal as="li" key={d.title} delay={i * 100} className="deal-card relative flex flex-col overflow-hidden rounded-xl">
+                {/* Foto real del sector, con el titulo encima */}
+                <div className="relative aspect-[16/9] overflow-hidden bg-white/5 sm:aspect-[2/1]">
+                  <img
+                    src={d.photo}
+                    alt={d.photoAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="deal-photo absolute inset-0 h-full w-full object-cover"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B0D0C] via-[#0B0D0C]/35 to-transparent" />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 text-micro uppercase text-white backdrop-blur-sm sm:left-6 sm:top-6">
+                    <Icon aria-hidden="true" size={13} strokeWidth={2} />
+                    {d.sector}
+                  </span>
+                  <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/55 px-3 py-1 text-micro uppercase backdrop-blur-sm sm:right-6 sm:top-6" style={{ color: "#6EE7B7" }}>
+                    <span className="how-live h-[6px] w-[6px] rounded-full bg-emerald-400" />
+                    {t.phases[d.phase]}
+                  </span>
+                  <span className="absolute bottom-4 left-4 right-4 text-title text-white sm:bottom-5 sm:left-8">{d.title}</span>
                 </div>
 
+                <div className="flex flex-1 flex-col p-6 pt-4 sm:p-8 sm:pt-5">
                 {/* Importe */}
-                <div className="relative mt-6">
+                <div className="relative">
                   <span className="block text-micro uppercase text-text-tertiary">{d.amountLabel}</span>
                   <span className="mt-1 block text-[44px] font-medium leading-none tracking-[-0.035em] tabular sm:text-[56px]" style={{ color: "#6EE7B7" }}>
                     {d.amount}
@@ -206,6 +230,7 @@ export function LiveDeals() {
                     </ul>
                   </div>
                 )}
+                </div>
               </Reveal>
             );
           })}

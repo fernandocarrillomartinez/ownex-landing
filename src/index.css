@@ -2629,8 +2629,7 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
 /* Operaciones en estudio (20/12/2026): la seccion mas "real" de la web. */
 .live-deals {
   background:
-    radial-gradient(60% 70% at 85% 0%, rgb(16 185 129 / 18%) 0%, transparent 60%),
-    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 5%) 1px, transparent 0) 0 0 / 28px 28px,
+    radial-gradient(60% 70% at 85% 0%, rgb(16 185 129 / 10%) 0%, transparent 60%),
     #0B0D0C;
 }
 .deal-card {
@@ -2642,3 +2641,6 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
 .deal-phase-now { animation: deal-phase 2.4s ease-in-out infinite; transform-origin: left; }
 @keyframes deal-phase { 0% { transform: scaleX(0.15); } 70%, 100% { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .deal-phase-now { animation: none; } .deal-card { transition: none; } }
+.deal-photo { filter: saturate(0.9) contrast(1.05); transition: transform 0.8s ease; }
+.deal-card:hover .deal-photo { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .deal-photo { transition: none; } }
