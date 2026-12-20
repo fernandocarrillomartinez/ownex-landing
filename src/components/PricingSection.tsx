@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
@@ -47,6 +47,14 @@ const TIERS = [
 ] as const;
 
 const EXTRA = 3.5;
+
+/* Cada tramo, un verde mas intenso: de menta (S) a verde muy oscuro (XL). 20/12/2026. */
+const TIER_LOOK = [
+  { bg: "#E3F6EE", ink: "#0E0F0C", muted: "#3F5A4E", chip: "#FFFFFF" },
+  { bg: "#A7E3C8", ink: "#0E0F0C", muted: "#2F4A3E", chip: "#FFFFFF99" },
+  { bg: "#047857", ink: "#FFFFFF", muted: "#D1FAE5", chip: "#FFFFFF26" },
+  { bg: "#053B2D", ink: "#FFFFFF", muted: "#A7E3C8", chip: "#FFFFFF1F" },
+] as const;
 
 /*
   ESTIMACION DE TERCEROS - 20/12/2026. Lo que el emisor paga aparte, directamente
@@ -97,78 +105,48 @@ const INVESTORS = [
   250, 500, 1_000, 1_500, 2_000, 2_500, 3_000, 4_000, 5_000, 6_000, 8_000, 9_000, 10_000, 12_000, 15_000, 18_000, 20_000,
 ];
 
-/** Nombre de cada tramo, con las letras de la talla resaltadas dentro de la palabra. */
 const TIER_NAME_PLAIN: Record<TierId, string> = { S: "Start", M: "Move", L: "Launch", XL: "eXpLore" };
 
-function TierName({ id }: { id: TierId }): ReactNode {
-  const b = (c: string) => <span className="font-bold text-foreground">{c}</span>;
-  switch (id) {
-    case "S":
-      return (
-        <>
-          {b("S")}tart
-        </>
-      );
-    case "M":
-      return (
-        <>
-          {b("M")}ove
-        </>
-      );
-    case "L":
-      return (
-        <>
-          {b("L")}aunch
-        </>
-      );
-    default:
-      return (
-        <>
-          e{b("X")}p{b("L")}ore
-        </>
-      );
-  }
-}
 
 const COPY = {
   es: {
     eyebrow: "Planes",
     title: "Un precio cerrado para emitir.",
     titleMuted: "Una suscripción para lo que viene después.",
-    lede: "Ownex cobra por dos conceptos y nunca un porcentaje de lo que captas: una cuota única para lanzar tu emisión y una suscripción mensual para gestionar a tus inversores y sacarles partido.",
+    lede: "Sin porcentajes sobre lo que captas: una cuota única para emitir y una suscripción para después.",
     stepOne: "01",
     stepTwo: "02",
     emissionTitle: "La emisión",
-    emissionSub: "Pago único según el importe máximo de tu emisión. Todo incluido salvo las entidades reguladas y la notaría.",
+    emissionSub: "Pago único según el importe máximo de la emisión.",
     upTo: "Hasta",
     includes: "inversores incluidos",
     extra: "Inversor adicional",
     extraPrice: "3,50\u00a0€",
-    extraNote: "si superas los inversores incluidos en tu tramo",
+    extraNote: "por encima de los incluidos",
     sizeLabel: "Talla",
+    taglines: ["Tu primera ronda", "Para crecer", "Para escalar", "Grandes proyectos"],
     includedTitle: "Qué incluye tu emisión",
-    includedSub: "Todo lo que necesitas para emitir, en una sola cuota y con un único interlocutor.",
+    includedSub: "",
     includedList: [
-      "Plataforma tecnológica a medida para tu emisión",
-      "Coordinación de todas las partes: despacho, entidad autorizada, registro y notaría",
-      "Identificación (KYC) y alta de tus inversores",
-      "Iniciador de pagos y firma de contratos",
-      "Cartera digital para cada inversor, sujeta a la protección de la entidad de registro",
-      "Emisión de los tokens que representan tus instrumentos financieros, bajo la Ley 6/2023",
-      "Asesoramiento de un despacho de abogados especializado",
-      "Plan de lanzamiento y asesoramiento en contenido para captar inversión",
+      "Plataforma a medida para tu emisión",
+      "Coordinación de todas las partes",
+      "Identificación (KYC) y alta de inversores",
+      "Pagos y firma de contratos",
+      "Emisión de los valores bajo la Ley\u00a06/2023",
+      "Despacho de abogados especializado",
+      "Plan de lanzamiento",
     ],
-    milestones: "Pago fraccionable por hitos: firma del contrato, admisión del folleto por la ESI e inicio de la ronda.",
+    milestones: "Pago fraccionable por hitos.",
     apartTitle: "Va aparte",
-    apartSub: "Estas partidas no están incluidas en la cuota. Las abonas directamente a cada entidad.",
+    apartSub: "",
     apartList: [
-      { name: "ESI", desc: "Entidad autorizada que valida la información al inversor" },
-      { name: "ERIR", desc: "Entidad responsable de la administración de la inscripción y registro de los valores" },
-      { name: "Notaría y Registro Mercantil", desc: "En su caso" },
-      { name: "Constitución de SPVs", desc: "Gastos, en su caso" },
+      { name: "ESI", desc: "" },
+      { name: "ERIR", desc: "" },
+      { name: "Notaría y Registro Mercantil", desc: "" },
+      { name: "Constitución de SPV, en su caso", desc: "" },
     ],
     afterTitle: "Después de la emisión",
-    afterSub: "Suscripción mensual: mantiene el portal de tu marca, gestiona la relación con tus inversores y convierte tu comunidad en valor para el negocio.",
+    afterSub: "Mensual, para gestionar a tus inversores y sacarles partido.",
     perMonth: "/mes",
     perYearLine: "al año",
     commitment: "Permanencia mínima de 12 meses. 10\u00a0% de descuento si pagas el año por adelantado.",
@@ -177,30 +155,30 @@ const COPY = {
     plans: {
       essential: {
         name: "Essential",
-        pitch: "Lo esencial para tener a tus inversores atendidos.",
+        pitch: "Tus inversores, siempre atendidos.",
         features: [
-          "Portal de tu marca y plataforma del emisor",
-          "Portal del inversor: recuperación de acceso y operativa básica",
-          "Relación con inversores: comunicaciones, informe anual, convocatorias y trámites legales",
+          "Portal de tu marca y panel del emisor",
+          "Portal del inversor",
+          "Relación con inversores: comunicaciones, juntas e informe anual",
         ],
       },
       plus: {
         name: "Plus",
-        pitch: "Tu comunidad de inversores, trabajando para tu marca.",
+        pitch: "Tu comunidad, trabajando para tu marca.",
         features: [
-          "Programa de socios: canal de fidelización con ventajas no económicas",
-          "Gestión de la SPV a través de gestoría: juntas anuales e impuestos",
-          "Asesoramiento en fidelización y engagement",
-          "Reporting periódico a inversores",
+          "Programa de ventajas para socios",
+          "Gestión de la SPV",
+          "Asesoramiento en fidelización",
+          "Reporting periódico",
         ],
       },
       elite: {
         name: "Elite",
-        pitch: "Todo lo que ofrece Ownex, incluido lo que viene.",
+        pitch: "Todo Ownex, también lo que viene.",
         features: [
-          "Métricas CLV: conecta tus socios con el CRM de tu marca",
-          "Portal de mercado secundario (a futuro)",
-          "Listado en Ownex (en una primera fase, solo informativo)",
+          "Métricas CLV conectadas a tu CRM",
+          "Mercado secundario (a futuro)",
+          "Listado en Ownex",
         ],
       },
     },
@@ -221,69 +199,66 @@ const COPY = {
       listing: "Listado en Ownex (primera fase, informativo)",
     },
     calcTitle: "Calcula el coste de tu emisión",
-    calcSub: "Mueve los valores y verás, de un vistazo, lo que te costaría salir.",
+    calcSub: "",
     amount: "Importe máximo de la emisión",
     investors: "Inversores previstos",
     emissionFee: "Honorarios de Ownex",
-    emissionNote: "Todo incluido: plataforma, coordinación, despacho de abogados, KYC, firma, pagos y plan de lanzamiento.",
+    emissionNote: "Plataforma, coordinación, despacho y lanzamiento.",
     extraLine: "inversores adicionales",
     thirdFee: "Entidades reguladas y notaría",
-    thirdNote: "Estimación. ESI, ERIR, notaría y registro y, en su caso, SPV. Se pagan aparte, a cada entidad.",
+    thirdNote: "Estimación. Se pagan aparte, a cada entidad.",
     totalLabel: "Coste estimado de tu emisión",
     between: "Entre",
     to: "a",
     and: "y",
     over: "Más de 12\u00a0M€: lo diseñamos a medida.",
-    note: "Precios sin IVA. La parte de terceros es orientativa: cada entidad fija sus importes y te los factura directamente.",
+    note: "Precios sin IVA.",
     thenPlan: "Después, tu suscripción desde",
     cta: "Pedir presupuesto cerrado",
     legalTitle: "Información importante",
     legal: [
-      "Precios sin IVA.",
-      "No incluidos en el precio, y a abonar aparte: ESI, ERIR, notaría y Registro Mercantil (en su caso) y gastos de constitución de SPVs (en su caso). Cada entidad fija sus propios importes.",
-      "Ownex no presta servicios de inversión ni garantiza el capital que se levante. Las emisiones se ejecutan con intervención de entidad autorizada (art. 36, Ley 6/2023).",
-      "Las ventajas del programa de socios las define y asume cada emisor. Ownex aporta el canal. No son derechos formales de los inversores.",
-      "Los servicios indicados «a futuro» o «solo informativo» no están disponibles todavía en su alcance completo.",
+      "Ownex no presta servicios de inversión ni garantiza el capital que se levante.",
+      "Los servicios indicados «a futuro» aún no están disponibles.",
     ],
   },
   en: {
     eyebrow: "Plans",
     title: "A fixed price to issue.",
     titleMuted: "A subscription for what comes after.",
-    lede: "Ownex charges for two things and never a percentage of what you raise: a one-off fee to launch your issuance and a monthly subscription to manage your investors and make the most of them.",
+    lede: "No percentage of what you raise: a one-off fee to issue and a subscription for afterwards.",
     stepOne: "01",
     stepTwo: "02",
     emissionTitle: "The issuance",
-    emissionSub: "One-off payment based on your issuance's maximum amount. Everything included except the regulated entities and the notary.",
+    emissionSub: "One-off payment based on the issuance's maximum amount.",
     upTo: "Up to",
     includes: "investors included",
     extra: "Additional investor",
     extraPrice: "€3.50",
-    extraNote: "if you exceed the investors included in your tier",
+    extraNote: "above those included",
     sizeLabel: "Size",
+    taglines: ["Your first round", "To grow", "To scale", "Large projects"],
     includedTitle: "What your issuance includes",
-    includedSub: "Everything you need to issue, in a single fee and with a single point of contact.",
+    includedSub: "",
     includedList: [
-      "Custom technology platform for your issuance",
-      "Coordination of every party: law firm, authorised firm, registry and notary",
-      "Identity checks (KYC) and onboarding of your investors",
-      "Payment initiation and contract signing",
-      "Digital portfolio for each investor, protected by the registry entity",
-      "Issuance of the tokens that represent your financial instruments, under Law 6/2023",
-      "Advice from a specialised law firm",
-      "Launch plan and advice on content to attract investment",
+      "Custom platform for your issuance",
+      "Coordination of every party",
+      "Identity checks (KYC) and investor onboarding",
+      "Payments and contract signing",
+      "Issuance of the securities under Law\u00a06/2023",
+      "Specialised law firm",
+      "Launch plan",
     ],
-    milestones: "Payable in milestones: contract signing, admission of the prospectus by the ESI and start of the round.",
+    milestones: "Payable in milestones.",
     apartTitle: "Paid separately",
-    apartSub: "These items are not included in the fee. You pay each entity directly.",
+    apartSub: "",
     apartList: [
-      { name: "ESI", desc: "Authorised firm that validates the information given to investors" },
-      { name: "ERIR", desc: "Entity responsible for administering the registration of the securities" },
-      { name: "Notary and Commercial Registry", desc: "Where applicable" },
-      { name: "SPV incorporation", desc: "Costs, where applicable" },
+      { name: "ESI", desc: "" },
+      { name: "ERIR", desc: "" },
+      { name: "Notary and Commercial Registry", desc: "" },
+      { name: "SPV incorporation, where applicable", desc: "" },
     ],
     afterTitle: "After the issuance",
-    afterSub: "Monthly subscription: it runs your brand's portal, manages your investor relations and turns your community into value for the business.",
+    afterSub: "Monthly, to manage your investors and make the most of them.",
     perMonth: "/month",
     perYearLine: "per year",
     commitment: "Minimum commitment of 12 months. 10% off if you pay the year upfront.",
@@ -292,30 +267,30 @@ const COPY = {
     plans: {
       essential: {
         name: "Essential",
-        pitch: "The essentials to keep your investors looked after.",
+        pitch: "Your investors, always looked after.",
         features: [
-          "Your brand's portal and the issuer platform",
-          "Investor portal: access recovery and basic operations",
-          "Investor relations: communications, annual report, meetings and legal formalities",
+          "Your brand's portal and issuer dashboard",
+          "Investor portal",
+          "Investor relations: communications, meetings and annual report",
         ],
       },
       plus: {
         name: "Plus",
-        pitch: "Your investor community, working for your brand.",
+        pitch: "Your community, working for your brand.",
         features: [
-          "Shareholder programme: a loyalty channel with non-financial perks",
-          "SPV management through an administrative firm: annual meetings and taxes",
-          "Advice on loyalty and engagement",
-          "Periodic investor reporting",
+          "Perks programme for shareholders",
+          "SPV management",
+          "Loyalty advice",
+          "Periodic reporting",
         ],
       },
       elite: {
         name: "Elite",
-        pitch: "Everything Ownex offers, including what is coming.",
+        pitch: "All of Ownex, including what is coming.",
         features: [
-          "CLV metrics: connect your shareholders to your brand's CRM",
-          "Secondary market portal (in the future)",
-          "Listing on Ownex (informational only at first)",
+          "CLV metrics connected to your CRM",
+          "Secondary market (in the future)",
+          "Listing on Ownex",
         ],
       },
     },
@@ -336,29 +311,26 @@ const COPY = {
       listing: "Listing on Ownex (first phase, informational)",
     },
     calcTitle: "Work out what your issuance costs",
-    calcSub: "Move the values and see, at a glance, what it would cost to go out.",
+    calcSub: "",
     amount: "Maximum issuance amount",
     investors: "Expected investors",
     emissionFee: "Ownex fees",
-    emissionNote: "All included: platform, coordination, law firm, KYC, signing, payments and launch plan.",
+    emissionNote: "Platform, coordination, law firm and launch.",
     extraLine: "additional investors",
     thirdFee: "Regulated entities and notary",
-    thirdNote: "Estimate. ESI, ERIR, notary and registry and, where applicable, SPV. Paid separately, to each entity.",
+    thirdNote: "Estimate. Paid separately, to each entity.",
     totalLabel: "Estimated cost of your issuance",
     between: "Between",
     to: "to",
     and: "and",
     over: "Over €12M: we design it to measure.",
-    note: "Prices exclude VAT. The third-party part is indicative: each entity sets its own amounts and invoices you directly.",
+    note: "Prices exclude VAT.",
     thenPlan: "Then, your subscription from",
     cta: "Request a fixed quote",
     legalTitle: "Important information",
     legal: [
-      "Prices exclude VAT.",
-      "Not included in the price and payable separately: ESI, ERIR, notary and Commercial Registry (where applicable) and SPV incorporation costs (where applicable). Each entity sets its own amounts.",
-      "Ownex does not provide investment services and does not guarantee the capital raised. Issuances are carried out with the involvement of an authorised firm (art. 36, Law 6/2023).",
-      "The perks of the shareholder programme are defined and borne by each issuer. Ownex provides the channel. They are not formal investor rights.",
-      "Services marked \u201cin the future\u201d or \u201cinformational only\u201d are not yet available in their full scope.",
+      "Ownex does not provide investment services and does not guarantee the capital raised.",
+      "Services marked \u201cin the future\u201d are not yet available.",
     ],
   },
 };
@@ -413,46 +385,55 @@ export function PricingSection() {
         <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {TIERS.map((tier, i) => {
             const on = tier === calc.tier;
+            const look = TIER_LOOK[i];
             return (
               <Reveal
                 as="li"
                 key={tier.id}
                 delay={i * 60}
-                className="glass-card relative flex flex-col p-4 sm:p-6"
+                className="relative overflow-hidden rounded-lg shadow-[0_12px_32px_-18px_rgba(6,78,59,0.55)]"
               >
                 {/*
                   El realce del tramo activo va en un elemento propio y NO en la clase
                   del <li>: `Reveal` anade `is-visible` directamente en el DOM, y si
                   React reescribe la clase al cambiar de tramo la borra y la tarjeta
                   se queda invisible (fallo visto el 20/12/2026 en S y M).
+                  Los colores van en el div interior por lo mismo.
                 */}
+                <div
+                  className="flex h-full flex-col p-4 transition-transform duration-300 sm:p-6"
+                  style={{ backgroundColor: look.bg, color: look.ink }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      aria-label={`${t.sizeLabel} ${tier.id}`}
+                      className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-md px-2 text-label"
+                      style={{ backgroundColor: look.chip }}
+                    >
+                      {tier.id}
+                    </span>
+                    <p className="text-body">{TIER_NAME_PLAIN[tier.id]}</p>
+                  </div>
+                  <p className="mt-4 text-caption" style={{ color: look.muted }}>
+                    {t.taglines[i]}
+                  </p>
+                  <p className="mt-3 text-micro uppercase" style={{ color: look.muted }}>
+                    {t.upTo} {f.compactEuros(tier.max)}
+                  </p>
+                  <p className="mt-2 text-[26px] font-medium leading-none tracking-[-0.03em] tabular sm:text-[34px]">
+                    {f.euros(tier.fee)}
+                  </p>
+                  <p className="mt-2 text-caption sm:mt-3" style={{ color: look.muted }}>
+                    {f.int(tier.included)} {t.includes}
+                  </p>
+                </div>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute inset-0 rounded-[inherit] ring-2 ring-emerald-400 transition-opacity duration-300",
+                    "pointer-events-none absolute inset-0 rounded-[inherit] ring-[3px] ring-inset ring-foreground transition-opacity duration-300",
                     on ? "opacity-100" : "opacity-0",
                   )}
                 />
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    aria-label={`${t.sizeLabel} ${tier.id}`}
-                    className="inline-flex h-7 min-w-[28px] items-center justify-center rounded-md bg-card-hover px-2 text-label font-semibold text-foreground"
-                  >
-                    {tier.id}
-                  </span>
-                  <p className="text-body font-normal text-text-secondary" aria-label={TIER_NAME_PLAIN[tier.id]}>
-                    <TierName id={tier.id} />
-                  </p>
-                </div>
-                <p className="mt-4 text-micro uppercase text-text-tertiary sm:mt-5">
-                  {t.upTo} {f.compactEuros(tier.max)}
-                </p>
-                <p className="mt-2 text-[26px] font-medium leading-none tracking-[-0.03em] text-foreground tabular sm:text-[34px]">
-                  {f.euros(tier.fee)}
-                </p>
-                <p className="mt-2 text-caption text-text-secondary sm:mt-3">
-                  {f.int(tier.included)} {t.includes}
-                </p>
               </Reveal>
             );
           })}
@@ -469,7 +450,7 @@ export function PricingSection() {
           <div className="flex flex-col gap-8 p-6 sm:p-10">
             <div>
               <h4 className="text-headline text-foreground">{t.calcTitle}</h4>
-              <p className="mt-2 text-body text-text-secondary">{t.calcSub}</p>
+              {t.calcSub && <p className="mt-2 text-body text-text-secondary">{t.calcSub}</p>}
             </div>
 
             <label className="flex flex-col gap-3">
@@ -566,7 +547,7 @@ export function PricingSection() {
         <div className="mt-6 grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <Reveal className="rounded-lg border border-border p-5 sm:p-6">
             <h4 className="text-title text-foreground">{t.includedTitle}</h4>
-            <p className="mt-1 text-body text-text-secondary">{t.includedSub}</p>
+            {t.includedSub && <p className="mt-1 text-body text-text-secondary">{t.includedSub}</p>}
             <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {t.includedList.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-body text-text-secondary">
@@ -580,14 +561,14 @@ export function PricingSection() {
 
           <Reveal delay={60} className="rounded-lg border border-dashed border-border bg-card-hover/40 p-5 sm:p-6">
             <h4 className="text-title text-foreground">{t.apartTitle}</h4>
-            <p className="mt-1 text-body text-text-secondary">{t.apartSub}</p>
+            {t.apartSub && <p className="mt-1 text-body text-text-secondary">{t.apartSub}</p>}
             <ul className="mt-5 flex flex-col gap-3">
               {t.apartList.map((item) => (
                 <li key={item.name} className="flex items-start gap-2 text-body">
                   <Minus aria-hidden="true" size={16} className="mt-[4px] shrink-0 text-text-tertiary" />
                   <span>
                     <span className="font-medium text-foreground">{item.name}</span>
-                    <span className="block text-caption text-text-tertiary">{item.desc}</span>
+                    {item.desc && <span className="block text-caption text-text-tertiary">{item.desc}</span>}
                   </span>
                 </li>
               ))}

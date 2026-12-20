@@ -3,11 +3,10 @@ import { Navbar } from "./components/Navbar";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { HeroSection } from "./components/HeroSection";
 import { HowItWorks } from "./components/HowItWorks";
-import { PortalBuilder } from "./components/PortalBuilder";
+import { BrandCases } from "./components/BrandCases";
 import { EcosystemSection } from "./components/EcosystemSection";
 import { FAQSection } from "./components/FAQSection";
 import { LegalStrip } from "./components/LegalStrip";
-import { ExamplesSection } from "./components/ExamplesSection";
 import { PricingSection } from "./components/PricingSection";
 import { ResourcesSection } from "./components/ResourcesSection";
 import { RequestModal } from "./components/RequestModal";
@@ -107,8 +106,7 @@ function Page() {
           <HowItWorks />
         </div>
         <div id="platform">
-          <PortalBuilder />
-          <ExamplesSection />
+          <BrandCases />
         </div>
         <PricingSection />
         <ContactSection />
