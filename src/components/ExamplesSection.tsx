@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, BedDouble, Building2, Dumbbell, Shirt, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { ArrowRight, Gift, BedDouble, Building2, Dumbbell, Shirt, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
 import { cn } from "../lib/cn";
@@ -44,6 +44,8 @@ type SectorCopy = {
   profile: string;
   funds: string;
   community: string;
+  /* 20/12/2026: ventaja de ejemplo que el emisor da a sus inversores desde Ownex. */
+  perk: string;
   example: { who: string; amount: string; investors: string; use: string };
 };
 
@@ -56,6 +58,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Cadenas de gimnasios, estudios y centros de pádel o pickleball con socios recurrentes.",
       funds: "Nuevos centros, instalaciones y equipamiento.",
       community: "Participación en los resultados y condiciones preferentes.",
+      perk: "Pista prioritaria y clases para socios",
       example: { who: "Cadena de 8 centros", amount: "4 M€", investors: "1.300 socios", use: "3 centros nuevos" },
     },
     {
@@ -65,6 +68,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Grupos de restauración y enseñas de franquicia con clientes que repiten.",
       funds: "Locales propios, reformas y nuevas aperturas.",
       community: "Participación en el negocio y experiencias en los locales.",
+      perk: "Mesa reservada y menú de socio",
       example: { who: "Enseña con 25 locales", amount: "3 M€", investors: "1.000 clientes", use: "2 locales propios" },
     },
     {
@@ -74,6 +78,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Cadenas y operadores hoteleros con huéspedes que repiten.",
       funds: "Nuevas aperturas, reformas y compra de inmuebles.",
       community: "Participación en el negocio y condiciones preferentes en las estancias.",
+      perk: "Mejor habitación disponible y salida tardía",
       example: { who: "Grupo de 5 hoteles", amount: "6 M€", investors: "1.500 huéspedes", use: "Una apertura y una reforma" },
     },
     {
@@ -83,6 +88,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Marcas con identidad propia y comunidad activa en canal directo.",
       funds: "Tiendas propias, inventario y expansión internacional.",
       community: "Participación en el negocio, acceso anticipado a colecciones y un club de socios.",
+      perk: "Acceso anticipado a colecciones y club de socios",
       example: { who: "Marca con 60.000 clientes activos", amount: "800.000 €", investors: "6.000 clientes", use: "Tiendas propias" },
     },
     {
@@ -92,6 +98,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Promotoras y gestoras con su propia red de inversores que buscan una forma ágil y digital de emitir.",
       funds: "Promociones, compra de activos y rehabilitaciones.",
       community: "Participación en el proyecto, con su registro de socios y su reparto de rendimientos digitalizados.",
+      perk: "Prioridad en la siguiente promoción",
       example: { who: "Promotora residencial", amount: "4 M€", investors: "150 inversores", use: "Promoción de 40 viviendas" },
     },
   ],
@@ -103,6 +110,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Gym chains, studios and padel or pickleball centres with recurring members.",
       funds: "New centres, facilities and equipment.",
       community: "A share in results and preferential terms.",
+      perk: "Priority court booking and members' classes",
       example: { who: "Chain of 8 centres", amount: "€4M", investors: "1,300 members", use: "3 new centres" },
     },
     {
@@ -112,6 +120,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Restaurant groups and franchise brands with customers who come back.",
       funds: "Company-owned venues, refurbishments and new openings.",
       community: "A stake in the business and experiences at the venues.",
+      perk: "A table kept for you and a members' menu",
       example: { who: "Brand with 25 venues", amount: "€3M", investors: "1,000 customers", use: "2 company-owned venues" },
     },
     {
@@ -121,6 +130,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Hotel chains and operators with guests who come back.",
       funds: "New openings, refurbishments and property purchases.",
       community: "A stake in the business and preferential terms on stays.",
+      perk: "Best available room and late check-out",
       example: { who: "Group of 5 hotels", amount: "€6M", investors: "1,500 guests", use: "One opening and one refurbishment" },
     },
     {
@@ -130,6 +140,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Brands with their own identity and an active direct-to-consumer community.",
       funds: "Own stores, inventory and international expansion.",
       community: "A stake in the business, early access to collections and a shareholder club.",
+      perk: "Early access to collections and a members' club",
       example: { who: "Brand with 60,000 active customers", amount: "€800,000", investors: "6,000 customers", use: "Own stores" },
     },
     {
@@ -139,6 +150,7 @@ const sectorsCopy: Localized<SectorCopy[]> = {
       profile: "Developers and managers with their own investor network looking for an agile, digital way to issue.",
       funds: "Developments, asset purchases and refurbishments.",
       community: "A share in the project, with a digital shareholder register and distribution of returns.",
+      perk: "Priority on the next development",
       example: { who: "Residential developer", amount: "€4M", investors: "150 investors", use: "A 40-home development" },
     },
   ],
@@ -152,6 +164,7 @@ const COPY = {
     profile: "Perfil",
     funds: "La ronda financia",
     community: "El inversor recibe",
+    perk: "Ventaja para el socio, desde Ownex",
     exampleLabel: "Ronda de ejemplo",
     exampleNote: "Ejemplo ilustrativo",
     investors: "Inversores",
@@ -167,6 +180,7 @@ const COPY = {
     profile: "Profile",
     funds: "The round funds",
     community: "The investor receives",
+    perk: "Shareholder perk, via Ownex",
     exampleLabel: "Example round",
     exampleNote: "Illustrative example",
     investors: "Investors",
@@ -283,6 +297,15 @@ export function ExamplesSection() {
                         </div>
                       ))}
                     </dl>
+                    <div className="mt-4 flex items-center gap-3 rounded-md border border-emerald-400/30 bg-accent-soft/40 p-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-emerald-400 text-on-accent">
+                        <Gift aria-hidden="true" size={18} />
+                      </span>
+                      <span>
+                        <span className="block text-micro uppercase text-accent-ink">{t.perk}</span>
+                        <span className="block text-body text-foreground">{sector.perk}</span>
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex flex-col rounded-md bg-accent-soft p-5 text-on-accent-soft sm:p-6">

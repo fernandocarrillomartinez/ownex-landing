@@ -2550,3 +2550,17 @@ html:not(.js) .surface-panel + .surface-panel {
   .how-fill { transition: none; }
   .how-ping, .how-live { animation: none; }
 }
+
+/*
+  PANTALLAS GRANDES - 20/12/2026. Peticion de Fernando: la web tiene que "llenar"
+  la pantalla. Hasta ahora, a partir de unos 1.400px de ancho el contenido se
+  quedaba en 1.200px y todo se veia pequeno con mucho margen. En lugar de
+  rehacer la escala tipografica, se amplia la pagina entera en proporcion
+  (`zoom` en la raiz), por escalones: el diseno a 1.440px es la referencia y
+  se mantiene identico en portatiles; en monitores grandes crece todo a la vez.
+*/
+@media (min-width: 1600px) { html { zoom: 1.1; } }
+@media (min-width: 1800px) { html { zoom: 1.25; } }
+@media (min-width: 2000px) { html { zoom: 1.38; } }
+@media (min-width: 2300px) { html { zoom: 1.6; } }
+@media (min-width: 2700px) { html { zoom: 1.85; } }

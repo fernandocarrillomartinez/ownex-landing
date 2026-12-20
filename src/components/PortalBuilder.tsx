@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState, type ChangeEvent } from "react";
-import { CalendarDays, Check, FileText, Gift, Mail, Percent, RotateCcw, Ticket, Upload, Zap, Truck } from "lucide-react";
+import { BedDouble, CalendarDays, Check, Dumbbell, FileText, Gift, Mail, Percent, RotateCcw, Shirt, Sparkles, Ticket, Upload, UtensilsCrossed, Vote, Wine, Zap, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { ButtonLink } from "./ui/Button";
@@ -21,7 +21,7 @@ import { useCopy } from "../i18n/locale";
  * cambiarlo o al desmontar. No hay subida, ni analitica con el nombre escrito.
  */
 
-type BenefitId = "discount" | "early" | "shipping" | "event" | "product";
+type BenefitId = "discount" | "early" | "shipping" | "event" | "product" | "experience" | "vote";
 
 const BENEFIT_ICONS: Record<BenefitId, LucideIcon> = {
   discount: Percent,
@@ -29,15 +29,17 @@ const BENEFIT_ICONS: Record<BenefitId, LucideIcon> = {
   shipping: Truck,
   event: Ticket,
   product: Gift,
+  experience: Sparkles,
+  vote: Vote,
 };
 
 const SWATCHES = ["#0E0F0C", "#1D4ED8", "#047857", "#B4232A", "#C2410C", "#6D28D9"];
 
 const COPY = {
   es: {
-    eyebrow: "Tu portal",
-    title: "Tu marca. Tus socios. Tu portal.",
-    body: "Así verían tus inversores su portal. Escribe tu marca, elige tu color y prueba.",
+    eyebrow: "Programa de ventajas",
+    title: "Tu marca. Tus socios. Tus ventajas.",
+    body: "Con Ownex, cada marca puede dar a sus inversores ventajas propias, y las gestiona siempre desde su portal en Ownex. Escribe tu marca, elige tu color y diseña las tuyas.",
     nameLabel: "Nombre de tu marca",
     namePlaceholder: "Tu marca",
     defaultName: "Tu marca",
@@ -54,6 +56,8 @@ const COPY = {
       shipping: "Envío prioritario",
       event: "Evento anual de socios",
       product: "Edición exclusiva",
+      experience: "Experiencia privada",
+      vote: "Decide el próximo lanzamiento",
     } as Record<BenefitId, string>,
     benefitsDetail: {
       discount: "15\u00A0% en todas tus compras",
@@ -61,6 +65,8 @@ const COPY = {
       shipping: "Tus pedidos, los primeros",
       event: "Invitación personal",
       product: "Solo para socios",
+      experience: "Visitas y catas solo para socios",
+      vote: "Tu voto cuenta",
     } as Record<BenefitId, string>,
     reset: "Restablecer",
     cta: "Quiero mi portal",
@@ -85,9 +91,9 @@ const COPY = {
     previewLabel: "Vista previa del portal de socio",
   },
   en: {
-    eyebrow: "Your portal",
-    title: "Your brand. Your members. Your portal.",
-    body: "This is how your investors would see their portal. Type your brand, pick your colour and try it.",
+    eyebrow: "Perks programme",
+    title: "Your brand. Your members. Your perks.",
+    body: "With Ownex, every brand can give its investors perks of its own, always managed from its portal on Ownex. Type your brand, pick your colour and design yours.",
     nameLabel: "Your brand name",
     namePlaceholder: "Your brand",
     defaultName: "Your brand",
@@ -104,6 +110,8 @@ const COPY = {
       shipping: "Priority shipping",
       event: "Annual members' event",
       product: "Exclusive edition",
+      experience: "Private experience",
+      vote: "Choose the next launch",
     } as Record<BenefitId, string>,
     benefitsDetail: {
       discount: "15% on every purchase",
@@ -111,6 +119,8 @@ const COPY = {
       shipping: "Your orders go first",
       event: "Personal invitation",
       product: "Members only",
+      experience: "Visits and tastings for members only",
+      vote: "Your vote counts",
     } as Record<BenefitId, string>,
     reset: "Reset",
     cta: "I want my portal",
@@ -135,7 +145,7 @@ const COPY = {
   },
 };
 
-const BENEFIT_ORDER: BenefitId[] = ["discount", "early", "shipping", "event", "product"];
+const BENEFIT_ORDER: BenefitId[] = ["discount", "early", "shipping", "event", "product", "experience", "vote"];
 const DEFAULT_COLOR = "#047857";
 const DEFAULT_BENEFITS: BenefitId[] = ["discount", "early", "shipping"];
 
@@ -160,6 +170,89 @@ function slugOf(name: string, fallback: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "");
   return slug || fallback;
+}
+
+/*
+  GALERIA DE VENTAJAS - 20/12/2026. Peticion de Fernando: dejar claro, con
+  ejemplos muy visuales, que cada emisor (sobre todo las marcas icono) puede dar
+  ventajas propias a sus inversores, gestionadas siempre desde Ownex. Son
+  ejemplos ilustrativos: cada emisor define y asume sus ventajas.
+*/
+const PERK_EXAMPLES: { icon: LucideIcon; color: string }[] = [
+  { icon: Shirt, color: "#0E0F0C" },
+  { icon: Wine, color: "#7F1D1D" },
+  { icon: UtensilsCrossed, color: "#C2410C" },
+  { icon: Dumbbell, color: "#1D4ED8" },
+  { icon: BedDouble, color: "#047857" },
+  { icon: Sparkles, color: "#6D28D9" },
+];
+
+const PERKS_COPY = {
+  es: {
+    title: "Ideas de ventajas, sector a sector.",
+    sub: "Cada emisor diseña las suyas. Ownex las hace llegar a cada inversor desde su portal.",
+    note: "Ejemplos ilustrativos. Las ventajas las define y asume cada emisor; no son derechos económicos de los valores. Ownex aporta el canal.",
+    items: [
+      { sector: "Moda", perk: "Acceso anticipado a cada colección", detail: "48 h antes que el resto de clientes" },
+      { sector: "Bodega", perk: "Botella numerada de cada añada", detail: "Y visita privada a la bodega" },
+      { sector: "Restauración", perk: "Mesa reservada para socios", detail: "También los días de lleno" },
+      { sector: "Deporte", perk: "Pista prioritaria", detail: "Y torneo anual de socios" },
+      { sector: "Hoteles", perk: "Mejor habitación disponible", detail: "En cada estancia" },
+      { sector: "Cosmética", perk: "Producto exclusivo de temporada", detail: "Solo para socios" },
+    ],
+  },
+  en: {
+    title: "Perk ideas, sector by sector.",
+    sub: "Each issuer designs its own. Ownex delivers them to every investor through their portal.",
+    note: "Illustrative examples. Each issuer defines and bears its perks; they are not economic rights attached to the securities. Ownex provides the channel.",
+    items: [
+      { sector: "Fashion", perk: "Early access to every collection", detail: "48 h before other customers" },
+      { sector: "Winery", perk: "A numbered bottle of every vintage", detail: "Plus a private winery visit" },
+      { sector: "Restaurants", perk: "A table kept for members", detail: "Even on fully booked days" },
+      { sector: "Sport", perk: "Priority court booking", detail: "Plus an annual members' tournament" },
+      { sector: "Hotels", perk: "Best available room", detail: "On every stay" },
+      { sector: "Beauty", perk: "Exclusive seasonal product", detail: "Members only" },
+    ],
+  },
+};
+
+function PerkGallery() {
+  const p = useCopy(PERKS_COPY);
+  return (
+    <div className="mt-14 sm:mt-20">
+      <Reveal className="mb-6 max-w-[640px]">
+        <h3 className="text-headline text-foreground">{p.title}</h3>
+        <p className="mt-2 text-body text-text-secondary">{p.sub}</p>
+      </Reveal>
+      <ul className="stagger-children -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden">
+        {p.items.map((item, i) => {
+          const { icon: Icon, color } = PERK_EXAMPLES[i];
+          return (
+            <Reveal
+              as="li"
+              key={item.sector}
+              delay={i * 60}
+              className="perk-card glass-card flex w-[62%] shrink-0 snap-start flex-col overflow-hidden sm:w-auto"
+            >
+              <div className="relative flex h-24 items-end justify-between p-4" style={{ backgroundColor: color }}>
+                <span className="text-micro uppercase text-white/80">{item.sector}</span>
+                <Icon aria-hidden="true" className="perk-icon h-9 w-9 text-white" strokeWidth={1.5} />
+              </div>
+              <div className="flex flex-1 flex-col gap-1 p-4">
+                <span className="inline-flex w-fit items-center gap-1 rounded-full bg-accent-soft px-2 py-[2px] text-micro uppercase text-on-accent-soft">
+                  <Gift aria-hidden="true" className="h-3 w-3" />
+                  Ownex
+                </span>
+                <p className="mt-2 text-label text-foreground">{item.perk}</p>
+                <p className="text-caption text-text-tertiary">{item.detail}</p>
+              </div>
+            </Reveal>
+          );
+        })}
+      </ul>
+      <p className="mt-4 text-caption text-text-tertiary">{p.note}</p>
+    </div>
+  );
 }
 
 export function PortalBuilder() {
@@ -442,6 +535,8 @@ export function PortalBuilder() {
             <p className="mt-4 text-center text-caption text-text-tertiary">{t.ctaNote}</p>
           </div>
         </Reveal>
+
+        <PerkGallery />
       </div>
     </section>
   );
