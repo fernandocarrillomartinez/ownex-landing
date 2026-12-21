@@ -12,6 +12,7 @@ import { PricingSection } from "./components/PricingSection";
 import { ResourcesSection } from "./components/ResourcesSection";
 import { RequestModal } from "./components/RequestModal";
 import { ContactSection, FooterCTA } from "./components/FooterCTA";
+import { FounderNote } from "./components/FounderNote";
 import { MobileCtaBar } from "./components/MobileCtaBar";
 import { ConsentBanner } from "./components/ConsentBanner";
 import { JsonLd } from "./components/JsonLd";
@@ -127,6 +128,7 @@ function Page() {
           <BrandCases />
         </div>
         <PricingSection />
+        <FounderNote />
         <ContactSection />
         <div id="resources">
           <FAQSection />
