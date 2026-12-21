@@ -15,7 +15,7 @@ const COPY = {
     eyebrow: "Mensaje del fundador",
     open: "«",
     close: "»",
-    quote: "En Ownex trabajamos para ayudar a las empresas a financiar su crecimiento con su comunidad.",
+    quote: "En Ownex, nuestra misión es ayudar a las empresas a financiar su crecimiento con su comunidad.",
     name: "Jaime Fernández Elegido",
     role: "CEO de Ownex",
     alt: "Jaime Fernández Elegido, CEO de Ownex",
@@ -24,7 +24,7 @@ const COPY = {
     eyebrow: "A word from the founder",
     open: "\u201C",
     close: "\u201D",
-    quote: "At Ownex, we work to help companies fund their growth with their community.",
+    quote: "At Ownex, our mission is to help companies fund their growth with their community.",
     name: "Jaime Fernández Elegido",
     role: "CEO, Ownex",
     alt: "Jaime Fernández Elegido, CEO of Ownex",
@@ -37,37 +37,39 @@ export function FounderNote() {
   return (
     <section aria-label={t.eyebrow} className="founder-note bg-background pb-14 sm:pb-20">
       <div className="shell">
+        {/* Frase arriba; debajo, la foto con el nombre y el cargo al lado. */}
         <Reveal
           as="figure"
-          className="mx-auto flex max-w-[640px] flex-col items-center gap-6 border-t border-border pt-10 text-center sm:flex-row sm:items-center sm:gap-8 sm:pt-12 sm:text-left"
+          className="mx-auto flex max-w-[640px] flex-col items-center border-t border-border pt-10 text-center sm:pt-12"
         >
-          {PHOTO ? (
-            <img
-              src={PHOTO}
-              alt={t.alt}
-              width={112}
-              height={112}
-              loading="lazy"
-              decoding="async"
-              className="h-24 w-24 shrink-0 rounded-full object-cover shadow-lg ring-4 ring-white sm:h-28 sm:w-28"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full text-[22px] font-semibold text-white sm:h-28 sm:w-28"
-              style={{ background: "linear-gradient(135deg, #047857, #064E3B)" }}
-            >
-              JF
+          <blockquote className="text-balance text-[18px] leading-relaxed text-foreground sm:text-[20px]">
+            {t.open}{t.quote}{t.close}
+          </blockquote>
+          <figcaption className="mt-6 flex items-center gap-4 text-left">
+            {PHOTO ? (
+              <img
+                src={PHOTO}
+                alt={t.alt}
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+                className="h-20 w-20 shrink-0 rounded-full object-cover shadow-lg ring-4 ring-white sm:h-24 sm:w-24"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-[20px] font-semibold text-white sm:h-24 sm:w-24"
+                style={{ background: "linear-gradient(135deg, #047857, #064E3B)" }}
+              >
+                JF
+              </span>
+            )}
+            <span className="flex flex-col">
+              <span className="text-body font-semibold text-foreground">{t.name}</span>
+              <span className="text-caption text-text-tertiary">{t.role}</span>
             </span>
-          )}
-          <div>
-            <blockquote className="text-balance text-[18px] leading-relaxed text-foreground sm:text-[20px]">
-              {t.open}{t.quote}{t.close}
-            </blockquote>
-            <figcaption className="mt-3 text-caption text-text-tertiary">
-              <span className="font-semibold text-foreground">{t.name}</span> · {t.role}
-            </figcaption>
-          </div>
+          </figcaption>
         </Reveal>
       </div>
     </section>
