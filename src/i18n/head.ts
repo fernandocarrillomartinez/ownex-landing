@@ -66,3 +66,25 @@ export const CALC_HEAD: Localized<HeadMeta> = {
     ogImageAlt: HEAD.en.ogImageAlt,
   },
 };
+
+/** Ownex Institutional (23/12/2026). */
+export const INST_HEAD: Localized<HeadMeta> = {
+  es: {
+    title: "Ownex Institutional | Financiación tokenizada para grandes patrimonios",
+    description:
+      "Emite acciones, deuda o instrumentos híbridos en registro distribuido, conforme a la Ley 6/2023. Para SOCIMIs, patrimoniales y promotoras.",
+    ogTitle: "Ownex Institutional",
+    ogDescription: "Financiación tokenizada para SOCIMIs, patrimoniales y promotoras, conforme a la Ley 6/2023.",
+    ogImage: HEAD.es.ogImage,
+    ogImageAlt: HEAD.es.ogImageAlt,
+  },
+  en: {
+    title: "Ownex Institutional | Tokenised financing for large asset holders",
+    description:
+      "Issue shares, debt or hybrid instruments on a distributed ledger under Spanish Law 6/2023. For REITs, holding companies and developers.",
+    ogTitle: "Ownex Institutional",
+    ogDescription: "Tokenised financing for REITs, holding companies and developers, under Spanish Law 6/2023.",
+    ogImage: HEAD.en.ogImage,
+    ogImageAlt: HEAD.en.ogImageAlt,
+  },
+};

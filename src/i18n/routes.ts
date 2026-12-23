@@ -17,6 +17,9 @@ export const HOME: Localized<string> = { es: "/", en: "/en/" };
 /** Pagina suelta con la calculadora de costes de emision, para enviar a prospects. */
 export const CALCULATOR: Localized<string> = { es: "/calculadora/", en: "/en/cost-calculator/" };
 
+/** Vertical Ownex Institutional (23/12/2026): financiacion sin componente de comunidad. */
+export const INSTITUTIONAL: Localized<string> = { es: "/institucional/", en: "/en/institutional/" };
+
 export const RESOURCES_HUB: Localized<string> = { es: "/articulos/", en: "/en/articles/" };
 
 export const LEGAL: Localized<{ notice: string; privacy: string; cookies: string }> = {

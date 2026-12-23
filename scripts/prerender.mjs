@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distIndex = resolve(root, "dist/index.html");
 
-const { render, HEAD, CALC_HEAD, HOME, CALCULATOR, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
+const { render, HEAD, CALC_HEAD, INST_HEAD, HOME, CALCULATOR, INSTITUTIONAL, OG_LOCALE, env } = await import(resolve(root, "dist-ssr/entry-server.js"));
 
 const template = readFileSync(distIndex, "utf8");
 
@@ -117,6 +117,18 @@ for (const locale of LOCALES) {
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, page);
   console.log(`Prerenderizado listo (calculadora, ${locale}): ${target.replace(root + "/", "")}`);
+}
+
+/* Ownex Institutional, en /institucional/ y /en/institutional/ (23/12/2026). */
+for (const locale of LOCALES) {
+  const page = withHead(template, locale, INST_HEAD, INSTITUTIONAL).replace(
+    '<div id="root"></div>',
+    `<div id="root">${render(locale, "institutional")}</div>`,
+  );
+  const target = resolve(root, `dist${INSTITUTIONAL[locale]}index.html`);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, page);
+  console.log(`Prerenderizado listo (institutional, ${locale}): ${target.replace(root + "/", "")}`);
 }
 
 rmSync(resolve(root, "dist-ssr"), { recursive: true, force: true });

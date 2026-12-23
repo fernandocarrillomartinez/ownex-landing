@@ -22,6 +22,16 @@
       "source": "/en/cost-calculator",
       "destination": "/en/cost-calculator/",
       "permanent": true
+    },
+    {
+      "source": "/institucional",
+      "destination": "/institucional/",
+      "permanent": true
+    },
+    {
+      "source": "/en/institutional",
+      "destination": "/en/institutional/",
+      "permanent": true
     }
   ],
   "headers": [

@@ -1,16 +1,26 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { CALCULATOR } from "../i18n/routes";
+import { CALCULATOR, HOME, INSTITUTIONAL } from "../i18n/routes";
+import type { Localized } from "../i18n/locale";
 
 /**
  * Que documento se esta pintando: la landing o la pagina suelta de la calculadora
  * de costes (21/12/2026). Lo leen los componentes compartidos (pie, conmutador de
  * idioma) para que sus enlaces apunten a la pagina correcta.
  */
-export type PageKind = "home" | "calculator";
+export type PageKind = "home" | "calculator" | "institutional";
+
+/** Ruta de cada pagina en cada idioma (conmutador de idioma, prerenderizado). */
+export const PAGE_ROUTES: Record<PageKind, Localized<string>> = {
+  home: HOME,
+  calculator: CALCULATOR,
+  institutional: INSTITUTIONAL,
+};
 
 export function pageFromPath(pathname: string): PageKind {
   const clean = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  return clean === CALCULATOR.es || clean === CALCULATOR.en ? "calculator" : "home";
+  if (clean === CALCULATOR.es || clean === CALCULATOR.en) return "calculator";
+  if (clean === INSTITUTIONAL.es || clean === INSTITUTIONAL.en) return "institutional";
+  return "home";
 }
 
 const PageContext = createContext<PageKind>("home");

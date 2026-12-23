@@ -25,6 +25,8 @@ import { initAnalytics, track, sourceProperties } from "./lib/analytics";
 import { LocaleProvider, useCopy, type Locale } from "./i18n/locale";
 import { PageProvider, usePage, type PageKind } from "./lib/page";
 import { CalculatorHeader } from "./components/CalculatorHeader";
+import { InstitutionalHeaderBar, InstitutionalPage } from "./components/InstitutionalPage";
+import { InstitutionalTeaser } from "./components/InstitutionalTeaser";
 
 /**
  * La pagina entera, en el idioma que dicte la URL (ver `i18n/locale.tsx`). El
@@ -83,6 +85,8 @@ function Page() {
 
       {page === "calculator" ? (
         <CalculatorHeader />
+      ) : page === "institutional" ? (
+        <InstitutionalHeaderBar />
       ) : (
         <>
           <ScrollProgress />
@@ -109,6 +113,9 @@ function Page() {
         {page === "calculator" ? (
           /* Pagina suelta para prospects (21/12/2026): solo la calculadora de costes. */
           <PricingSection standalone />
+        ) : page === "institutional" ? (
+          /* Vertical Ownex Institutional (23/12/2026). */
+          <InstitutionalPage />
         ) : (
         <>
         <div id="value">
@@ -127,6 +134,7 @@ function Page() {
           <LiveDeals />
           <BrandCases />
         </div>
+        <InstitutionalTeaser />
         <PricingSection />
         <FounderNote />
         <ContactSection />
