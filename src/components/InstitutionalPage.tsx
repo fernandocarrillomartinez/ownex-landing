@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Clock,
   Download,
+  History,
+  Lock,
   FileText,
   Landmark,
   LineChart,
@@ -17,6 +19,7 @@ import {
   Repeat,
   Scale,
   ShieldCheck,
+  UserCheck,
   Users,
   Zap,
   type LucideIcon,
@@ -298,6 +301,21 @@ const COPY = {
       partnerNote: "Revisa cada emisión antes de su lanzamiento.",
       partnerAlt: "Ramón y Cajal Abogados",
     },
+    security: {
+      eyebrow: "Seguridad y cumplimiento",
+      title: "Lo que exige tu consejo,",
+      titleMuted: "resuelto desde el primer día.",
+      badge: "Ownex no custodia fondos ni guarda la titularidad de los valores.",
+      badgeSub: "El dinero y el registro pasan siempre por entidades autorizadas.",
+      items: [
+        { icon: UserCheck, ref: "KYC", title: "Identificación de cada inversor", body: "Verificación de identidad y evaluación de conveniencia antes de suscribir, a través de la entidad autorizada." },
+        { icon: ShieldCheck, ref: "Ley 10/2010", title: "Prevención del blanqueo", body: "Control del origen de los fondos de cada inversor, conforme a la ley de prevención del blanqueo de capitales." },
+        { icon: Lock, ref: "RGPD y LOPDGDD", title: "Protección de datos", body: "Tratamiento de los datos de los inversores conforme al Reglamento (UE) 2016/679 y la Ley Orgánica 3/2018." },
+        { icon: Banknote, ref: "Entidad de pago", title: "Fondos separados", body: "Las suscripciones y los pagos se canalizan por una entidad de pago autorizada, nunca por cuentas de Ownex." },
+        { icon: Landmark, ref: "ERIR", title: "Registro independiente", body: "La titularidad queda anotada en una entidad de registro autorizada, no en Ownex." },
+        { icon: History, ref: "Trazabilidad", title: "Historial completo", body: "Cada suscripción, pago y transmisión queda registrada con fecha y hora, lista para auditoría." },
+      ],
+    },
     cta: {
       title: "Hablemos de tu operación.",
       body: "Cuéntanos el activo y el importe. Te responderemos con una propuesta de estructura.",
@@ -526,6 +544,21 @@ const COPY = {
       partnerLabel: "Legal counsel",
       partnerNote: "Reviews every issuance before launch.",
       partnerAlt: "Ramón y Cajal Abogados",
+    },
+    security: {
+      eyebrow: "Security and compliance",
+      title: "What your board requires,",
+      titleMuted: "covered from day one.",
+      badge: "Ownex never holds client funds or keeps the register of holders.",
+      badgeSub: "Money and registration always go through authorised entities.",
+      items: [
+        { icon: UserCheck, ref: "KYC", title: "Every investor identified", body: "Identity and appropriateness checks before subscribing, through the authorised entity." },
+        { icon: ShieldCheck, ref: "Law 10/2010", title: "Anti-money laundering", body: "Source-of-funds checks for every investor, under the Spanish anti-money laundering law." },
+        { icon: Lock, ref: "GDPR", title: "Data protection", body: "Investor data processed under Regulation (EU) 2016/679 and Spanish Organic Law 3/2018." },
+        { icon: Banknote, ref: "Payment institution", title: "Segregated funds", body: "Subscriptions and payments go through an authorised payment institution, never through Ownex accounts." },
+        { icon: Landmark, ref: "ERIR", title: "Independent register", body: "Holdings are recorded with an authorised registration entity, not with Ownex." },
+        { icon: History, ref: "Traceability", title: "Full audit trail", body: "Every subscription, payment and transfer is recorded with date and time, ready for audit." },
+      ],
     },
     cta: {
       title: "Let's discuss your transaction.",
@@ -1147,6 +1180,46 @@ export function InstitutionalPage() {
             </div>
             <img src="/partners/ramon-y-cajal.png" alt={t.legal.partnerAlt} width={720} height={600} loading="lazy" className="h-16 w-auto opacity-90 mix-blend-multiply" />
           </Reveal>
+        </div>
+      </section>
+
+      {/* Seguridad y cumplimiento (23/12/2026) */}
+      <section className="inst-stone py-16 sm:py-20">
+        <div className="shell">
+          <Heading eyebrow={t.security.eyebrow} title={t.security.title} muted={t.security.titleMuted} />
+          <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
+            <Reveal className="inst-navy relative flex flex-col justify-between overflow-hidden rounded-3xl p-7 text-white sm:p-9">
+              <div aria-hidden="true" className="relative mx-auto my-4 flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
+                <span className="inst-ring absolute inset-0 rounded-full border border-white/10" />
+                <span className="inst-ring absolute inset-5 rounded-full border border-white/15 [animation-delay:0.6s]" />
+                <span className="inst-ring absolute inset-10 rounded-full border border-[#9BB8D8]/40 [animation-delay:1.2s]" />
+                <span className="relative flex h-20 w-20 items-center justify-center rounded-2xl bg-white text-[#0B1F3A] shadow-xl">
+                  <ShieldCheck size={36} strokeWidth={1.6} />
+                </span>
+              </div>
+              <div>
+                <p className="text-[20px] font-medium leading-snug tracking-tight sm:text-[22px]">{t.security.badge}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/65">{t.security.badgeSub}</p>
+              </div>
+            </Reveal>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {t.security.items.map((it, i) => {
+                const Icon = it.icon;
+                return (
+                  <Reveal as="li" key={it.title} delay={(i % 2) * 60} className="inst-card rounded-2xl bg-white p-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7EDF4] text-[#2C5784]">
+                        <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
+                      </span>
+                      <span className="rounded-full bg-[#F2F4F7] px-3 py-1 text-[11px] font-semibold text-[#2C5784]">{it.ref}</span>
+                    </div>
+                    <h3 className="mt-4 text-[16px] font-semibold text-[#0B1F3A]">{it.title}</h3>
+                    <p className="mt-[6px] text-[14px] leading-relaxed text-[#5F6B7A]">{it.body}</p>
+                  </Reveal>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </section>
 
