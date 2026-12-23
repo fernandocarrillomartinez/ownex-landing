@@ -20,6 +20,7 @@ import { OwnexMark } from "./OwnexMark";
 import { useCopy } from "../i18n/locale";
 import { HOME } from "../i18n/routes";
 import { track } from "../lib/analytics";
+import { OwnexLogo } from "./OwnexLogo";
 
 /**
  * Ownex Institutional (23/12/2026). Vertical de financiacion pura para empresas
@@ -353,8 +354,7 @@ function InstitutionalHeader({ t }: { t: Copy["header"] }) {
     <header className="sticky top-0 z-50 border-b border-[#E2E7EE] bg-[#F8FAFC]/90 backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
         <a href={home} aria-label={t.home} className="inline-flex min-h-touch items-center gap-[10px] text-[#0B1F3A]">
-          <OwnexMark size={26} ink={NAVY} slice={ACCENT} />
-          <span className="text-[18px] font-medium tracking-tight">Ownex</span>
+          <OwnexLogo height={22} ink={NAVY} slice={ACCENT} />
           <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2C5784] sm:inline">Institutional</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">

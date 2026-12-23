@@ -200,6 +200,9 @@ const rules = [
     // comparar.
     strip: [/§\s?\d+(\.\d+)*/g, /\[[^\]]*\]/g],
     only: [/\.tsx$/],
+    // 23/12/2026: el trazado del logotipo oficial (OwnexLogo.tsx) son coordenadas
+    // SVG, no copy.
+    exclude: [/OwnexLogo\.tsx$/],
   },
 ];
 

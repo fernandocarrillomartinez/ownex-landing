@@ -3,6 +3,8 @@ import { BadgeCheck, Banknote, Building2, Check, Fingerprint, Landmark, Network,
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { useCopy } from "../i18n/locale";
+import { OwnexLogo } from "./OwnexLogo";
+import { OwnexMark } from "./OwnexMark";
 
 /**
  * Mapa del ecosistema - BORRADOR 09/12/2026 (rama `borrador`).
@@ -382,7 +384,7 @@ export function EcosystemSection() {
               return (
                 isCenter ? (
                   /* Nodo de Ownex con imagen de marca (20/12/2026): pastilla verde profundo,
-                     logotipo con el punto en esmeralda y un halo que late despacio. */
+                     logotipo oficial (isotipo y "Ownex", sin punto) y un halo que late despacio. */
                   <button
                     key={id}
                     type="button"
@@ -396,9 +398,7 @@ export function EcosystemSection() {
                   >
                     <span aria-hidden="true" className="hub-halo pointer-events-none absolute -inset-3 rounded-full border border-emerald-400/40" />
                     <span aria-hidden="true" className="hub-halo hub-halo-2 pointer-events-none absolute -inset-6 rounded-full border border-emerald-400/20" />
-                    <span className="relative text-[20px] font-medium tracking-[-0.03em]">
-                      Ownex<span className="text-emerald-300">.</span>
-                    </span>
+                    <OwnexLogo height={22} ink="#FFFFFF" slice="#A7F3D0" className="relative" />
                   </button>
                 ) : (
                 <button
@@ -511,9 +511,7 @@ export function EcosystemSection() {
                     }`}
                   >
                     {isCenter ? (
-                      <span className="relative text-[15px] font-medium tracking-[-0.03em] text-white">
-                        Ownex<span className="text-emerald-300">.</span>
-                      </span>
+                      <OwnexMark size={22} ink="#FFFFFF" slice="#A7F3D0" className="relative" />
                     ) : (
                       <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
                     )}

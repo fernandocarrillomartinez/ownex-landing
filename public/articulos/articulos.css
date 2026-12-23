@@ -118,7 +118,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
   font-size: 16px; font-weight: 500; letter-spacing: -0.02em;
   color: var(--fg); text-decoration: none;
 }
-.wordmark span { color: var(--accent); }
+.wordmark img { display: block; height: 22px; width: auto; }
 .bar-nav { display: none; align-items: center; gap: 4px; }
 @media (min-width: 640px) { .bar-nav { display: flex; } }
 .bar-nav a {
