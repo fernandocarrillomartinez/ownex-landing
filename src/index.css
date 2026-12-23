@@ -2686,3 +2686,11 @@ html.js .reveal.is-visible .case-bar { transform: scaleX(1); }
 .inst-bar { transform-origin: left; animation: inst-grow 1.6s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes inst-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .inst-bar { animation: none; } .inst-card, .inst-photo { transition: none; } }
+/* Institutional: animaciones de los bloques interactivos (23/12/2026, noche) */
+.inst-fade { animation: inst-fade 0.45s ease both; }
+@keyframes inst-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.inst-step-timer { animation: inst-timer 4.5s linear both; }
+@keyframes inst-timer { from { width: 0; } to { width: 100%; } }
+.inst-flow-line { background: repeating-linear-gradient(90deg, #9BB8D8 0 6px, transparent 6px 12px); background-size: 24px 2px; animation: inst-flow 1.2s linear infinite; }
+@keyframes inst-flow { from { background-position: 0 0; } to { background-position: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .inst-fade, .inst-step-timer, .inst-flow-line { animation: none; } }
