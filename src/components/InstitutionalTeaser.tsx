@@ -34,7 +34,7 @@ export function InstitutionalTeaser() {
         <Reveal className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[640px]">
             <p className="inst-eyebrow inst-eyebrow-dark mb-3 flex items-center gap-2">
-              <OwnexMark size={16} ink="#FFFFFF" slice="#8DB3E8" />
+              <OwnexMark size={16} ink="#FFFFFF" slice="#9BB8D8" />
               {t.eyebrow}
             </p>
             <h2 className="text-[26px] font-medium leading-tight tracking-tight text-white sm:text-[32px]">{t.title}</h2>
