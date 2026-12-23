@@ -58,6 +58,13 @@ const TIER_LOOK = [
 /* Alturas de la escalera (solo desde lg) y relleno de la barra de capacidad. */
 const TIER_HEIGHT = ["lg:min-h-[250px]", "lg:min-h-[285px]", "lg:min-h-[320px]", "lg:min-h-[355px]"];
 const TIER_BAR = ["12%", "30%", "55%", "100%"];
+/* Ownex Institutional: los tres tramos desde Move, en la paleta azul de la vertical. */
+const INST_LOOK = [
+  { bg: "linear-gradient(160deg, #E7EDF4 0%, #C9D7E8 100%)", ink: "#0B1F3A", muted: "#3B4E66", chip: "#FFFFFFAA", mark: "#3A6EA51F", track: "#3A6EA530", bar: "#2C5784", ring: "#0B1F3A" },
+  { bg: "linear-gradient(160deg, #3A6EA5 0%, #2C5784 100%)", ink: "#FFFFFF", muted: "#DCE6F2", chip: "#FFFFFF2E", mark: "#FFFFFF1F", track: "#FFFFFF33", bar: "#FFFFFF", ring: "#0B1F3A" },
+  { bg: "linear-gradient(160deg, #163056 0%, #0B1F3A 100%)", ink: "#FFFFFF", muted: "#B3C9E2", chip: "#FFFFFF24", mark: "#FFFFFF17", track: "#FFFFFF26", bar: "#9BB8D8", ring: "#9BB8D8" },
+] as const;
+const INST_BAR = ["30%", "55%", "100%"];
 
 /*
   ESTIMACION DE TERCEROS - 20/12/2026. Lo que el emisor paga aparte, directamente
@@ -397,17 +404,26 @@ function AddonTag({ label }: { label: string }) {
  * envia a prospects. Cambia la cabecera y quita los planes de despues de la
  * emision; desde el 21/12/2026 tambien muestra los planes recurrentes.
  */
-export function PricingSection({ standalone = false }: { standalone?: boolean } = {}) {
+export function PricingSection({
+  standalone = false,
+  institutional = false,
+}: { standalone?: boolean; institutional?: boolean } = {}) {
+  /* Ownex Institutional (23/12/2026): desde el tramo Move (1 M€ minimo), en azul. */
+  const tiers = institutional ? TIERS.slice(1) : TIERS;
+  const amounts = institutional ? AMOUNTS.filter((a) => a >= 1_000_000) : AMOUNTS;
+  const looks = institutional ? INST_LOOK : TIER_LOOK;
+  const heights = institutional ? TIER_HEIGHT.slice(1) : TIER_HEIGHT;
+  const bars = institutional ? INST_BAR : TIER_BAR;
   const t = useCopy(COPY);
   const sa = useCopy(STANDALONE);
   const f = FORMATS[useLocale()];
-  const [amountIdx, setAmountIdx] = useState(6);
+  const [amountIdx, setAmountIdx] = useState(institutional ? 3 : 6);
   const [invIdx, setInvIdx] = useState(2);
 
-  const amount = AMOUNTS[amountIdx];
+  const amount = amounts[amountIdx];
   const investors = INVESTORS[invIdx];
   const calc = useMemo(() => {
-    const tier = TIERS.find((x) => amount <= x.max) ?? TIERS[TIERS.length - 1];
+    const tier = tiers.find((x) => amount <= x.max) ?? tiers[tiers.length - 1];
     const extra = Math.max(0, investors - tier.included);
     const emission = tier.fee + Math.round(extra * EXTRA);
     const third = thirdParty(amount);
@@ -453,23 +469,29 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
           una barra indica hasta donde llega cada tramo. Pulsar un tramo lleva la
           calculadora a su importe maximo.
         */}
-        <ul className="stagger-children grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 lg:items-end">
-          {TIERS.map((tier, i) => {
+        <ul className={cn("stagger-children grid gap-2 sm:gap-3 lg:items-end", institutional ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4")}>
+          {tiers.map((tier, i) => {
             const on = tier === calc.tier;
-            const look = TIER_LOOK[i];
+            const look = looks[i];
             return (
               <Reveal as="li" key={tier.id} delay={i * 80} className="relative">
                 <button
                   type="button"
                   onClick={() => {
-                    setAmountIdx(AMOUNTS.indexOf(tier.max));
+                    setAmountIdx(amounts.indexOf(tier.max));
                     track("pricing_calc", { amount: tier.max, investors, tier: tier.id });
                   }}
                   aria-pressed={on}
                   className={cn(
                     "tier-card group relative flex h-full w-full flex-col overflow-hidden rounded-xl p-4 text-left transition-all duration-300 hover:-translate-y-1 sm:p-6",
-                    TIER_HEIGHT[i],
-                    on ? "shadow-[0_24px_48px_-20px_rgba(6,78,59,0.7)]" : "shadow-[0_12px_32px_-20px_rgba(6,78,59,0.5)]",
+                    heights[i],
+                    institutional
+                      ? on
+                        ? "shadow-[0_24px_48px_-20px_rgba(11,31,58,0.7)]"
+                        : "shadow-[0_12px_32px_-20px_rgba(11,31,58,0.5)]"
+                      : on
+                        ? "shadow-[0_24px_48px_-20px_rgba(6,78,59,0.7)]"
+                        : "shadow-[0_12px_32px_-20px_rgba(6,78,59,0.5)]",
                   )}
                   style={{ background: look.bg, color: look.ink }}
                 >
@@ -501,7 +523,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                     <span className="mt-2 block h-1 overflow-hidden rounded-full" style={{ backgroundColor: look.track }}>
                       <span
                         className="tier-bar block h-full rounded-full"
-                        style={{ width: TIER_BAR[i], backgroundColor: look.bar }}
+                        style={{ width: bars[i], backgroundColor: look.bar }}
                       />
                     </span>
                     <span className="mt-4 block text-[28px] font-medium leading-none tracking-[-0.03em] tabular sm:text-[38px]">
@@ -543,7 +565,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
               <input
                 type="range"
                 min={0}
-                max={AMOUNTS.length - 1}
+                max={amounts.length - 1}
                 step={1}
                 value={amountIdx}
                 aria-valuetext={f.euros(amount)}
@@ -573,7 +595,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
 
             {/* Tramo resultante, bien visible (20/12/2026): mismo color que su tarjeta de arriba. */}
             {(() => {
-              const look = TIER_LOOK[TIERS.indexOf(calc.tier)];
+              const look = looks[tiers.indexOf(calc.tier)];
               return (
                 <div
                   key={calc.tier.id}
@@ -634,7 +656,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean } 
                 {t.between} {f.euros(calc.low)} {t.and} {f.euros(calc.high)}
               </p>
             </div>
-            <p className="text-caption text-text-secondary">{amountIdx === AMOUNTS.length - 1 ? t.over : t.note}</p>
+            <p className="text-caption text-text-secondary">{amountIdx === amounts.length - 1 ? t.over : t.note}</p>
             <p className="text-caption text-text-secondary">
               {t.thenPlan} <span className="font-medium text-foreground">{f.euros(PLANS[0].month)}{t.perMonth}</span>
             </p>

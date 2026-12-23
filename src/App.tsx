@@ -68,7 +68,7 @@ function Page() {
   }, []);
 
   return (
-    <>
+    <div className={page === "institutional" ? "inst-vars contents" : "contents"}>
       {/*
         El salto va a `#main`, no a `#hero`. El rotulo dice "Saltar al contenido"
         y `<main>` ES el contenido: `#hero` es solo su primera seccion, asi que
@@ -114,8 +114,13 @@ function Page() {
           /* Pagina suelta para prospects (21/12/2026): solo la calculadora de costes. */
           <PricingSection standalone />
         ) : page === "institutional" ? (
-          /* Vertical Ownex Institutional (23/12/2026). */
-          <InstitutionalPage />
+          /* Vertical Ownex Institutional (23/12/2026): pagina, planes desde Move y
+             formulario de contacto, todo en azul (ver .inst-vars). */
+          <>
+            <InstitutionalPage />
+            <PricingSection institutional />
+            <ContactSection />
+          </>
         ) : (
         <>
         <div id="value">
@@ -173,6 +178,6 @@ function Page() {
         consentimiento como PostHog. Ver `lib/consent.ts`.
       */}
       <Analytics />
-    </>
+    </div>
   );
 }

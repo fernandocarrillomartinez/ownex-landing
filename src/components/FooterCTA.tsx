@@ -206,7 +206,7 @@ export function FooterCTA() {
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-4">
               <a href={page !== "home" ? home : "#hero"} className="inline-flex min-h-touch items-center" aria-label={t.home}>
-                <OwnexLogo height={22} ink="#F4F5F1" />
+                <OwnexLogo height={22} ink="#F4F5F1" slice={page === "institutional" ? "#9BB8D8" : "#10B981"} />
               </a>
 
               {/*

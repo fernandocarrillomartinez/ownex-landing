@@ -53,7 +53,8 @@ import { track } from "../lib/analytics";
 const ph = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=70`;
 const PHOTO = {
   residential: ph("1731611537659-93d113df0ac0"),
-  office: ph("1662469557941-31285198947b"),
+  office: ph("1746021535490-cd4d7fe7ab2a"),
+  scaffold: ph("1696866871761-b48179486c42"),
   solar: ph("1592263904934-b00851dc93eb"),
   wind: ph("1636618732941-aec3e8062f64"),
   warehouse: ph("1684695749267-233af13276d0"),
@@ -175,7 +176,7 @@ const COPY = {
           ],
         },
         {
-          photo: PHOTO.office,
+          photo: PHOTO.scaffold,
           name: "Rehabilitación de oficinas",
           place: "Madrid",
           type: "Oficinas",
@@ -404,7 +405,7 @@ const COPY = {
           ],
         },
         {
-          photo: PHOTO.office,
+          photo: PHOTO.scaffold,
           name: "Office refurbishment",
           place: "Madrid",
           type: "Offices",
@@ -963,6 +964,20 @@ function WhoCard({ it, delay }: { it: Copy["who"]["items"][number]; delay: numbe
   );
 }
 
+/* Boton de contacto flotante: siempre a mano, abre la ventana de contacto. */
+function FloatingContact({ label }: { label: string }) {
+  return (
+    <a
+      href="#contact"
+      onClick={() => track("cta_click", { location: "institutional_float", label })}
+      className="inst-float inst-btn inst-btn-solid h-12 px-5 text-[15px]"
+    >
+      <MessageSquare aria-hidden="true" size={17} />
+      {label}
+    </a>
+  );
+}
+
 export function InstitutionalHeaderBar() {
   const t = useCopy(COPY);
   return <InstitutionalHeader t={t.header} />;
@@ -972,6 +987,7 @@ export function InstitutionalPage() {
   const t = useCopy(COPY);
   return (
     <div className="inst">
+      <FloatingContact label={t.header.contact} />
       {/* Portada, con los instrumentos debajo como en la web principal */}
       <section id="hero" className="inst-hero relative overflow-hidden pb-14 pt-12 sm:pb-20 sm:pt-20">
         <div className="shell">
