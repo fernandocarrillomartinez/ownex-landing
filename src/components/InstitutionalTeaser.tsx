@@ -7,7 +7,7 @@ import { track } from "../lib/analytics";
 
 /**
  * Franja de la portada que lleva a Ownex Institutional (23/12/2026). Va entre
- * "Casos" y "Planes", en la paleta de la vertical (marino y laton) para que se lea como una
+ * "Casos" y "Planes", en la paleta de la vertical (azules) para que se lea como una
  * linea de negocio distinta sin romper el recorrido principal.
  */
 const COPY = {
@@ -34,7 +34,7 @@ export function InstitutionalTeaser() {
         <Reveal className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-[640px]">
             <p className="inst-eyebrow inst-eyebrow-dark mb-3 flex items-center gap-2">
-              <OwnexMark size={16} ink="#FFFFFF" slice="#D9B98A" />
+              <OwnexMark size={16} ink="#FFFFFF" slice="#8DB3E8" />
               {t.eyebrow}
             </p>
             <h2 className="text-[26px] font-medium leading-tight tracking-tight text-white sm:text-[32px]">{t.title}</h2>
@@ -43,7 +43,7 @@ export function InstitutionalTeaser() {
           <a
             href={href}
             onClick={() => track("cta_click", { location: "institutional_teaser", label: t.cta })}
-            className="inst-btn inst-btn-gold h-12 shrink-0 self-start px-6 text-[15px] md:self-auto"
+            className="inst-btn inst-btn-accent h-12 shrink-0 self-start px-6 text-[15px] md:self-auto"
           >
             {t.cta}
             <ArrowRight aria-hidden="true" size={16} />

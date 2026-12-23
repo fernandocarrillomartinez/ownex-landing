@@ -1,7 +1,7 @@
 /**
  * Isotipo de Ownex: el circulo con la "C" y la porcion desplazada (trazado del
  * logo vigente desde el 21/12/2026, doc del proyecto "logo-ownex-c.md"). La
- * porcion va en verde en la marca madre y en laton en Ownex Institutional.
+ * porcion va en verde en la marca madre y en azul en Ownex Institutional.
  */
 export function OwnexMark({
   size = 28,
