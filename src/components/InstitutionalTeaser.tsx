@@ -14,13 +14,13 @@ const COPY = {
   es: {
     eyebrow: "Ownex Institutional",
     title: "¿Tu empresa no tiene comunidad?",
-    body: "Financiación tokenizada para SOCIMIs, patrimoniales y promotoras. Acciones, deuda o híbridos, sin programa de ventajas.",
+    body: "Financiación tokenizada para patrimoniales, promotoras, SOCIMIs y project finance. Acciones, deuda o híbridos, sin programa de ventajas.",
     cta: "Conocer Ownex Institutional",
   },
   en: {
     eyebrow: "Ownex Institutional",
     title: "No community behind your company?",
-    body: "Tokenised financing for REITs, holding companies and developers. Shares, debt or hybrids, with no perks programme.",
+    body: "Tokenised financing for holding companies, developers, REITs and project finance. Shares, debt or hybrids, with no perks programme.",
     cta: "Discover Ownex Institutional",
   },
 };

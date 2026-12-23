@@ -6,13 +6,13 @@ import {
   Clock,
   FileText,
   Landmark,
-  Layers,
   LineChart,
   MapPin,
   PieChart,
   Repeat,
   ShieldCheck,
   Users,
+  Zap,
 } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -94,9 +94,9 @@ const COPY = {
       titleMuted: "buscando financiación de inversores.",
       items: [
         { icon: Landmark, title: "Patrimoniales y family offices", body: "Da entrada a inversores en activos concretos, manteniendo el control de la sociedad." },
-        { icon: Layers, title: "Promotoras", body: "Financia cada proyecto en su propia sociedad vehículo, con su calendario de devolución." },
+        { icon: Building2, title: "Promotoras y SOCIMIs", body: "Financia cada proyecto o activo en su propia sociedad vehículo, sin una ampliación en el mercado." },
         { icon: LineChart, title: "Grupos empresariales", body: "Emite deuda directamente a inversores para financiar expansión o activos." },
-        { icon: Building2, title: "SOCIMIs", body: "Capta financiación para nuevos activos o reformas sin una ampliación en el mercado." },
+        { icon: Zap, title: "Project finance", body: "Financia energía, infraestructuras o grandes proyectos con deuda ligada a los flujos del propio proyecto." },
       ],
     },
     why: {
@@ -228,9 +228,9 @@ const COPY = {
       titleMuted: "seeking investor financing.",
       items: [
         { icon: Landmark, title: "Holding companies and family offices", body: "Bring investors into specific assets while keeping control of the company." },
-        { icon: Layers, title: "Developers", body: "Fund each project in its own special purpose vehicle, with its own repayment schedule." },
+        { icon: Building2, title: "Developers and REITs (SOCIMIs)", body: "Fund each project or asset in its own special purpose vehicle, without a capital increase on the market." },
         { icon: LineChart, title: "Corporate groups", body: "Issue debt directly to investors to fund growth or assets." },
-        { icon: Building2, title: "REITs (SOCIMIs)", body: "Raise funding for new assets or refurbishments without a capital increase on the market." },
+        { icon: Zap, title: "Project finance", body: "Fund energy, infrastructure or large projects with debt tied to the project's own cash flows." },
       ],
     },
     why: {
