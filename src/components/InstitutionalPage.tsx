@@ -13,10 +13,10 @@ import {
   Repeat,
   ShieldCheck,
   Users,
-  type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { OwnexMark } from "./OwnexMark";
 import { useCopy } from "../i18n/locale";
 import { HOME } from "../i18n/routes";
 import { track } from "../lib/analytics";
@@ -26,9 +26,10 @@ import { track } from "../lib/analytics";
  * sin comunidad: SOCIMIs, patrimoniales, promotoras y grupos empresariales. Sin
  * ventajas ni fans: solo la estructura de emision.
  *
- * Marca propia, neutra: grafito, blanco roto, gris piedra y acento pizarra (ver
- * `.inst` en index.css). Se mantiene el punto verde del logotipo como unico hilo
- * con la marca madre.
+ * Marca propia: azul marino profundo, piedra y acento laton (ver `.inst` en
+ * index.css). El isotipo lleva la porcion en laton en lugar de verde.
+ * 23/12/2026 (tarde): pagina mas compacta y comercial, "hermano pequeno" de la
+ * principal, con los instrumentos arriba como en la portada de Ownex.
  *
  * Los proyectos son ILUSTRATIVOS (no hay operaciones reales en esta vertical): el
  * aviso bajo las tarjetas lo dice. Fotos de Unsplash (licencia libre).
@@ -59,12 +60,12 @@ const COPY = {
     hero: {
       eyebrow: "Ownex Institutional",
       title: "Financiación tokenizada",
-      titleMuted: "para grandes patrimonios.",
-      lede: "Emite acciones, deuda o instrumentos híbridos representados mediante tecnología de registro distribuido, conforme a la Ley 6/2023. Tú aportas a tus inversores; Ownex pone la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
+      titleMuted: "para grandes proyectos.",
+      lede: "Emite acciones, deuda o instrumentos híbridos conforme a la ley española (Ley 6/2023) para levantar capital de miles de inversores. Ownex aporta la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
       primary: "Hablemos de tu operación",
-      secondary: "Ver cómo funciona",
+      secondary: "Ver proyectos",
       stats: [
-        { value: "De 5 a 10\u00a0M€", label: "Importe orientativo por emisión" },
+        { value: "De 1 a 12\u00a0M€", label: "Importe orientativo por emisión" },
         { value: "De 10.000 a 50.000\u00a0€", label: "Ticket orientativo por inversor" },
         { value: "De 8 a 12 semanas", label: "Hasta el lanzamiento" },
       ],
@@ -87,18 +88,18 @@ const COPY = {
     },
     who: {
       eyebrow: "Para quién",
-      title: "Empresas con activos,",
-      titleMuted: "no con comunidad.",
+      title: "Empresas con activos",
+      titleMuted: "buscando financiación de inversores.",
       items: [
-        { icon: Building2, title: "SOCIMIs", body: "Capta financiación para nuevos activos o reformas sin recurrir a una ampliación en el mercado." },
         { icon: Landmark, title: "Patrimoniales y family offices", body: "Da entrada a inversores en activos concretos, manteniendo el control de la sociedad." },
         { icon: Layers, title: "Promotoras", body: "Financia cada proyecto en su propia sociedad vehículo, con su calendario de devolución." },
-        { icon: LineChart, title: "Grupos empresariales", body: "Emite deuda directamente a tus inversores para financiar expansión o activos." },
+        { icon: LineChart, title: "Grupos empresariales", body: "Emite deuda directamente a inversores para financiar expansión o activos." },
+        { icon: Building2, title: "SOCIMIs", body: "Capta financiación para nuevos activos o reformas sin una ampliación en el mercado." },
       ],
     },
     why: {
       eyebrow: "La plataforma",
-      title: "La operativa de una gran emisión,",
+      title: "Toda la emisión,",
       titleMuted: "en un solo sistema.",
       items: [
         { icon: ShieldCheck, title: "Registro en tiempo real", body: "Cada titularidad queda anotada en registro distribuido a través de una entidad autorizada." },
@@ -113,6 +114,7 @@ const COPY = {
       eyebrow: "Instrumentos",
       title: "Acciones, deuda o híbridos.",
       titleMuted: "Según el activo y el plazo.",
+      ref: "Ley 6/2023",
       items: [
         { icon: PieChart, title: "Acciones", body: "Participación en el capital de la sociedad o del vehículo titular del activo." },
         { icon: FileText, title: "Deuda", body: "Bonos u obligaciones con cupón fijo o variable, con o sin garantía sobre los activos." },
@@ -160,9 +162,9 @@ const COPY = {
       ] as Project[],
     },
     how: {
-      eyebrow: "Proceso",
+      eyebrow: "Cómo funciona",
       title: "Cuatro pasos.",
-      titleMuted: "Un solo interlocutor.",
+      titleMuted: "Ownex se encarga de todo.",
       pill: "De principio a fin, entre 8 y 12 semanas",
       steps: [
         { title: "Análisis", body: "Estudiamos el activo, el importe y el perfil de tus inversores, y proponemos el instrumento." },
@@ -192,12 +194,12 @@ const COPY = {
     hero: {
       eyebrow: "Ownex Institutional",
       title: "Tokenised financing",
-      titleMuted: "for large asset holders.",
-      lede: "Issue shares, debt or hybrid instruments in book-entry form on distributed ledger technology, under Spanish Law 6/2023. You bring your investors; Ownex provides the structure, coordinates the regulated entities and runs the issuance end to end.",
+      titleMuted: "for large projects.",
+      lede: "Issue shares, debt or hybrid instruments under Spanish law (Law 6/2023) to raise capital from thousands of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance end to end.",
       primary: "Discuss your transaction",
-      secondary: "See how it works",
+      secondary: "See projects",
       stats: [
-        { value: "€5M to €10M", label: "Indicative size per issuance" },
+        { value: "€1M to €12M", label: "Indicative size per issuance" },
         { value: "€10,000 to €50,000", label: "Indicative ticket per investor" },
         { value: "8 to 12 weeks", label: "To launch" },
       ],
@@ -220,18 +222,18 @@ const COPY = {
     },
     who: {
       eyebrow: "Who it is for",
-      title: "Companies with assets,",
-      titleMuted: "not a community.",
+      title: "Asset-backed companies",
+      titleMuted: "seeking investor financing.",
       items: [
-        { icon: Building2, title: "REITs (SOCIMIs)", body: "Raise funding for new assets or refurbishments without a capital increase on the market." },
         { icon: Landmark, title: "Holding companies and family offices", body: "Bring investors into specific assets while keeping control of the company." },
         { icon: Layers, title: "Developers", body: "Fund each project in its own special purpose vehicle, with its own repayment schedule." },
-        { icon: LineChart, title: "Corporate groups", body: "Issue debt directly to your investors to fund growth or assets." },
+        { icon: LineChart, title: "Corporate groups", body: "Issue debt directly to investors to fund growth or assets." },
+        { icon: Building2, title: "REITs (SOCIMIs)", body: "Raise funding for new assets or refurbishments without a capital increase on the market." },
       ],
     },
     why: {
       eyebrow: "The platform",
-      title: "Everything a large issuance needs,",
+      title: "The whole issuance,",
       titleMuted: "in one system.",
       items: [
         { icon: ShieldCheck, title: "Real-time register", body: "Every holding is recorded on a distributed ledger through an authorised entity." },
@@ -246,6 +248,7 @@ const COPY = {
       eyebrow: "Instruments",
       title: "Shares, debt or hybrids.",
       titleMuted: "Depending on the asset and term.",
+      ref: "Law 6/2023",
       items: [
         { icon: PieChart, title: "Shares", body: "Equity in the company or in the vehicle that holds the asset." },
         { icon: FileText, title: "Debt", body: "Bonds or notes with a fixed or floating coupon, secured or unsecured." },
@@ -293,9 +296,9 @@ const COPY = {
       ] as Project[],
     },
     how: {
-      eyebrow: "Process",
+      eyebrow: "How it works",
       title: "Four steps.",
-      titleMuted: "One point of contact.",
+      titleMuted: "Ownex handles the rest.",
       pill: "End to end, 8 to 12 weeks",
       steps: [
         { title: "Analysis", body: "We review the asset, the amount and your investor base, and propose the instrument." },
@@ -322,17 +325,22 @@ const COPY = {
   },
 };
 
+
 type Copy = (typeof COPY)["es"];
 
-/* Titulo de seccion: misma jerarquia que la web principal, en la paleta neutra. */
+/* Paleta de la vertical: azul marino, laton y piedra. */
+const NAVY = "#0E1A2B";
+const BRASS = "#B8925A";
+
+/* Titulo de seccion: misma jerarquia que la web principal. */
 function Heading({ eyebrow, title, muted, dark = false }: { eyebrow: string; title: string; muted: string; dark?: boolean }) {
   return (
-    <div className="mb-12 max-w-[760px] sm:mb-16">
-      <Reveal as="p" className={`inst-eyebrow mb-4 ${dark ? "text-[#A9B6C6]" : ""}`}>
+    <div className="mb-10 max-w-[760px] sm:mb-12">
+      <Reveal as="p" className={`inst-eyebrow mb-4 ${dark ? "inst-eyebrow-dark" : ""}`}>
         {eyebrow}
       </Reveal>
-      <Reveal as="h2" delay={60} className={`text-[32px] font-medium leading-[1.08] tracking-tight sm:text-[44px] ${dark ? "text-white" : "text-[#0F1114]"}`}>
-        {title} <span className={dark ? "text-white/45" : "text-[#8A8F98]"}>{muted}</span>
+      <Reveal as="h2" delay={60} className={`text-[30px] font-medium leading-[1.08] tracking-tight sm:text-[42px] ${dark ? "text-white" : "text-[#0E1A2B]"}`}>
+        {title} <span className={dark ? "text-white/45" : "text-[#8B8781]"}>{muted}</span>
       </Reveal>
     </div>
   );
@@ -341,16 +349,15 @@ function Heading({ eyebrow, title, muted, dark = false }: { eyebrow: string; tit
 function InstitutionalHeader({ t }: { t: Copy["header"] }) {
   const home = useCopy(HOME);
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E3E1DC] bg-[#FBFAF8]/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[#E7E2D9] bg-[#FBFAF7]/90 backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        <a href={home} aria-label={t.home} className="inline-flex min-h-touch items-baseline gap-2 text-[#0F1114]">
-          <span className="text-[18px] font-medium tracking-tight">
-            Ownex<span className="text-accent-ink">.</span>
-          </span>
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#4E5D70]">Institutional</span>
+        <a href={home} aria-label={t.home} className="inline-flex min-h-touch items-center gap-[10px] text-[#0E1A2B]">
+          <OwnexMark size={26} ink={NAVY} slice={BRASS} />
+          <span className="text-[18px] font-medium tracking-tight">Ownex</span>
+          <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8C6A3A] sm:inline">Institutional</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
-          <a href={home} className="hidden min-h-touch items-center gap-2 px-2 text-caption text-[#5C616B] hover:text-[#0F1114] sm:inline-flex">
+          <a href={home} className="hidden min-h-touch items-center gap-2 px-2 text-caption text-[#6B6760] hover:text-[#0E1A2B] md:inline-flex">
             <ArrowLeft aria-hidden="true" size={14} />
             {t.back}
           </a>
@@ -358,7 +365,7 @@ function InstitutionalHeader({ t }: { t: Copy["header"] }) {
           <a
             href="#contact"
             onClick={() => track("cta_click", { location: "institutional_header", label: t.contact })}
-            className="inst-btn inst-btn-outline h-10 px-4 text-[14px]"
+            className="inst-btn inst-btn-solid h-10 shrink-0 px-4 text-[14px]"
           >
             {t.contact}
           </a>
@@ -368,51 +375,56 @@ function InstitutionalHeader({ t }: { t: Copy["header"] }) {
   );
 }
 
-/* Panel de la portada: la ficha de una emision, en la paleta neutra. */
+/* Panel de la portada: la ficha de una emision. */
 function IssuancePanel({ t }: { t: Copy["panel"] }) {
   return (
     <div className="inst-panel overflow-hidden rounded-2xl bg-white">
-      <div className="flex items-center gap-3 border-b border-[#ECEAE5] px-5 py-3">
+      <div className="flex items-center gap-3 border-b border-[#EFEBE4] px-5 py-3">
         <span className="flex gap-[6px]" aria-hidden="true">
-          <span className="h-[10px] w-[10px] rounded-full bg-[#E3E1DC]" />
-          <span className="h-[10px] w-[10px] rounded-full bg-[#E3E1DC]" />
-          <span className="h-[10px] w-[10px] rounded-full bg-[#E3E1DC]" />
+          <span className="h-[10px] w-[10px] rounded-full bg-[#E7E2D9]" />
+          <span className="h-[10px] w-[10px] rounded-full bg-[#E7E2D9]" />
+          <span className="h-[10px] w-[10px] rounded-full bg-[#E7E2D9]" />
         </span>
-        <span className="truncate rounded-md bg-[#F5F4F1] px-3 py-1 text-[12px] text-[#5C616B]">{t.url}</span>
+        <span className="truncate rounded-md bg-[#F6F4EF] px-3 py-1 text-[12px] text-[#6B6760]">{t.url}</span>
       </div>
-      <div className="p-5 sm:p-7">
+      <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[15px] font-semibold text-[#0F1114]">{t.issuer}</p>
-            <p className="mt-1 text-[13px] text-[#5C616B]">{t.instrument}</p>
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0E1A2B] text-white">
+              <Building2 aria-hidden="true" size={18} />
+            </span>
+            <div>
+              <p className="text-[15px] font-semibold text-[#0E1A2B]">{t.issuer}</p>
+              <p className="text-[13px] text-[#6B6760]">{t.instrument}</p>
+            </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#EEF1F5] px-3 py-1 text-[12px] font-medium text-[#33404F]">
-            <span className="how-live h-[6px] w-[6px] rounded-full bg-[#4E5D70]" />
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F4EDE2] px-3 py-1 text-[12px] font-medium text-[#7A5B2E]">
+            <span className="how-live h-[6px] w-[6px] rounded-full bg-[#B8925A]" />
             {t.status}
           </span>
         </div>
-        <div className="mt-6 rounded-xl bg-[#0F1114] p-5 text-white sm:p-6">
+        <div className="inst-navy mt-5 rounded-xl p-5 text-white sm:p-6">
           <p className="text-[12px] uppercase tracking-[0.14em] text-white/55">{t.raisedLabel}</p>
           <p className="mt-2 text-[30px] font-medium tracking-tight tabular sm:text-[36px]">{t.raised}</p>
           <div className="mt-5 h-[6px] overflow-hidden rounded-full bg-white/10">
-            <span className="inst-bar block h-full rounded-full bg-[#A9B6C6]" style={{ width: "78%" }} />
+            <span className="inst-bar block h-full rounded-full" style={{ width: "78%", background: "linear-gradient(90deg,#D9B98A,#B8925A)" }} />
           </div>
           <p className="mt-3 text-[13px] text-white/60 tabular">{t.of}</p>
         </div>
-        <dl className="mt-5 grid grid-cols-3 gap-3">
+        <dl className="mt-4 grid grid-cols-3 gap-3">
           {t.rows.map((r) => (
-            <div key={r.label} className="rounded-lg bg-[#F5F4F1] px-3 py-3">
-              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8A8F98]">{r.label}</dt>
-              <dd className="mt-1 text-[15px] font-semibold text-[#0F1114] tabular">{r.value}</dd>
+            <div key={r.label} className="rounded-lg bg-[#F6F4EF] px-3 py-3">
+              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8B8781]">{r.label}</dt>
+              <dd className="mt-1 text-[15px] font-semibold text-[#0E1A2B] tabular">{r.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-4 flex items-center justify-between rounded-lg border border-[#ECEAE5] px-4 py-3 text-[13px]">
-          <span className="flex items-center gap-2 text-[#0F1114]">
-            <span className="h-[6px] w-[6px] rounded-full bg-[#4E5D70]" />
+        <div className="mt-3 flex items-center justify-between rounded-lg border border-[#EFEBE4] px-4 py-3 text-[13px]">
+          <span className="flex items-center gap-2 text-[#0E1A2B]">
+            <span className="h-[6px] w-[6px] rounded-full bg-[#B8925A]" />
             {t.last}
           </span>
-          <span className="text-[#8A8F98]">{t.now}</span>
+          <span className="text-[#8B8781]">{t.now}</span>
         </div>
       </div>
     </div>
@@ -422,7 +434,7 @@ function IssuancePanel({ t }: { t: Copy["panel"] }) {
 function ProjectCard({ p, t, delay }: { p: Project; t: Copy["projects"]; delay: number }) {
   return (
     <Reveal as="li" delay={delay} className="inst-card group flex flex-col overflow-hidden rounded-2xl bg-white">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#E3E1DC]">
+      <div className="relative aspect-[16/9] overflow-hidden bg-[#2A3647]">
         <img
           src={p.photo}
           alt=""
@@ -431,8 +443,8 @@ function ProjectCard({ p, t, delay }: { p: Project; t: Copy["projects"]; delay: 
           onError={(e) => (e.currentTarget.style.display = "none")}
           className="inst-photo absolute inset-0 h-full w-full object-cover"
         />
-        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium text-[#0F1114] backdrop-blur sm:left-5 sm:top-5">
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0E1A2B]/80 via-[#0E1A2B]/10 to-transparent" />
+        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium text-[#0E1A2B] backdrop-blur sm:left-5 sm:top-5">
           {p.instrument}
         </span>
         <div className="absolute bottom-4 left-4 right-4 text-white sm:bottom-5 sm:left-6">
@@ -443,44 +455,32 @@ function ProjectCard({ p, t, delay }: { p: Project; t: Copy["projects"]; delay: 
           </p>
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.12em] text-[#8A8F98]">{t.raisedLabel}</p>
-            <p className="mt-1 text-[26px] font-medium tracking-tight text-[#0F1114] tabular">{p.raised}</p>
+            <p className="text-[12px] uppercase tracking-[0.12em] text-[#8B8781]">{t.raisedLabel}</p>
+            <p className="mt-1 text-[26px] font-medium tracking-tight text-[#0E1A2B] tabular">{p.raised}</p>
           </div>
           <div className="text-right">
-            <p className="text-[12px] uppercase tracking-[0.12em] text-[#8A8F98]">{t.targetLabel}</p>
-            <p className="mt-1 text-[15px] font-medium text-[#33404F] tabular">{p.target}</p>
+            <p className="text-[12px] uppercase tracking-[0.12em] text-[#8B8781]">{t.targetLabel}</p>
+            <p className="mt-1 text-[15px] font-medium text-[#3B4656] tabular">{p.target}</p>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#ECEAE5]">
-            <span className="inst-bar block h-full rounded-full bg-[#33404F]" style={{ width: `${p.share}%` }} />
+          <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#EFEBE4]">
+            <span className="inst-bar block h-full rounded-full" style={{ width: `${p.share}%`, background: "linear-gradient(90deg,#D9B98A,#B8925A)" }} />
           </div>
-          <span className="text-[13px] font-semibold text-[#0F1114] tabular">{p.share}{"\u00a0"}%</span>
+          <span className="text-[13px] font-semibold text-[#0E1A2B] tabular">{p.share}{"\u00a0"}%</span>
         </div>
-        <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-[#ECEAE5] pt-5">
+        <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-[#EFEBE4] pt-4">
           {p.facts.map((f) => (
             <div key={f.label}>
-              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8A8F98]">{f.label}</dt>
-              <dd className="mt-1 text-[15px] font-semibold text-[#0F1114] tabular">{f.value}</dd>
+              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#8B8781]">{f.label}</dt>
+              <dd className="mt-1 text-[15px] font-semibold text-[#0E1A2B] tabular">{f.value}</dd>
             </div>
           ))}
         </dl>
       </div>
-    </Reveal>
-  );
-}
-
-function IconCard({ icon: Icon, title, body, delay }: { icon: LucideIcon; title: string; body: string; delay: number }) {
-  return (
-    <Reveal as="li" delay={delay} className="inst-card rounded-2xl bg-white p-6 sm:p-7">
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0F1F3] text-[#33404F]">
-        <Icon aria-hidden="true" size={19} strokeWidth={1.75} />
-      </span>
-      <h3 className="mt-5 text-[17px] font-semibold text-[#0F1114]">{title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-[#5C616B]">{body}</p>
     </Reveal>
   );
 }
@@ -494,61 +494,91 @@ export function InstitutionalPage() {
   const t = useCopy(COPY);
   return (
     <div className="inst">
-      {/* Portada */}
-      <section id="hero" className="inst-hero relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
-        <div className="shell grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div>
-            <Reveal as="p" className="inst-eyebrow mb-6">
-              {t.hero.eyebrow}
-            </Reveal>
-            <Reveal as="h1" delay={60} className="text-[40px] font-medium leading-[1.04] tracking-tight text-[#0F1114] sm:text-[60px]">
-              {t.hero.title} <span className="text-[#8A8F98]">{t.hero.titleMuted}</span>
-            </Reveal>
-            <Reveal as="p" delay={120} className="mt-7 max-w-[560px] text-[17px] leading-relaxed text-[#4A4F58] sm:text-[18px]">
-              {t.hero.lede}
-            </Reveal>
-            <Reveal delay={180} className="mt-9 flex flex-wrap gap-3">
-              <a
-                href="#contact"
-                onClick={() => track("cta_click", { location: "institutional_hero", label: t.hero.primary })}
-                className="inst-btn inst-btn-solid h-12 px-6 text-[15px]"
-              >
-                {t.hero.primary}
-                <ArrowRight aria-hidden="true" size={16} />
-              </a>
-              <a href="#inst-how" className="inst-btn inst-btn-outline h-12 px-6 text-[15px]">
-                {t.hero.secondary}
-              </a>
-            </Reveal>
-            <Reveal as="dl" delay={240} className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E3E1DC] pt-8 sm:grid-cols-3">
-              {t.hero.stats.map((s) => (
-                <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-1 text-[13px] text-[#8A8F98]">{s.label}</dt>
-                  <dd className="order-1 text-[20px] font-medium tracking-tight text-[#0F1114] tabular">{s.value}</dd>
-                </div>
-              ))}
+      {/* Portada, con los instrumentos debajo como en la web principal */}
+      <section id="hero" className="inst-hero relative overflow-hidden pb-14 pt-12 sm:pb-20 sm:pt-20">
+        <div className="shell">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+            <div>
+              <Reveal as="p" className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-[6px] text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0E1A2B] shadow-[inset_0_0_0_1px_#E7E2D9]">
+                <OwnexMark size={16} ink={NAVY} slice={BRASS} />
+                {t.hero.eyebrow}
+              </Reveal>
+              <Reveal as="h1" delay={60} className="mt-6 text-[42px] font-medium leading-[1.02] tracking-tight text-[#0E1A2B] sm:text-[64px]">
+                {t.hero.title} <span className="inst-gold-text">{t.hero.titleMuted}</span>
+              </Reveal>
+              <Reveal as="p" delay={120} className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-[#4E4B46] sm:text-[18px]">
+                {t.hero.lede}
+              </Reveal>
+              <Reveal delay={180} className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="#contact"
+                  onClick={() => track("cta_click", { location: "institutional_hero", label: t.hero.primary })}
+                  className="inst-btn inst-btn-solid h-12 px-6 text-[15px]"
+                >
+                  {t.hero.primary}
+                  <ArrowRight aria-hidden="true" size={16} />
+                </a>
+                <a href="#inst-projects" className="inst-btn inst-btn-outline h-12 px-6 text-[15px]">
+                  {t.hero.secondary}
+                </a>
+              </Reveal>
+              <Reveal as="dl" delay={240} className="mt-10 grid grid-cols-3 gap-4 border-t border-[#E7E2D9] pt-6">
+                {t.hero.stats.map((s) => (
+                  <div key={s.label} className="flex flex-col">
+                    <dt className="order-2 mt-1 text-[12px] leading-snug text-[#8B8781] sm:text-[13px]">{s.label}</dt>
+                    <dd className="order-1 text-[16px] font-semibold tracking-tight text-[#0E1A2B] tabular sm:text-[19px]">{s.value}</dd>
+                  </div>
+                ))}
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <IssuancePanel t={t.panel} />
             </Reveal>
           </div>
-          <Reveal delay={120}>
-            <IssuancePanel t={t.panel} />
-          </Reveal>
+
+          {/* Instrumentos: lo primero que se entiende, como en la portada de Ownex */}
+          <ul className="mt-14 grid gap-3 sm:mt-16 md:grid-cols-3">
+            {t.instruments.items.map((it, i) => {
+              const Icon = it.icon;
+              return (
+                <Reveal as="li" key={it.title} delay={i * 80} className="inst-card flex gap-4 rounded-2xl bg-white p-5 sm:p-6">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F4EDE2] text-[#8C6A3A]">
+                    <Icon aria-hidden="true" size={20} strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <h2 className="text-[17px] font-semibold text-[#0E1A2B]">{it.title}</h2>
+                    <p className="mt-1 text-[14px] leading-relaxed text-[#6B6760]">{it.body}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
       {/* Para quien */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-20">
         <div className="shell">
           <Heading eyebrow={t.who.eyebrow} title={t.who.title} muted={t.who.titleMuted} />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.who.items.map((it, i) => (
-              <IconCard key={it.title} icon={it.icon} title={it.title} body={it.body} delay={i * 60} />
-            ))}
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {t.who.items.map((it, i) => {
+              const Icon = it.icon;
+              return (
+                <Reveal as="li" key={it.title} delay={i * 60} className="inst-card rounded-2xl bg-white p-5 sm:p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0E1A2B] text-[#D9B98A]">
+                    <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
+                  </span>
+                  <h3 className="mt-4 text-[16px] font-semibold text-[#0E1A2B]">{it.title}</h3>
+                  <p className="mt-[6px] text-[14px] leading-relaxed text-[#6B6760]">{it.body}</p>
+                </Reveal>
+              );
+            })}
           </ul>
         </div>
       </section>
 
       {/* Proyectos ilustrativos */}
-      <section className="inst-dark py-20 sm:py-28">
+      <section id="inst-projects" className="inst-navy py-16 sm:py-20">
         <div className="shell">
           <Heading eyebrow={t.projects.eyebrow} title={t.projects.title} muted={t.projects.titleMuted} dark />
           <ul className="grid gap-5 lg:grid-cols-2">
@@ -556,63 +586,66 @@ export function InstitutionalPage() {
               <ProjectCard key={p.name} p={p} t={t.projects} delay={i * 100} />
             ))}
           </ul>
-          <p className="mt-6 text-[13px] text-white/45">{t.projects.note}</p>
+          <p className="mt-5 text-[13px] text-white/45">{t.projects.note}</p>
         </div>
       </section>
 
-      {/* La plataforma */}
-      <section className="py-20 sm:py-28">
-        <div className="shell">
-          <Heading eyebrow={t.why.eyebrow} title={t.why.title} muted={t.why.titleMuted} />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.why.items.map((it, i) => (
-              <IconCard key={it.title} icon={it.icon} title={it.title} body={it.body} delay={(i % 3) * 60} />
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Instrumentos */}
-      <section className="inst-stone py-20 sm:py-28">
-        <div className="shell">
-          <Heading eyebrow={t.instruments.eyebrow} title={t.instruments.title} muted={t.instruments.titleMuted} />
-          <ul className="grid gap-4 md:grid-cols-3">
-            {t.instruments.items.map((it, i) => (
-              <IconCard key={it.title} icon={it.icon} title={it.title} body={it.body} delay={i * 60} />
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Proceso */}
-      <section id="inst-how" className="py-20 sm:py-28">
+      {/* Como funciona + la plataforma, en una sola seccion */}
+      <section className="py-16 sm:py-20">
         <div className="shell">
           <Heading eyebrow={t.how.eyebrow} title={t.how.title} muted={t.how.titleMuted} />
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {t.how.steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 60} className="relative border-t-2 border-[#0F1114] pt-6">
-                <span className="text-[13px] font-semibold text-[#4E5D70] tabular">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-[19px] font-semibold text-[#0F1114]">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#5C616B]">{s.body}</p>
+              <Reveal as="li" key={s.title} delay={i * 60} className="inst-card relative rounded-2xl bg-white p-5 sm:p-6">
+                <span className="inst-step flex h-9 w-9 items-center justify-center rounded-full text-[13px] font-semibold text-white tabular">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 text-[17px] font-semibold text-[#0E1A2B]">{s.title}</h3>
+                <p className="mt-[6px] text-[14px] leading-relaxed text-[#6B6760]">{s.body}</p>
               </Reveal>
             ))}
           </ol>
-          <Reveal as="p" className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#F0F1F3] px-4 py-2 text-[14px] text-[#33404F]">
+          <Reveal as="p" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#F4EDE2] px-4 py-2 text-[14px] text-[#7A5B2E]">
             <Clock aria-hidden="true" size={15} />
             {t.how.pill}
           </Reveal>
+
+          <div className="mt-14 rounded-3xl bg-[#F6F4EF] p-6 sm:p-10">
+            <Reveal as="p" className="inst-eyebrow mb-3">
+              {t.why.eyebrow}
+            </Reveal>
+            <Reveal as="h3" delay={60} className="mb-8 text-[24px] font-medium tracking-tight text-[#0E1A2B] sm:text-[30px]">
+              {t.why.title} <span className="text-[#8B8781]">{t.why.titleMuted}</span>
+            </Reveal>
+            <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {t.why.items.map((it, i) => {
+                const Icon = it.icon;
+                return (
+                  <Reveal as="li" key={it.title} delay={(i % 3) * 60} className="flex gap-3">
+                    <Icon aria-hidden="true" size={19} strokeWidth={1.75} className="mt-[2px] shrink-0 text-[#B8925A]" />
+                    <div>
+                      <p className="text-[15px] font-semibold text-[#0E1A2B]">{it.title}</p>
+                      <p className="mt-1 text-[14px] leading-relaxed text-[#6B6760]">{it.body}</p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Marco legal */}
-      <section className="inst-stone py-20 sm:py-28">
+      {/* Marco legal, en franja compacta */}
+      <section className="border-y border-[#E7E2D9] bg-[#FBFAF7] py-12 sm:py-14">
         <div className="shell">
-          <Heading eyebrow={t.legal.eyebrow} title={t.legal.title} muted={t.legal.titleMuted} />
-          <ul className="grid gap-4 md:grid-cols-3">
+          <Reveal as="p" className="inst-eyebrow mb-6">
+            {t.legal.eyebrow}
+          </Reveal>
+          <ul className="grid gap-6 md:grid-cols-3 md:gap-10">
             {t.legal.items.map((it, i) => (
-              <Reveal as="li" key={it.ref} delay={i * 60} className="inst-card rounded-2xl bg-white p-6 sm:p-7">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#4E5D70]">{it.ref}</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#33373D]">{it.body}</p>
+              <Reveal as="li" key={it.ref} delay={i * 60} className="border-l-2 border-[#B8925A] pl-4">
+                <p className="text-[13px] font-semibold text-[#0E1A2B]">{it.ref}</p>
+                <p className="mt-[6px] text-[14px] leading-relaxed text-[#6B6760]">{it.body}</p>
               </Reveal>
             ))}
           </ul>
@@ -620,13 +653,14 @@ export function InstitutionalPage() {
       </section>
 
       {/* Cierre */}
-      <section className="inst-dark py-20 sm:py-28">
-        <div className="shell flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <section className="inst-navy relative overflow-hidden py-16 sm:py-20">
+        <OwnexMark size={360} ink="rgba(255,255,255,0.04)" slice="rgba(184,146,90,0.18)" className="pointer-events-none absolute -right-16 -top-10 hidden md:block" />
+        <div className="shell relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-[640px]">
-            <Reveal as="h2" className="text-[34px] font-medium leading-[1.08] tracking-tight text-white sm:text-[48px]">
+            <Reveal as="h2" className="text-[32px] font-medium leading-[1.08] tracking-tight text-white sm:text-[46px]">
               {t.cta.title}
             </Reveal>
-            <Reveal as="p" delay={60} className="mt-5 text-[17px] leading-relaxed text-white/65">
+            <Reveal as="p" delay={60} className="mt-4 text-[17px] leading-relaxed text-white/65">
               {t.cta.body}
             </Reveal>
           </div>
@@ -634,7 +668,7 @@ export function InstitutionalPage() {
             <a
               href="#contact"
               onClick={() => track("cta_click", { location: "institutional_footer", label: t.cta.button })}
-              className="inst-btn inst-btn-light h-12 px-7 text-[15px]"
+              className="inst-btn inst-btn-gold h-12 px-7 text-[15px]"
             >
               {t.cta.button}
               <ArrowRight aria-hidden="true" size={16} />
