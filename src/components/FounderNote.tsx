@@ -31,8 +31,17 @@ const COPY = {
   },
 };
 
-export function FounderNote() {
-  const t = useCopy(COPY);
+/* Ownex Institutional (24/12/2026): misma nota, con la frase de financiacion de proyectos.
+   PENDIENTE: que Jaime apruebe esta frase. */
+const INST_QUOTE = {
+  es: "En Ownex, nuestra misión es ayudar a las empresas a financiar sus proyectos con inversores, dentro del marco regulado.",
+  en: "At Ownex, our mission is to help companies fund their projects with investors, within the regulated framework.",
+};
+
+export function FounderNote({ institutional = false }: { institutional?: boolean } = {}) {
+  const base = useCopy(COPY);
+  const instQuote = useCopy(INST_QUOTE);
+  const t = institutional ? { ...base, quote: instQuote } : base;
   /* Sin clase theme-*: la regla de secciones claras seguidas quitaria el padding. */
   return (
     <section aria-label={t.eyebrow} className="founder-note bg-background pb-14 sm:pb-20">

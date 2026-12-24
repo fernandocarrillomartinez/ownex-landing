@@ -25,7 +25,7 @@ import { initAnalytics, track, sourceProperties } from "./lib/analytics";
 import { LocaleProvider, useCopy, type Locale } from "./i18n/locale";
 import { PageProvider, usePage, type PageKind } from "./lib/page";
 import { CalculatorHeader } from "./components/CalculatorHeader";
-import { InstitutionalHeaderBar, InstitutionalPage } from "./components/InstitutionalPage";
+import { InstitutionalBackToOwnex, InstitutionalHeaderBar, InstitutionalPage } from "./components/InstitutionalPage";
 import { InstitutionalTeaser } from "./components/InstitutionalTeaser";
 
 /**
@@ -119,7 +119,9 @@ function Page() {
           <>
             <InstitutionalPage />
             <PricingSection institutional />
+            <FounderNote institutional />
             <ContactSection />
+            <InstitutionalBackToOwnex />
           </>
         ) : (
         <>

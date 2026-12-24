@@ -1,17 +1,14 @@
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Banknote,
   Building2,
-  Factory,
-  FileText,
+  Check,
   Landmark,
   MapPin,
   MessageSquare,
-  Scale,
   ShieldCheck,
   Users,
-  Zap,
 } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -22,41 +19,59 @@ import { HOME } from "../i18n/routes";
 import { track } from "../lib/analytics";
 
 /**
- * Ownex Institutional (24/12/2026, version corta). Linea de negocio de Ownex para
- * empresas con activos reales y sin comunidad: promotoras, patrimoniales, family
- * offices, energia e infraestructuras y grupos empresariales.
+ * Ownex Institutional (24/12/2026, tercera version). Linea de negocio de Ownex
+ * para empresas con activos reales. Estructura fijada por Fernando:
  *
- * Enfoque acordado con Fernando:
- * - Financiacion alternativa a la bancaria, sobre todo deuda e hibridos sobre un
- *   activo concreto, en sociedad vehiculo. Importes de 1 a 12 M€: hasta 8 M€ con
- *   la exencion de folleto; por encima, con folleto aprobado por la CNMV.
- * - Ownex NO capta inversores ni se anuncia: el emisor presenta la emision en su
- *   nombre; Ownex disena con el los materiales y la entidad autorizada coloca.
- * - Pocas secciones: portada, para quien, comparativa, proyectos tipo, como
- *   funciona y garantias. Despues van los planes y el formulario (App.tsx).
+ *   1. Portada, con una emision de ejemplo sobre activos inmobiliarios.
+ *   2. Marco regulatorio: Ramon y Cajal, ESI y ERIR, ley española. Lo primero que
+ *      se ve tras la portada es que todo el proceso esta regulado.
+ *   3. Sectores: propuesta de valor, cuatro sectores con foto y un ejemplo
+ *      detallado (centro logistico, deuda a tipo variable, calendario de pagos).
+ *   4. Proceso interactivo, con el papel de Ownex (coordinacion y acompañamiento).
+ *   5. Planes y nota del CEO; 6. Contacto; 7. Volver a Ownex (en App.tsx).
  *
- * Marca: opcion B "Banca privada" (azul tinta #0B1F3A, azul acero #3A6EA5).
- * Proyectos ILUSTRATIVOS (lo dice el aviso). Fotos de Unsplash.
- * Textos legales pendientes de revision por el despacho.
+ * Sin menciones a bancos. Sin "garantia". Cifras y proyectos ILUSTRATIVOS.
+ * Ownex no capta inversores: el emisor presenta la emision en su nombre.
+ * Fotos de Unsplash (licencia libre). Textos legales pendientes del despacho.
  */
 
-const ph = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=70`;
+const ph = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
 const PHOTO = {
   residential: ph("1731611537659-93d113df0ac0"),
+  crane: ph("1678740386174-5b267bbf258b"),
+  industry: ph("1678981224120-60761b1811db"),
   solar: ph("1592263904934-b00851dc93eb"),
-  warehouse: ph("1684695749267-233af13276d0"),
+  hotel: ph("1793455047451-a76361a76da2"),
+  warehouse: ph("1684695749267-233af13276d0", 1600),
 };
+
+/* Ejemplo del centro logistico: diez mil euros invertidos, cupon semestral al seis
+   por ciento anual (Euribor 12 meses al dos mas cuatro puntos), un año de carencia
+   y amortizacion lineal en ocho semestres. Intereses: tres por ciento del capital
+   vivo de cada semestre. */
+const SCHEDULE = (() => {
+  const rows: { interest: number; capital: number }[] = [];
+  let live = 10_000;
+  for (let s = 1; s <= 10; s++) {
+    const interest = Math.round(live * 0.03);
+    const capital = s <= 2 ? 0 : 1_250;
+    rows.push({ interest, capital });
+    live -= capital;
+  }
+  return rows;
+})();
+const TOTAL_INTEREST = SCHEDULE.reduce((a, r) => a + r.interest, 0);
 
 const COPY = {
   es: {
     header: { back: "Volver a Ownex", contact: "Contactar", home: "Ownex, inicio" },
     hero: {
       eyebrow: "Ownex Institutional",
-      title: "Financiación para proyectos",
-      titleAccent: "con activos reales.",
-      lede: "Emite deuda o instrumentos híbridos sobre un activo concreto y financia tu proyecto con inversores particulares, como alternativa a la financiación bancaria. Ownex estructura la emisión y coordina a las entidades autorizadas, conforme a la Ley 6/2023.",
+      title: "Financiación tokenizada",
+      titleAccent: "para grandes proyectos.",
+      lede: "Emite acciones, deuda o instrumentos híbridos conforme a la ley española (Ley 6/2023) para levantar capital de miles de inversores. Ownex aporta la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
       primary: "Hablemos de tu proyecto",
-      secondary: "Cómo funciona",
+      secondary: "Ver el marco regulatorio",
       stats: [
         { value: "De 1 a 12\u00a0M€", label: "Importe por emisión" },
         { value: "Desde 5.000\u00a0€", label: "Inversión mínima orientativa" },
@@ -64,8 +79,9 @@ const COPY = {
       ],
     },
     panel: {
-      url: "emision.tuempresa.com",
-      issuer: "Promoción residencial",
+      tag: "Activos inmobiliarios",
+      issuer: "Edificio residencial en alquiler",
+      place: "Comunidad Valenciana",
       instrument: "Bonos a 36 meses · Cupón trimestral",
       status: "Suscripción abierta",
       raisedLabel: "Importe suscrito",
@@ -73,131 +89,139 @@ const COPY = {
       of: "78\u00a0% de 6.000.000\u00a0€",
       share: 78,
       rows: [
-        { label: "Inversores", value: "390" },
-        { label: "Ticket medio", value: "12.000\u00a0€" },
-        { label: "Garantía", value: "Hipotecaria" },
+        { label: "Interés", value: "7\u00a0% anual" },
+        { label: "Inversores", value: "585" },
+        { label: "Ticket medio", value: "8.000\u00a0€" },
       ],
-    },
-    who: {
-      eyebrow: "Para quién",
-      title: "Empresas con activos",
-      titleMuted: "que buscan financiación más allá del banco.",
-      items: [
-        { icon: Building2, title: "Promotoras", body: "Financia cada promoción en su propia sociedad vehículo, sin comprometer el balance del grupo." },
-        { icon: Landmark, title: "Patrimoniales y family offices", body: "Da entrada a inversores en un activo concreto sin ceder el control de la sociedad." },
-        { icon: Zap, title: "Energía e infraestructuras", body: "Deuda ligada a los flujos del propio proyecto: fotovoltaica, eólica, biometano o almacenamiento." },
-        { icon: Factory, title: "Grupos empresariales", body: "Financia una planta, una nave o una expansión con una emisión propia." },
-      ],
-    },
-    compare: {
-      eyebrow: "Por qué una emisión",
-      title: "Una tercera vía",
-      titleMuted: "entre el banco y el fondo.",
-      cols: ["Préstamo bancario", "Fondo de deuda privada", "Emisión con Ownex"],
-      rows: [
-        { label: "Condiciones", values: ["Las fija el banco", "Las negocia el fondo", "Las define tu empresa en la estructuración"] },
-        { label: "Financiadores", values: ["Uno", "Uno", "Cientos de inversores, sin un acreedor dominante"] },
-        { label: "Importe", values: ["Limitado por el riesgo que asume el banco", "Tickets mínimos elevados", "De 1 a 12\u00a0M€ por emisión"] },
-        { label: "Plazo", values: ["Variable", "Varios meses de análisis", "De 8 a 12 semanas hasta el lanzamiento"] },
-        { label: "Visibilidad", values: ["Ninguna", "Ninguna", "Tu proyecto se da a conocer entre inversores"] },
-      ],
-      note: "El cupón depende del proyecto y del mercado. Lo definimos contigo durante la estructuración.",
-    },
-    projects: {
-      eyebrow: "Proyectos tipo",
-      title: "Así se ve una emisión",
-      titleMuted: "sobre un activo real.",
-      raisedLabel: "Suscrito",
-      targetLabel: "Objetivo",
-      note: "Proyectos ilustrativos: cifras e imágenes de ejemplo.",
-      items: [
-        {
-          photo: PHOTO.residential,
-          name: "Viviendas en alquiler",
-          place: "Comunidad Valenciana",
-          instrument: "Bonos",
-          raised: "4.680.000\u00a0€",
-          target: "6.000.000\u00a0€",
-          share: 78,
-          facts: [
-            { label: "Inversores", value: "390" },
-            { label: "Cupón", value: "Trimestral" },
-            { label: "Plazo", value: "36 meses" },
-          ],
-        },
-        {
-          photo: PHOTO.solar,
-          name: "Planta fotovoltaica",
-          place: "Castilla-La Mancha",
-          instrument: "Híbrido",
-          raised: "3.150.000\u00a0€",
-          target: "4.500.000\u00a0€",
-          share: 70,
-          facts: [
-            { label: "Inversores", value: "290" },
-            { label: "Retorno", value: "Venta de energía" },
-            { label: "Plazo", value: "7 años" },
-          ],
-        },
-        {
-          photo: PHOTO.warehouse,
-          name: "Centro logístico",
-          place: "Aragón",
-          instrument: "Bonos",
-          raised: "4.080.000\u00a0€",
-          target: "6.000.000\u00a0€",
-          share: 68,
-          facts: [
-            { label: "Inversores", value: "335" },
-            { label: "Cupón", value: "Semestral" },
-            { label: "Plazo", value: "48 meses" },
-          ],
-        },
-      ],
-    },
-    how: {
-      eyebrow: "Cómo funciona",
-      title: "De la primera reunión",
-      titleMuted: "al primer cupón.",
-      steps: [
-        { when: "Semanas 1 y 2", title: "Análisis", body: "Estudiamos el activo, el importe y el instrumento que mejor encaja." },
-        { when: "Semanas 3 a 6", title: "Estructuración", body: "Sociedad vehículo, documentación de la emisión y revisión jurídica." },
-        { when: "Semanas 7 a 12", title: "Emisión", body: "Tu empresa presenta la emisión. La entidad autorizada verifica y admite a cada inversor." },
-        { when: "Hasta el vencimiento", title: "Gestión", body: "Registro de titulares, pagos de cupones e información periódica desde la plataforma." },
-      ],
-      note: "Tu empresa presenta la emisión en su nombre. Ownex diseña contigo los materiales; la entidad autorizada los revisa antes de su publicación.",
+      note: "Emisión ilustrativa",
     },
     legal: {
-      eyebrow: "Garantías",
-      title: "Una emisión regulada,",
-      titleMuted: "con cada parte en su sitio.",
+      eyebrow: "Marco regulatorio",
+      title: "Todo el proceso, regulado.",
+      titleMuted: "Conforme a la ley española.",
+      pillars: [
+        {
+          kind: "firm",
+          tag: "Asesoramiento jurídico",
+          title: "Ramón y Cajal Abogados",
+          body: "Revisa la estructura y la documentación de cada emisión antes de su lanzamiento.",
+        },
+        {
+          kind: "esi",
+          tag: "ESI",
+          title: "Empresa de servicios de inversión",
+          body: "Entidad autorizada que coloca la emisión, identifica a cada inversor y evalúa la conveniencia de la inversión.",
+        },
+        {
+          kind: "erir",
+          tag: "ERIR",
+          title: "Entidad de registro",
+          body: "Anota la titularidad de cada valor en un registro distribuido, conforme al artículo 6 de la Ley 6/2023.",
+        },
+      ],
       flow: [
         { icon: Building2, title: "Tu empresa", body: "Emite los valores" },
-        { icon: ShieldCheck, title: "Entidad autorizada", body: "Coloca la emisión" },
-        { icon: Landmark, title: "Registro (ERIR)", body: "Anota cada titularidad" },
+        { icon: ShieldCheck, title: "ESI", body: "Coloca la emisión" },
+        { icon: Landmark, title: "ERIR", body: "Registra cada titularidad" },
         { icon: Users, title: "Inversores", body: "Suscriben y cobran" },
       ],
       coord: "Ownex coordina a todas las partes",
-      items: [
-        { icon: Scale, ref: "Ley 6/2023, art. 6", body: "Valores representados mediante tecnología de registro distribuido, conforme a la Ley de los Mercados de Valores y de los Servicios de Inversión." },
-        { icon: FileText, ref: "Reglamento (UE) 2017/1129", body: "Cada emisión se estructura dentro de las exenciones de folleto aplicables o, cuando procede, con folleto aprobado por la CNMV." },
-        { icon: ShieldCheck, ref: "Ley 10/2010", body: "La entidad autorizada identifica a cada inversor, evalúa la conveniencia y controla el origen de los fondos." },
-        { icon: Banknote, ref: "Fondos separados", body: "Ownex no custodia fondos ni guarda la titularidad. El dinero pasa por una entidad de pago autorizada." },
+      laws: [
+        "Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión",
+        "Reglamento (UE) 2017/1129, sobre el folleto",
+        "Ley 10/2010, de prevención del blanqueo de capitales",
+        "Reglamento (UE) 2016/679, de protección de datos",
       ],
-      partnerLabel: "Asesoramiento jurídico",
-      partnerNote: "Revisa cada emisión antes de su lanzamiento.",
+      custody: "Ownex no custodia fondos ni guarda la titularidad de los valores.",
       partnerAlt: "Ramón y Cajal Abogados",
+    },
+    sectors: {
+      eyebrow: "Sectores",
+      title: "Capta fondos del público de forma regulada,",
+      titleMuted: "con instrumentos ligados a los flujos de caja de activos reales.",
+      items: [
+        { photo: PHOTO.crane, title: "Promociones y real estate", body: "Promoción residencial, rehabilitación y activos en alquiler, cada uno en su propia sociedad vehículo." },
+        { photo: PHOTO.industry, title: "Grupos empresariales", body: "Plantas, naves y expansiones financiadas con una emisión propia ligada al proyecto." },
+        { photo: PHOTO.solar, title: "Project finance", body: "Fotovoltaica, eólica, biometano o almacenamiento, con deuda ligada a los ingresos del proyecto." },
+        { photo: PHOTO.hotel, title: "Otros activos", body: "Hoteles, residencias, agroalimentario y cualquier activo con flujos de caja estables." },
+      ],
+    },
+    example: {
+      eyebrow: "Ejemplo de emisión",
+      name: "Centro logístico",
+      place: "Aragón",
+      instrument: "Bonos a tipo variable",
+      summary: "Deuda emitida por la sociedad vehículo propietaria de un centro logístico arrendado. Los intereses y el capital se pagan con las rentas del arrendamiento.",
+      facts: [
+        { label: "Importe", value: "6.000.000\u00a0€" },
+        { label: "Interés", value: "Euríbor 12 meses + 4\u00a0%" },
+        { label: "Rentabilidad estimada", value: "6\u00a0% anual" },
+        { label: "Plazo", value: "5 años" },
+        { label: "Cupón", value: "Semestral" },
+        { label: "Amortización", value: "Lineal, tras 1 año de carencia" },
+        { label: "Vehículo", value: "Sociedad propietaria del activo" },
+        { label: "Repago", value: "Rentas de un contrato a 10 años" },
+      ],
+      chartTitle: "Calendario de pagos por cada 10.000\u00a0€ invertidos",
+      interest: "Intereses",
+      capital: "Capital",
+      year: "Año",
+      totalLabel: "Total a cobrar",
+      totalInterestLabel: "Intereses",
+      assumption: "Con el Euríbor a 12 meses al 2\u00a0%. El tipo se revisa cada año. Emisión ilustrativa: cifras de ejemplo.",
+    },
+    how: {
+      eyebrow: "Proceso",
+      title: "Un solo interlocutor,",
+      titleMuted: "de la primera reunión al último pago.",
+      weeksLabel: "Semanas",
+      ownexLabel: "Lo que hace Ownex",
+      partiesLabel: "Intervienen",
+      steps: [
+        {
+          title: "Análisis",
+          when: "Semanas 1 y 2",
+          range: [1, 2],
+          body: "Estudiamos el activo, sus flujos de caja y el importe, y te proponemos el instrumento.",
+          ownex: ["Revisión del activo y de la sociedad", "Propuesta de instrumento, plazo y calendario", "Estimación de costes de la emisión"],
+          parties: ["Ownex"],
+        },
+        {
+          title: "Estructuración",
+          when: "Semanas 3 a 6",
+          range: [3, 6],
+          body: "Coordinamos a todas las partes para preparar la emisión.",
+          ownex: ["Constitución de la sociedad vehículo, si procede", "Documentación de la emisión con el despacho", "Alta en la ESI y en la ERIR"],
+          parties: ["Ramón y Cajal", "ESI", "ERIR", "Notaría"],
+        },
+        {
+          title: "Emisión",
+          when: "Semanas 7 a 12",
+          range: [7, 12],
+          body: "Tu empresa presenta la emisión en su nombre. La ESI verifica y admite a cada inversor.",
+          ownex: ["Acompañamiento durante todo el periodo de suscripción", "Diseño contigo de los materiales, revisados por la ESI", "Plataforma de suscripción y registro en tiempo real"],
+          parties: ["ESI", "ERIR"],
+        },
+        {
+          title: "Gestión",
+          when: "Hasta el vencimiento",
+          range: [13, 13],
+          body: "Pagos, información y registro durante toda la vida de la emisión.",
+          ownex: ["Cálculo de cada pago de intereses y capital", "Informes periódicos a los inversores", "Registro de transmisiones"],
+          parties: ["ERIR", "Entidad de pago"],
+        },
+      ],
     },
   },
   en: {
     header: { back: "Back to Ownex", contact: "Contact", home: "Ownex, home" },
     hero: {
       eyebrow: "Ownex Institutional",
-      title: "Financing for projects",
-      titleAccent: "backed by real assets.",
-      lede: "Issue debt or hybrid instruments over a specific asset and fund your project with private investors, as an alternative to bank financing. Ownex structures the issuance and coordinates the authorised entities, under Spanish Law 6/2023.",
+      title: "Tokenised financing",
+      titleAccent: "for large projects.",
+      lede: "Issue shares, debt or hybrid instruments under Spanish law (Law 6/2023) to raise capital from thousands of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance from start to finish.",
       primary: "Talk to us about your project",
-      secondary: "How it works",
+      secondary: "See the regulatory framework",
       stats: [
         { value: "€1M to €12M", label: "Amount per issuance" },
         { value: "From €5,000", label: "Indicative minimum investment" },
@@ -205,8 +229,9 @@ const COPY = {
       ],
     },
     panel: {
-      url: "issuance.yourcompany.com",
-      issuer: "Residential development",
+      tag: "Real estate assets",
+      issuer: "Residential rental building",
+      place: "Valencia region",
       instrument: "36-month bonds · Quarterly coupon",
       status: "Subscription open",
       raisedLabel: "Amount subscribed",
@@ -214,138 +239,157 @@ const COPY = {
       of: "78\u00a0% of €6,000,000",
       share: 78,
       rows: [
-        { label: "Investors", value: "390" },
-        { label: "Average ticket", value: "€12,000" },
-        { label: "Security", value: "Mortgage" },
+        { label: "Interest", value: "7\u00a0% a year" },
+        { label: "Investors", value: "585" },
+        { label: "Average ticket", value: "€8,000" },
       ],
-    },
-    who: {
-      eyebrow: "Who it is for",
-      title: "Companies with assets",
-      titleMuted: "looking for financing beyond the bank.",
-      items: [
-        { icon: Building2, title: "Developers", body: "Finance each development in its own special purpose vehicle, without committing the group balance sheet." },
-        { icon: Landmark, title: "Holding companies and family offices", body: "Bring investors into a specific asset without giving up control of the company." },
-        { icon: Zap, title: "Energy and infrastructure", body: "Debt linked to the project's own cash flows: solar, wind, biomethane or storage." },
-        { icon: Factory, title: "Business groups", body: "Fund a plant, a warehouse or an expansion with your own issuance." },
-      ],
-    },
-    compare: {
-      eyebrow: "Why an issuance",
-      title: "A third way",
-      titleMuted: "between the bank and the fund.",
-      cols: ["Bank loan", "Private debt fund", "Issuance with Ownex"],
-      rows: [
-        { label: "Terms", values: ["Set by the bank", "Negotiated by the fund", "Defined by your company during structuring"] },
-        { label: "Lenders", values: ["One", "One", "Hundreds of investors, no dominant creditor"] },
-        { label: "Amount", values: ["Limited by the bank's risk appetite", "High minimum tickets", "€1M to €12M per issuance"] },
-        { label: "Timing", values: ["Variable", "Several months of review", "8 to 12 weeks to launch"] },
-        { label: "Visibility", values: ["None", "None", "Your project becomes known among investors"] },
-      ],
-      note: "The coupon depends on the project and the market. We set it with you during structuring.",
-    },
-    projects: {
-      eyebrow: "Typical projects",
-      title: "What an issuance looks like",
-      titleMuted: "over a real asset.",
-      raisedLabel: "Subscribed",
-      targetLabel: "Target",
-      note: "Illustrative projects: sample figures and images.",
-      items: [
-        {
-          photo: PHOTO.residential,
-          name: "Rental housing",
-          place: "Valencia region",
-          instrument: "Bonds",
-          raised: "€4,680,000",
-          target: "€6,000,000",
-          share: 78,
-          facts: [
-            { label: "Investors", value: "390" },
-            { label: "Coupon", value: "Quarterly" },
-            { label: "Term", value: "36 months" },
-          ],
-        },
-        {
-          photo: PHOTO.solar,
-          name: "Solar plant",
-          place: "Castilla-La Mancha",
-          instrument: "Hybrid",
-          raised: "€3,150,000",
-          target: "€4,500,000",
-          share: 70,
-          facts: [
-            { label: "Investors", value: "290" },
-            { label: "Return", value: "Energy sales" },
-            { label: "Term", value: "7 years" },
-          ],
-        },
-        {
-          photo: PHOTO.warehouse,
-          name: "Logistics centre",
-          place: "Aragón",
-          instrument: "Bonds",
-          raised: "€4,080,000",
-          target: "€6,000,000",
-          share: 68,
-          facts: [
-            { label: "Investors", value: "335" },
-            { label: "Coupon", value: "Half-yearly" },
-            { label: "Term", value: "48 months" },
-          ],
-        },
-      ],
-    },
-    how: {
-      eyebrow: "How it works",
-      title: "From the first meeting",
-      titleMuted: "to the first coupon.",
-      steps: [
-        { when: "Weeks 1 and 2", title: "Analysis", body: "We review the asset, the amount and the instrument that fits best." },
-        { when: "Weeks 3 to 6", title: "Structuring", body: "Special purpose vehicle, issuance documents and legal review." },
-        { when: "Weeks 7 to 12", title: "Issuance", body: "Your company presents the issuance. The authorised entity verifies and admits each investor." },
-        { when: "Until maturity", title: "Management", body: "Register of holders, coupon payments and periodic reporting from the platform." },
-      ],
-      note: "Your company presents the issuance in its own name. Ownex designs the materials with you; the authorised entity reviews them before publication.",
+      note: "Illustrative issuance",
     },
     legal: {
-      eyebrow: "Safeguards",
-      title: "A regulated issuance,",
-      titleMuted: "with every party in its place.",
+      eyebrow: "Regulatory framework",
+      title: "The whole process, regulated.",
+      titleMuted: "Under Spanish law.",
+      pillars: [
+        {
+          kind: "firm",
+          tag: "Legal counsel",
+          title: "Ramón y Cajal Abogados",
+          body: "Reviews the structure and documents of every issuance before launch.",
+        },
+        {
+          kind: "esi",
+          tag: "ESI",
+          title: "Investment firm",
+          body: "An authorised entity that places the issuance, identifies each investor and assesses appropriateness.",
+        },
+        {
+          kind: "erir",
+          tag: "ERIR",
+          title: "Registry entity",
+          body: "Records ownership of each security on a distributed ledger, under article 6 of Law 6/2023.",
+        },
+      ],
       flow: [
         { icon: Building2, title: "Your company", body: "Issues the securities" },
-        { icon: ShieldCheck, title: "Authorised entity", body: "Places the issuance" },
-        { icon: Landmark, title: "Register (ERIR)", body: "Records each holding" },
+        { icon: ShieldCheck, title: "ESI", body: "Places the issuance" },
+        { icon: Landmark, title: "ERIR", body: "Records each holding" },
         { icon: Users, title: "Investors", body: "Subscribe and get paid" },
       ],
       coord: "Ownex coordinates every party",
-      items: [
-        { icon: Scale, ref: "Law 6/2023, art. 6", body: "Securities represented through distributed ledger technology, under the Spanish Securities Markets and Investment Services Law." },
-        { icon: FileText, ref: "Regulation (EU) 2017/1129", body: "Each issuance is structured within the applicable prospectus exemptions or, where required, with a prospectus approved by the CNMV." },
-        { icon: ShieldCheck, ref: "Law 10/2010", body: "The authorised entity identifies each investor, assesses appropriateness and checks the source of funds." },
-        { icon: Banknote, ref: "Segregated funds", body: "Ownex does not hold funds or record ownership. Money flows through an authorised payment institution." },
+      laws: [
+        "Law 6/2023, on Securities Markets and Investment Services",
+        "Regulation (EU) 2017/1129, on the prospectus",
+        "Law 10/2010, on the prevention of money laundering",
+        "Regulation (EU) 2016/679, on data protection",
       ],
-      partnerLabel: "Legal counsel",
-      partnerNote: "Reviews every issuance before launch.",
+      custody: "Ownex does not hold funds or record ownership of the securities.",
       partnerAlt: "Ramón y Cajal Abogados",
+    },
+    sectors: {
+      eyebrow: "Sectors",
+      title: "Raise funds from the public under regulation,",
+      titleMuted: "with instruments linked to the cash flows of real assets.",
+      items: [
+        { photo: PHOTO.crane, title: "Development and real estate", body: "Residential development, refurbishment and rental assets, each in its own special purpose vehicle." },
+        { photo: PHOTO.industry, title: "Business groups", body: "Plants, warehouses and expansions funded with your own issuance linked to the project." },
+        { photo: PHOTO.solar, title: "Project finance", body: "Solar, wind, biomethane or storage, with debt linked to the project's revenue." },
+        { photo: PHOTO.hotel, title: "Other assets", body: "Hotels, care homes, agrifood and any asset with stable cash flows." },
+      ],
+    },
+    example: {
+      eyebrow: "Sample issuance",
+      name: "Logistics centre",
+      place: "Aragón",
+      instrument: "Floating-rate bonds",
+      summary: "Debt issued by the special purpose vehicle that owns a leased logistics centre. Interest and principal are paid from the lease income.",
+      facts: [
+        { label: "Amount", value: "€6,000,000" },
+        { label: "Interest", value: "12-month Euribor + 4\u00a0%" },
+        { label: "Estimated return", value: "6\u00a0% a year" },
+        { label: "Term", value: "5 years" },
+        { label: "Coupon", value: "Half-yearly" },
+        { label: "Repayment", value: "Straight-line, after a 1-year grace period" },
+        { label: "Vehicle", value: "Company that owns the asset" },
+        { label: "Source of payment", value: "Rent from a 10-year lease" },
+      ],
+      chartTitle: "Payment schedule per €10,000 invested",
+      interest: "Interest",
+      capital: "Principal",
+      year: "Year",
+      totalLabel: "Total to receive",
+      totalInterestLabel: "Interest",
+      assumption: "Assumes 12-month Euribor at 2\u00a0%. The rate resets every year. Illustrative issuance: sample figures.",
+    },
+    how: {
+      eyebrow: "Process",
+      title: "A single point of contact,",
+      titleMuted: "from the first meeting to the last payment.",
+      weeksLabel: "Weeks",
+      ownexLabel: "What Ownex does",
+      partiesLabel: "Involved",
+      steps: [
+        {
+          title: "Analysis",
+          when: "Weeks 1 and 2",
+          range: [1, 2],
+          body: "We review the asset, its cash flows and the amount, and propose the instrument.",
+          ownex: ["Review of the asset and the company", "Proposed instrument, term and schedule", "Estimate of issuance costs"],
+          parties: ["Ownex"],
+        },
+        {
+          title: "Structuring",
+          when: "Weeks 3 to 6",
+          range: [3, 6],
+          body: "We coordinate every party to prepare the issuance.",
+          ownex: ["Special purpose vehicle, where applicable", "Issuance documents with the law firm", "Onboarding with the ESI and the ERIR"],
+          parties: ["Ramón y Cajal", "ESI", "ERIR", "Notary"],
+        },
+        {
+          title: "Issuance",
+          when: "Weeks 7 to 12",
+          range: [7, 12],
+          body: "Your company presents the issuance in its own name. The ESI verifies and admits each investor.",
+          ownex: ["Support throughout the subscription period", "Materials designed with you and reviewed by the ESI", "Subscription platform and real-time register"],
+          parties: ["ESI", "ERIR"],
+        },
+        {
+          title: "Management",
+          when: "Until maturity",
+          range: [13, 13],
+          body: "Payments, reporting and registry for the whole life of the issuance.",
+          ownex: ["Calculation of each interest and principal payment", "Periodic investor reports", "Registry of transfers"],
+          parties: ["ERIR", "Payment institution"],
+        },
+      ],
     },
   },
 };
 
 type Copy = (typeof COPY)["es"];
-type Project = Copy["projects"]["items"][number];
 
 const NAVY = "#0B1F3A";
 const ACCENT = "#3A6EA5";
 const BAR = "linear-gradient(90deg,#9BB8D8,#3A6EA5)";
 
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  return reduced;
+}
+
+/* Miles con punto (es) o coma (en), tambien en cifras de cuatro digitos. */
+const group = (n: number, sep: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+const euro = (n: number, en: boolean) => (en ? `€${group(n, ",")}` : `${group(n, ".")}\u00a0€`);
+
 /* Foto con respaldo: si no carga, se oculta y queda el color de fondo. */
-function Photo({ src }: { src: string }) {
+function Photo({ src, eager = false }: { src: string; eager?: boolean }) {
   return (
     <img
       src={src}
       alt=""
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={(e) => (e.currentTarget.style.display = "none")}
       className="inst-photo absolute inset-0 h-full w-full object-cover"
@@ -355,7 +399,7 @@ function Photo({ src }: { src: string }) {
 
 function Heading({ eyebrow, title, muted, dark = false }: { eyebrow: string; title: string; muted: string; dark?: boolean }) {
   return (
-    <div className="mb-10 max-w-[760px] sm:mb-12">
+    <div className="mb-10 max-w-[820px] sm:mb-12">
       <Reveal as="p" className={`inst-eyebrow mb-4 ${dark ? "inst-eyebrow-dark" : ""}`}>
         {eyebrow}
       </Reveal>
@@ -394,42 +438,38 @@ function InstitutionalHeader({ t }: { t: Copy["header"] }) {
   );
 }
 
+/* Portada: ficha de una emision sobre un edificio residencial, con foto. */
 function IssuancePanel({ t }: { t: Copy["panel"] }) {
   return (
     <div className="inst-panel overflow-hidden rounded-2xl bg-white">
-      <div className="flex items-center gap-3 border-b border-[#E9EDF2] px-5 py-3">
-        <span className="flex gap-[6px]" aria-hidden="true">
-          <span className="h-[10px] w-[10px] rounded-full bg-[#E2E7EE]" />
-          <span className="h-[10px] w-[10px] rounded-full bg-[#E2E7EE]" />
-          <span className="h-[10px] w-[10px] rounded-full bg-[#E2E7EE]" />
+      <div className="relative aspect-[16/8] overflow-hidden bg-[#26364D]">
+        <Photo src={PHOTO.residential} eager />
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-[#0B1F3A]/10 to-transparent" />
+        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium text-[#0B1F3A] backdrop-blur">{t.tag}</span>
+        <span className="absolute right-4 top-4 hidden items-center gap-2 rounded-full bg-[#0B1F3A]/70 px-3 py-1 text-[12px] font-medium text-white backdrop-blur sm:inline-flex">
+          <span className="how-live h-[6px] w-[6px] rounded-full bg-[#9BB8D8]" />
+          {t.status}
         </span>
-        <span className="truncate rounded-md bg-[#F2F4F7] px-3 py-1 text-[12px] text-[#5F6B7A]">{t.url}</span>
+        <div className="absolute bottom-4 left-4 right-4 text-white sm:left-5">
+          <p className="text-[19px] font-medium tracking-tight sm:text-[21px]">{t.issuer}</p>
+          <p className="mt-1 flex items-center gap-[6px] text-[13px] text-white/80">
+            <MapPin aria-hidden="true" size={13} />
+            {t.place} · {t.instrument}
+          </p>
+        </div>
       </div>
       <div className="p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B1F3A] text-white">
-              <Building2 aria-hidden="true" size={18} />
-            </span>
-            <div>
-              <p className="text-[15px] font-semibold text-[#0B1F3A]">{t.issuer}</p>
-              <p className="text-[13px] text-[#5F6B7A]">{t.instrument}</p>
-            </div>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#7D8794]">{t.raisedLabel}</p>
+            <p className="mt-1 text-[28px] font-medium tracking-tight text-[#0B1F3A] tabular sm:text-[32px]">{t.raised}</p>
           </div>
-          <span className="hidden shrink-0 items-center gap-2 rounded-full bg-[#E7EDF4] px-3 py-1 text-[12px] font-medium text-[#2C5784] sm:inline-flex">
-            <span className="how-live h-[6px] w-[6px] rounded-full bg-[#3A6EA5]" />
-            {t.status}
-          </span>
+          <p className="pb-[6px] text-[13px] text-[#5F6B7A] tabular">{t.of}</p>
         </div>
-        <div className="inst-navy mt-5 rounded-xl p-5 text-white sm:p-6">
-          <p className="text-[12px] uppercase tracking-[0.14em] text-white/55">{t.raisedLabel}</p>
-          <p className="mt-2 text-[30px] font-medium tracking-tight tabular sm:text-[36px]">{t.raised}</p>
-          <div className="mt-5 h-[6px] overflow-hidden rounded-full bg-white/10">
-            <span className="inst-bar block h-full rounded-full" style={{ width: `${t.share}%`, background: BAR }} />
-          </div>
-          <p className="mt-3 text-[13px] text-white/60 tabular">{t.of}</p>
+        <div className="mt-3 h-[6px] overflow-hidden rounded-full bg-[#E9EDF2]">
+          <span className="inst-bar block h-full rounded-full" style={{ width: `${t.share}%`, background: BAR }} />
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-3">
+        <dl className="mt-5 grid grid-cols-3 gap-3">
           {t.rows.map((r) => (
             <div key={r.label} className="rounded-lg bg-[#F2F4F7] px-3 py-3">
               <dt className="text-[11px] uppercase tracking-[0.1em] text-[#7D8794]">{r.label}</dt>
@@ -437,95 +477,256 @@ function IssuancePanel({ t }: { t: Copy["panel"] }) {
             </div>
           ))}
         </dl>
+        <p className="mt-3 text-right text-[11px] text-[#9AA3AF]">{t.note}</p>
       </div>
     </div>
   );
 }
 
-function ProjectCard({ p, t, delay }: { p: Project; t: Copy["projects"]; delay: number }) {
+/* Marco regulatorio: los tres pilares, el circuito y las normas. */
+function LegalSection({ t }: { t: Copy["legal"] }) {
   return (
-    <Reveal as="li" delay={delay} className="inst-card flex flex-col overflow-hidden rounded-2xl bg-white">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#26364D]">
-        <Photo src={p.photo} />
-        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-[#0B1F3A]/15 to-transparent" />
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-medium text-[#0B1F3A] backdrop-blur">
-          {p.instrument}
-        </span>
-        <div className="absolute bottom-4 left-4 right-4 text-white">
-          <p className="text-[20px] font-medium tracking-tight">{p.name}</p>
-          <p className="mt-1 flex items-center gap-[6px] text-[13px] text-white/80">
-            <MapPin aria-hidden="true" size={13} />
-            {p.place}
-          </p>
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.12em] text-[#7D8794]">{t.raisedLabel}</p>
-            <p className="mt-1 text-[20px] font-medium tracking-tight text-[#0B1F3A] tabular">{p.raised}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-[11px] uppercase tracking-[0.12em] text-[#7D8794]">{t.targetLabel}</p>
-            <p className="mt-1 text-[14px] font-medium text-[#3B4656] tabular">{p.target}</p>
-          </div>
-        </div>
-        <div className="mt-3 h-[6px] overflow-hidden rounded-full bg-[#E9EDF2]">
-          <span className="inst-bar block h-full rounded-full" style={{ width: `${p.share}%`, background: BAR }} />
-        </div>
-        <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-[#E9EDF2] pt-4">
-          {p.facts.map((f) => (
-            <div key={f.label}>
-              <dt className="text-[11px] uppercase tracking-[0.1em] text-[#7D8794]">{f.label}</dt>
-              <dd className="mt-1 text-[14px] font-semibold text-[#0B1F3A]">{f.value}</dd>
-            </div>
+    <section id="inst-legal" className="bg-[#F2F4F7] py-16 sm:py-20">
+      <div className="shell">
+        <Heading eyebrow={t.eyebrow} title={t.title} muted={t.titleMuted} />
+
+        <ul className="grid gap-4 md:grid-cols-3">
+          {t.pillars.map((p, i) => (
+            <Reveal as="li" key={p.tag} delay={i * 70} className="inst-card flex flex-col rounded-2xl bg-white p-6 sm:p-7">
+              <div className="flex h-16 items-center">
+                {p.kind === "firm" ? (
+                  <img src="/partners/ramon-y-cajal.png" alt={t.partnerAlt} width={720} height={600} loading="lazy" className="h-16 w-auto mix-blend-multiply" />
+                ) : (
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B1F3A] text-white">
+                    {p.kind === "esi" ? <ShieldCheck aria-hidden="true" size={24} strokeWidth={1.75} /> : <Landmark aria-hidden="true" size={24} strokeWidth={1.75} />}
+                  </span>
+                )}
+              </div>
+              <p className="mt-5 inline-flex self-start rounded-full bg-[#E7EDF4] px-3 py-1 text-[12px] font-semibold text-[#2C5784]">{p.tag}</p>
+              <h3 className="mt-3 text-[18px] font-semibold text-[#0B1F3A]">{p.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#5F6B7A]">{p.body}</p>
+            </Reveal>
           ))}
-        </dl>
+        </ul>
+
+        <Reveal className="inst-card mt-4 rounded-3xl bg-white p-5 sm:p-8">
+          <ol className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
+            {t.flow.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <li key={f.title} className="relative flex flex-col items-center px-2 text-center">
+                  {i > 0 && <span aria-hidden="true" className="inst-flow-line absolute left-0 top-7 hidden h-[2px] w-1/2 md:block" />}
+                  {i < t.flow.length - 1 && <span aria-hidden="true" className="inst-flow-line absolute right-0 top-7 hidden h-[2px] w-1/2 md:block" />}
+                  <span className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl ${i === 0 ? "bg-[#0B1F3A] text-white" : "bg-[#E7EDF4] text-[#2C5784]"}`}>
+                    <Icon aria-hidden="true" size={22} strokeWidth={1.75} />
+                  </span>
+                  <p className="mt-3 text-[15px] font-semibold text-[#0B1F3A]">{f.title}</p>
+                  <p className="text-[13px] text-[#7D8794]">{f.body}</p>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="mt-6 flex items-center justify-center gap-3 rounded-xl bg-[#F2F4F7] px-4 py-3 text-[14px] text-[#0B1F3A]">
+            <OwnexMark size={18} ink={NAVY} slice={ACCENT} />
+            <span className="font-medium">{t.coord}</span>
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-4 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {t.laws.map((l) => (
+              <li key={l} className="flex items-start gap-3 rounded-xl bg-white px-4 py-3 text-[14px] leading-snug text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE]">
+                <Check aria-hidden="true" size={16} strokeWidth={2.5} className="mt-[2px] shrink-0 text-[#3A6EA5]" />
+                {l}
+              </li>
+            ))}
+          </ul>
+          <div className="inst-navy flex items-center gap-4 rounded-2xl px-6 py-5 text-white">
+            <ShieldCheck aria-hidden="true" size={28} strokeWidth={1.75} className="shrink-0 text-[#9BB8D8]" />
+            <p className="text-[16px] font-medium leading-snug">{t.custody}</p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* Ejemplo detallado: centro logistico con deuda a tipo variable. */
+function ExampleIssuance({ t, en }: { t: Copy["example"]; en: boolean }) {
+  const max = Math.max(...SCHEDULE.map((r) => r.interest + r.capital));
+  return (
+    <Reveal className="inst-card mt-12 overflow-hidden rounded-3xl bg-white sm:mt-14">
+      <div className="grid lg:grid-cols-[1fr_1.15fr]">
+        <div className="relative min-h-[300px] overflow-hidden bg-[#26364D] lg:min-h-full">
+          <Photo src={PHOTO.warehouse} />
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-[#0B1F3A]/20 to-transparent" />
+          <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0B1F3A] backdrop-blur">
+            {t.eyebrow}
+          </span>
+          <div className="absolute bottom-5 left-5 right-5 text-white sm:bottom-7 sm:left-7">
+            <p className="text-[26px] font-medium tracking-tight sm:text-[32px]">{t.name}</p>
+            <p className="mt-1 flex items-center gap-[6px] text-[14px] text-white/80">
+              <MapPin aria-hidden="true" size={14} />
+              {t.place} · {t.instrument}
+            </p>
+            <p className="mt-4 max-w-[440px] text-[14px] leading-relaxed text-white/75">{t.summary}</p>
+          </div>
+        </div>
+
+        <div className="p-5 sm:p-8">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
+            {t.facts.map((f) => (
+              <div key={f.label} className="border-b border-[#E9EDF2] pb-3">
+                <dt className="text-[11px] uppercase tracking-[0.1em] text-[#7D8794]">{f.label}</dt>
+                <dd className="mt-1 text-[15px] font-semibold leading-snug text-[#0B1F3A]">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[14px] font-semibold text-[#0B1F3A]">{t.chartTitle}</p>
+              <p className="flex items-center gap-4 text-[12px] text-[#5F6B7A]">
+                <span className="flex items-center gap-2">
+                  <span className="h-[10px] w-[10px] rounded-sm bg-[#9BB8D8]" />
+                  {t.interest}
+                </span>
+                <span className="flex items-center gap-2">
+                  <span className="h-[10px] w-[10px] rounded-sm bg-[#0B1F3A]" />
+                  {t.capital}
+                </span>
+              </p>
+            </div>
+            <div className="mt-4 grid h-[150px] grid-cols-10 items-end gap-[6px] sm:gap-2" aria-hidden="true">
+              {SCHEDULE.map((r, i) => (
+                <div key={i} className="group relative flex h-full flex-col justify-end">
+                  <span className="pointer-events-none absolute -top-6 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded bg-[#0B1F3A] px-2 py-[2px] text-[11px] text-white group-hover:block">
+                    {euro(r.interest + r.capital, en)}
+                  </span>
+                  <span className="block rounded-t-[3px] bg-[#9BB8D8]" style={{ height: `${(r.interest / max) * 100}%` }} />
+                  {r.capital > 0 && <span className="block bg-[#0B1F3A]" style={{ height: `${(r.capital / max) * 100}%` }} />}
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 grid grid-cols-5 border-t border-[#E9EDF2] pt-2 text-center text-[11px] text-[#7D8794]">
+              {[1, 2, 3, 4, 5].map((y) => (
+                <span key={y}>
+                  {t.year} {y}
+                </span>
+              ))}
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="rounded-lg bg-[#F2F4F7] px-4 py-3">
+                <p className="text-[11px] uppercase tracking-[0.1em] text-[#7D8794]">{t.totalInterestLabel}</p>
+                <p className="mt-1 text-[17px] font-semibold text-[#0B1F3A] tabular">{euro(TOTAL_INTEREST, en)}</p>
+              </div>
+              <div className="rounded-lg bg-[#0B1F3A] px-4 py-3 text-white">
+                <p className="text-[11px] uppercase tracking-[0.1em] text-white/60">{t.totalLabel}</p>
+                <p className="mt-1 text-[17px] font-semibold tabular">{euro(10_000 + TOTAL_INTEREST, en)}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-[12px] leading-relaxed text-[#7D8794]">{t.assumption}</p>
+          </div>
+        </div>
       </div>
     </Reveal>
   );
 }
 
-/* Comparativa: tabla en escritorio, fichas por fila en movil (Ownex destacado). */
-function Compare({ t }: { t: Copy["compare"] }) {
+/* Proceso interactivo: pestañas que avanzan solas, lo que hace Ownex y quien interviene. */
+function HowSteps({ t }: { t: Copy["how"] }) {
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const reduced = usePrefersReducedMotion();
+  useEffect(() => {
+    if (!auto || reduced) return;
+    const id = window.setInterval(() => setActive((a) => (a + 1) % t.steps.length), 4500);
+    return () => window.clearInterval(id);
+  }, [auto, reduced, t.steps.length]);
+  const step = t.steps[active];
+  const pick = (i: number) => {
+    setAuto(false);
+    setActive(i);
+  };
   return (
-    <Reveal className="inst-card overflow-hidden rounded-3xl bg-white">
-      <div className="hidden grid-cols-[0.8fr_1fr_1fr_1.25fr] border-b border-[#E9EDF2] md:grid">
-        <span />
-        {t.cols.map((c, i) => (
-          <p key={c} className={i === 2 ? "bg-[#0B1F3A] px-6 py-5 text-[15px] font-semibold text-white" : "px-6 py-5 text-[14px] font-medium text-[#5F6B7A]"}>
-            {i === 2 ? (
-              <span className="inline-flex items-center gap-2">
-                <OwnexMark size={16} ink="#FFFFFF" slice="#9BB8D8" />
-                {c}
+    <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
+      <div className="grid content-start gap-2" role="tablist" aria-label={t.eyebrow}>
+        {t.steps.map((s, i) => {
+          const on = i === active;
+          return (
+            <button
+              key={s.title}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => pick(i)}
+              className={`flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left transition-colors ${on ? "bg-[#0B1F3A] text-white" : "bg-white text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE] hover:bg-[#F2F4F7]"}`}
+            >
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular ${on ? "bg-[#3A6EA5] text-white" : "bg-[#E7EDF4] text-[#2C5784]"}`}>
+                {String(i + 1).padStart(2, "0")}
               </span>
-            ) : (
-              c
-            )}
-          </p>
-        ))}
+              <span className="flex-1">
+                <span className="block text-[16px] font-semibold">{s.title}</span>
+                <span className={`block text-[13px] ${on ? "text-white/65" : "text-[#7D8794]"}`}>{s.when}</span>
+              </span>
+              {on && auto && !reduced && (
+                <span aria-hidden="true" className="relative h-[3px] w-12 overflow-hidden rounded-full bg-white/15">
+                  <span key={active} className="inst-step-timer absolute inset-y-0 left-0 rounded-full bg-[#9BB8D8]" />
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
-      <ul>
-        {t.rows.map((r) => (
-          <li key={r.label} className="grid gap-2 border-b border-[#E9EDF2] px-5 py-5 last:border-b-0 md:grid-cols-[0.8fr_1fr_1fr_1.25fr] md:gap-0 md:p-0">
-            <p className="order-first text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2C5784] md:order-none md:px-6 md:py-5 md:text-[13px]">{r.label}</p>
-            {r.values.map((v, i) => (
-              <p
-                key={v + i}
-                className={
-                  i === 2
-                    ? "order-first rounded-lg bg-[#E7EDF4] px-3 py-2 text-[15px] font-semibold text-[#0B1F3A] md:order-none md:rounded-none md:bg-[#F2F5F9] md:px-6 md:py-5"
-                    : "text-[14px] text-[#5F6B7A] md:px-6 md:py-5"
-                }
-              >
-                <span className="text-[#7D8794] md:hidden">{i === 2 ? "" : `${t.cols[i]}: `}</span>
-                {v}
-              </p>
+
+      <div className="inst-card relative overflow-hidden rounded-2xl bg-white p-6 sm:p-8" role="tabpanel">
+        <div key={active} className="inst-fade">
+          <p className="text-[13px] font-semibold text-[#3A6EA5] tabular">
+            {String(active + 1).padStart(2, "0")} · {step.when}
+          </p>
+          <h3 className="mt-2 text-[26px] font-medium tracking-tight text-[#0B1F3A] sm:text-[30px]">{step.title}</h3>
+          <p className="mt-3 max-w-[480px] text-[15px] leading-relaxed text-[#5F6B7A]">{step.body}</p>
+          <p className="mt-6 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2C5784]">
+            <OwnexMark size={14} ink={NAVY} slice={ACCENT} />
+            {t.ownexLabel}
+          </p>
+          <ul className="mt-3 grid gap-3">
+            {step.ownex.map((d) => (
+              <li key={d} className="flex items-center gap-3 text-[15px] text-[#0B1F3A]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7EDF4] text-[#2C5784]">
+                  <Check aria-hidden="true" size={14} strokeWidth={2.5} />
+                </span>
+                {d}
+              </li>
             ))}
-          </li>
-        ))}
-      </ul>
-    </Reveal>
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="text-[12px] text-[#7D8794]">{t.partiesLabel}:</span>
+            {step.parties.map((p) => (
+              <span key={p} className="rounded-full bg-[#F2F4F7] px-3 py-1 text-[12px] font-medium text-[#0B1F3A]">
+                {p}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 border-t border-[#E9EDF2] pt-5" aria-hidden="true">
+          <p className="mb-3 text-[11px] uppercase tracking-[0.12em] text-[#7D8794]">{t.weeksLabel}</p>
+          <div className="grid grid-cols-12 gap-1">
+            {Array.from({ length: 12 }, (_, w) => {
+              const n = w + 1;
+              const inStep = n >= step.range[0] && n <= step.range[1];
+              const done = n < step.range[0];
+              return (
+                <span key={n} className="flex flex-col items-center gap-[6px]">
+                  <span className="h-2 w-full rounded-full transition-colors duration-500" style={{ background: inStep ? ACCENT : done ? "#9BB8D8" : "#E9EDF2" }} />
+                  <span className={`text-[10px] tabular ${inStep ? "font-semibold text-[#0B1F3A]" : "text-[#9AA3AF]"}`}>{n}</span>
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -550,11 +751,12 @@ export function InstitutionalHeaderBar() {
 
 export function InstitutionalPage() {
   const t = useCopy(COPY);
+  const en = t === COPY.en;
   return (
     <div className="inst">
       <FloatingContact label={t.header.contact} />
 
-      {/* Portada */}
+      {/* 1. Portada */}
       <section id="hero" className="inst-hero relative overflow-hidden pb-16 pt-12 sm:pb-20 sm:pt-20">
         <div className="shell">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
@@ -578,7 +780,7 @@ export function InstitutionalPage() {
                   {t.hero.primary}
                   <ArrowRight aria-hidden="true" size={16} />
                 </a>
-                <a href="#inst-how" className="inst-btn inst-btn-outline h-12 px-6 text-[15px]">
+                <a href="#inst-legal" className="inst-btn inst-btn-outline h-12 px-6 text-[15px]">
                   {t.hero.secondary}
                 </a>
               </Reveal>
@@ -598,129 +800,70 @@ export function InstitutionalPage() {
         </div>
       </section>
 
-      {/* Para quien */}
+      {/* 2. Marco regulatorio */}
+      <LegalSection t={t.legal} />
+
+      {/* 3. Sectores, con un ejemplo detallado */}
       <section className="py-16 sm:py-20">
         <div className="shell">
-          <Heading eyebrow={t.who.eyebrow} title={t.who.title} muted={t.who.titleMuted} />
+          <Heading eyebrow={t.sectors.eyebrow} title={t.sectors.title} muted={t.sectors.titleMuted} />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.who.items.map((it, i) => {
-              const Icon = it.icon;
-              return (
-                <Reveal as="li" key={it.title} delay={i * 60} className="inst-card rounded-2xl bg-white p-5 sm:p-6">
-                  <div className="flex gap-4 sm:block">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E7EDF4] text-[#2C5784]">
-                      <Icon aria-hidden="true" size={20} strokeWidth={1.75} />
-                    </span>
-                    <div>
-                      <h3 className="text-[17px] font-semibold text-[#0B1F3A] sm:mt-5">{it.title}</h3>
-                      <p className="mt-1 text-[14px] leading-relaxed text-[#5F6B7A] sm:mt-2">{it.body}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* Comparativa frente al banco y al fondo */}
-      <section className="bg-[#F2F4F7] py-16 sm:py-20">
-        <div className="shell">
-          <Heading eyebrow={t.compare.eyebrow} title={t.compare.title} muted={t.compare.titleMuted} />
-          <Compare t={t.compare} />
-          <Reveal as="p" className="mt-5 text-[14px] text-[#5F6B7A]">
-            {t.compare.note}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Proyectos tipo */}
-      <section className="inst-navy py-16 sm:py-20">
-        <div className="shell">
-          <Heading eyebrow={t.projects.eyebrow} title={t.projects.title} muted={t.projects.titleMuted} dark />
-          <ul className="grid gap-4 md:grid-cols-3">
-            {t.projects.items.map((p, i) => (
-              <ProjectCard key={p.name} p={p} t={t.projects} delay={i * 80} />
-            ))}
-          </ul>
-          <p className="mt-5 text-[13px] text-white/45">{t.projects.note}</p>
-        </div>
-      </section>
-
-      {/* Como funciona */}
-      <section id="inst-how" className="py-16 sm:py-20">
-        <div className="shell">
-          <Heading eyebrow={t.how.eyebrow} title={t.how.title} muted={t.how.titleMuted} />
-          <ol className="grid gap-4 md:grid-cols-4">
-            {t.how.steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 70} className="inst-card relative rounded-2xl bg-white p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1F3A] text-[14px] font-semibold text-white tabular">{i + 1}</span>
-                  <span className="text-[12px] font-medium text-[#2C5784]">{s.when}</span>
+            {t.sectors.items.map((it, i) => (
+              <Reveal as="li" key={it.title} delay={i * 60} className="inst-card flex flex-col overflow-hidden rounded-2xl bg-white">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#26364D]">
+                  <Photo src={it.photo} />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/70 via-transparent to-transparent" />
+                  <h3 className="absolute bottom-4 left-4 right-4 text-[18px] font-semibold leading-tight text-white">{it.title}</h3>
                 </div>
-                <h3 className="mt-5 text-[17px] font-semibold text-[#0B1F3A]">{s.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#5F6B7A]">{s.body}</p>
+                <p className="p-5 text-[14px] leading-relaxed text-[#5F6B7A]">{it.body}</p>
               </Reveal>
             ))}
-          </ol>
-          <Reveal className="mt-4 flex items-start gap-3 rounded-2xl bg-[#E7EDF4] px-5 py-4 text-[14px] leading-relaxed text-[#0B1F3A]">
-            <OwnexMark size={18} ink={NAVY} slice={ACCENT} className="mt-[2px] shrink-0" />
-            <span>{t.how.note}</span>
-          </Reveal>
+          </ul>
+          <ExampleIssuance t={t.example} en={en} />
         </div>
       </section>
 
-      {/* Garantias: circuito regulado, normas y despacho */}
-      <section className="bg-[#F2F4F7] py-16 sm:py-20">
+      {/* 4. Proceso */}
+      <section id="inst-how" className="bg-[#F2F4F7] py-16 sm:py-20">
         <div className="shell">
-          <Heading eyebrow={t.legal.eyebrow} title={t.legal.title} muted={t.legal.titleMuted} />
-          <Reveal className="inst-card rounded-3xl bg-white p-5 sm:p-8">
-            <ol className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
-              {t.legal.flow.map((f, i) => {
-                const Icon = f.icon;
-                return (
-                  <li key={f.title} className="relative flex flex-col items-center px-2 text-center">
-                    {i > 0 && <span aria-hidden="true" className="inst-flow-line absolute left-0 top-7 hidden h-[2px] w-1/2 md:block" />}
-                    {i < t.legal.flow.length - 1 && <span aria-hidden="true" className="inst-flow-line absolute right-0 top-7 hidden h-[2px] w-1/2 md:block" />}
-                    <span className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl ${i === 0 ? "bg-[#0B1F3A] text-white" : "bg-[#E7EDF4] text-[#2C5784]"}`}>
-                      <Icon aria-hidden="true" size={22} strokeWidth={1.75} />
-                    </span>
-                    <p className="mt-3 text-[15px] font-semibold text-[#0B1F3A]">{f.title}</p>
-                    <p className="text-[13px] text-[#7D8794]">{f.body}</p>
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="mt-6 flex items-center justify-center gap-3 rounded-xl bg-[#F2F4F7] px-4 py-3 text-[14px] text-[#0B1F3A]">
-              <OwnexMark size={18} ink={NAVY} slice={ACCENT} />
-              <span className="font-medium">{t.legal.coord}</span>
-            </div>
-          </Reveal>
-
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.legal.items.map((it, i) => {
-              const Icon = it.icon;
-              return (
-                <Reveal as="li" key={it.ref} delay={i * 60} className="inst-card rounded-2xl bg-white p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-white">
-                    <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
-                  </span>
-                  <p className="mt-4 inline-flex rounded-full bg-[#E7EDF4] px-3 py-1 text-[12px] font-semibold text-[#2C5784]">{it.ref}</p>
-                  <p className="mt-3 text-[14px] leading-relaxed text-[#475263]">{it.body}</p>
-                </Reveal>
-              );
-            })}
-          </ul>
-
-          <Reveal className="mt-4 flex flex-col items-center gap-4 rounded-2xl bg-white px-6 py-5 sm:flex-row sm:justify-between">
-            <div className="text-center sm:text-left">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#2C5784]">{t.legal.partnerLabel}</p>
-              <p className="mt-1 text-[14px] text-[#475263]">{t.legal.partnerNote}</p>
-            </div>
-            <img src="/partners/ramon-y-cajal.png" alt={t.legal.partnerAlt} width={720} height={600} loading="lazy" className="h-16 w-auto opacity-90 mix-blend-multiply" />
+          <Heading eyebrow={t.how.eyebrow} title={t.how.title} muted={t.how.titleMuted} />
+          <Reveal>
+            <HowSteps t={t.how} />
           </Reveal>
         </div>
       </section>
     </div>
+  );
+}
+
+/* 7. Volver a Ownex: para marcas con comunidad. */
+const BACK = {
+  es: { title: "¿Tu marca tiene una comunidad de clientes?", body: "Ownex ayuda a las marcas a financiarse con sus propios clientes.", button: "Conocer Ownex" },
+  en: { title: "Does your brand have a customer community?", body: "Ownex helps brands raise funds from their own customers.", button: "Discover Ownex" },
+};
+
+export function InstitutionalBackToOwnex() {
+  const t = useCopy(BACK);
+  const home = useCopy(HOME);
+  return (
+    <section className="border-t border-[#E2E7EE] bg-white py-12 sm:py-14">
+      <div className="shell flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div className="flex items-start gap-4">
+          <OwnexMark size={36} ink="#0E0F0C" slice="#10B981" className="mt-1 shrink-0" />
+          <div>
+            <p className="text-[20px] font-medium tracking-tight text-[#0E0F0C] sm:text-[22px]">{t.title}</p>
+            <p className="mt-1 text-[15px] text-[#5F6B7A]">{t.body}</p>
+          </div>
+        </div>
+        <a
+          href={home}
+          onClick={() => track("cta_click", { location: "institutional_back", label: t.button })}
+          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#0E0F0C] px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#10B981]"
+        >
+          <ArrowLeft aria-hidden="true" size={16} />
+          {t.button}
+        </a>
+      </div>
+    </section>
   );
 }
