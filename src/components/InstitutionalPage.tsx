@@ -126,11 +126,12 @@ const COPY = {
         { icon: Users, title: "Inversores", body: "Suscriben y cobran" },
       ],
       coord: "Ownex coordina a todas las partes",
+      lawsLabel: "Normativa aplicable:",
       laws: [
-        "Ley 6/2023, de los Mercados de Valores y de los Servicios de Inversión",
-        "Reglamento (UE) 2017/1129, sobre el folleto",
-        "Ley 10/2010, de prevención del blanqueo de capitales",
-        "Reglamento (UE) 2016/679, de protección de datos",
+        "Ley 6/2023",
+        "Reglamento (UE) 2017/1129",
+        "Ley 10/2010",
+        "Reglamento (UE) 2016/679",
       ],
       custody: "Ownex no custodia fondos ni guarda la titularidad de los valores.",
       partnerAlt: "Ramón y Cajal Abogados",
@@ -276,11 +277,12 @@ const COPY = {
         { icon: Users, title: "Investors", body: "Subscribe and get paid" },
       ],
       coord: "Ownex coordinates every party",
+      lawsLabel: "Applicable law:",
       laws: [
-        "Law 6/2023, on Securities Markets and Investment Services",
-        "Regulation (EU) 2017/1129, on the prospectus",
-        "Law 10/2010, on the prevention of money laundering",
-        "Regulation (EU) 2016/679, on data protection",
+        "Law 6/2023",
+        "Regulation (EU) 2017/1129",
+        "Law 10/2010",
+        "Regulation (EU) 2016/679",
       ],
       custody: "Ownex does not hold funds or record ownership of the securities.",
       partnerAlt: "Ramón y Cajal Abogados",
@@ -532,19 +534,14 @@ function LegalSection({ t }: { t: Copy["legal"] }) {
           </div>
         </Reveal>
 
-        <Reveal className="mt-4 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {t.laws.map((l) => (
-              <li key={l} className="flex items-start gap-3 rounded-xl bg-white px-4 py-3 text-[14px] leading-snug text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE]">
-                <Check aria-hidden="true" size={16} strokeWidth={2.5} className="mt-[2px] shrink-0 text-[#3A6EA5]" />
-                {l}
-              </li>
-            ))}
-          </ul>
-          <div className="inst-navy flex items-center gap-4 rounded-2xl px-6 py-5 text-white">
-            <ShieldCheck aria-hidden="true" size={28} strokeWidth={1.75} className="shrink-0 text-[#9BB8D8]" />
-            <p className="text-[16px] font-medium leading-snug">{t.custody}</p>
-          </div>
+        <Reveal className="mt-4 flex flex-col gap-2 px-1 text-[12px] leading-relaxed text-[#7D8794] md:flex-row md:items-center md:justify-between md:gap-6">
+          <p>
+            <span className="font-medium text-[#5F6B7A]">{t.lawsLabel}</span> {t.laws.join(" · ")}
+          </p>
+          <p className="flex shrink-0 items-center gap-2 font-medium text-[#2C5784]">
+            <ShieldCheck aria-hidden="true" size={14} strokeWidth={2} />
+            {t.custody}
+          </p>
         </Reveal>
       </div>
     </section>

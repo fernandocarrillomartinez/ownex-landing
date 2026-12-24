@@ -32,10 +32,10 @@ const COPY = {
 };
 
 /* Ownex Institutional (24/12/2026): misma nota, con la frase de financiacion de proyectos.
-   PENDIENTE: que Jaime apruebe esta frase. */
+   Frase dictada por Fernando el 24/12/2026. */
 const INST_QUOTE = {
-  es: "En Ownex, nuestra misión es ayudar a las empresas a financiar sus proyectos con inversores, dentro del marco regulado.",
-  en: "At Ownex, our mission is to help companies fund their projects with investors, within the regulated framework.",
+  es: "En Ownex Institutional, ayudamos a empresas a financiar sus proyectos con cientos o miles de inversores dentro de un marco regulado.",
+  en: "At Ownex Institutional, we help companies fund their projects with hundreds or thousands of investors within a regulated framework.",
 };
 
 export function FounderNote({ institutional = false }: { institutional?: boolean } = {}) {

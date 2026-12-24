@@ -207,6 +207,9 @@ export function FooterCTA() {
             <div className="flex items-center gap-4">
               <a href={page !== "home" ? home : "#hero"} className="inline-flex min-h-touch items-center" aria-label={t.home}>
                 <OwnexLogo height={22} ink="#F4F5F1" slice={page === "institutional" ? "#9BB8D8" : "#10B981"} />
+                {page === "institutional" && (
+                  <span className="ml-[10px] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9BB8D8]">Institutional</span>
+                )}
               </a>
 
               {/*

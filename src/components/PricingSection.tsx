@@ -128,6 +128,8 @@ const INST_COPY = {
     afterSub: "Mensual, para gestionar a tus inversores hasta el vencimiento.",
     plus: { pitch: "Información periódica y gestión del vehículo.", features: ["Reporting periódico a inversores", "Gestión de la SPV (en su caso)"] },
     elite: { pitch: "Todo Ownex, también lo que viene.", features: ["Múltiples emisiones simultáneas|star", "Mercado secundario|soon"] },
+    addon: "Campaña de lanzamiento a medida::Te ayudamos a diseñar la estrategia, los materiales y la página de la emisión para que tu empresa capte por sí misma la inversión de sus inversores.|addon",
+    addonLegal: "Los servicios marcados como «Pronto» aún no están disponibles. La campaña de lanzamiento se contrata aparte.",
   },
   en: {
     titleMuted: "A subscription to manage your investors afterwards.",
@@ -136,6 +138,8 @@ const INST_COPY = {
     afterSub: "Monthly, to manage your investors until maturity.",
     plus: { pitch: "Periodic reporting and vehicle management.", features: ["Periodic investor reporting", "SPV management (where applicable)"] },
     elite: { pitch: "All of Ownex, including what comes next.", features: ["Multiple simultaneous issuances|star", "Secondary market|soon"] },
+    addon: "Tailored launch campaign::We help you design the strategy, materials and issuance page so your company raises the investment from investors itself.|addon",
+    addonLegal: "Services marked \u201cSoon\u201d are not yet available. The launch campaign is contracted separately.",
   },
 };
 const INST_HIDDEN_ROWS = ["partners", "loyalty", "clv", "listing"];
@@ -444,6 +448,8 @@ export function PricingSection({
         lede: ic.lede,
         taglines: ic.taglines,
         afterSub: ic.afterSub,
+        includedList: base.includedList.map((item) => (item.endsWith("|addon") ? ic.addon : item)),
+        legal: [base.legal[0], ic.addonLegal],
         plans: {
           ...base.plans,
           plus: { ...base.plans.plus, ...ic.plus },
@@ -732,7 +738,7 @@ export function PricingSection({
                 return (
                   <li
                     key={item}
-                    className={cn("flex items-start gap-3 text-body text-foreground", addon && "sm:col-span-2 sm:items-center")}
+                    className={cn("flex items-start gap-3 text-body text-foreground", addon && "sm:col-span-2", addon && !item.includes("::") && "sm:items-center")}
                   >
                     <span
                       className={cn(
@@ -742,10 +748,21 @@ export function PricingSection({
                     >
                       {addon ? <Plus aria-hidden="true" size={12} strokeWidth={3} /> : <Check aria-hidden="true" size={12} strokeWidth={3} />}
                     </span>
-                    <span className={cn(addon && "flex flex-wrap items-center gap-2 sm:flex-nowrap sm:whitespace-nowrap")}>
-                      {item}
-                      {addon && <AddonTag label={t.addon} />}
-                    </span>
+                    {addon && item.includes("::") ? (
+                      /* Add-on con explicacion (Institutional): titulo y etiqueta, y debajo el detalle. */
+                      <span className="flex flex-col gap-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          {item.split("::")[0]}
+                          <AddonTag label={t.addon} />
+                        </span>
+                        <span className="text-caption text-text-secondary">{item.split("::")[1]}</span>
+                      </span>
+                    ) : (
+                      <span className={cn(addon && "flex flex-wrap items-center gap-2 sm:flex-nowrap sm:whitespace-nowrap")}>
+                        {item}
+                        {addon && <AddonTag label={t.addon} />}
+                      </span>
+                    )}
                   </li>
                 );
               })}
