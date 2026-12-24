@@ -119,6 +119,27 @@ const INVESTORS = [
 const TIER_NAME_PLAIN: Record<TierId, string> = { S: "Start", M: "Move", L: "Launch", XL: "Explore" };
 
 
+/* Ownex Institutional (24/12/2026): mismos planes, sin lenguaje de comunidad. */
+const INST_COPY = {
+  es: {
+    titleMuted: "Una suscripción para gestionar a los inversores después.",
+    lede: "Sin porcentajes sobre el importe suscrito.",
+    taglines: ["Tu primera emisión", "Para crecer", "Grandes proyectos", "Grandes proyectos"],
+    afterSub: "Mensual, para gestionar a tus inversores hasta el vencimiento.",
+    plus: { pitch: "Información periódica y gestión del vehículo.", features: ["Reporting periódico a inversores", "Gestión de la SPV (en su caso)"] },
+    elite: { pitch: "Todo Ownex, también lo que viene.", features: ["Múltiples emisiones simultáneas|star", "Mercado secundario|soon"] },
+  },
+  en: {
+    titleMuted: "A subscription to manage your investors afterwards.",
+    lede: "No percentage of the amount subscribed.",
+    taglines: ["Your first issuance", "To grow", "Large projects", "Large projects"],
+    afterSub: "Monthly, to manage your investors until maturity.",
+    plus: { pitch: "Periodic reporting and vehicle management.", features: ["Periodic investor reporting", "SPV management (where applicable)"] },
+    elite: { pitch: "All of Ownex, including what comes next.", features: ["Multiple simultaneous issuances|star", "Secondary market|soon"] },
+  },
+};
+const INST_HIDDEN_ROWS = ["partners", "loyalty", "clv", "listing"];
+
 const STANDALONE = {
   es: {
     eyebrow: "Calculadora de costes de emisión",
@@ -414,7 +435,23 @@ export function PricingSection({
   const looks = institutional ? INST_LOOK : TIER_LOOK;
   const heights = institutional ? TIER_HEIGHT.slice(1) : TIER_HEIGHT;
   const bars = institutional ? INST_BAR : TIER_BAR;
-  const t = useCopy(COPY);
+  const base = useCopy(COPY);
+  const ic = useCopy(INST_COPY);
+  const t = institutional
+    ? {
+        ...base,
+        titleMuted: ic.titleMuted,
+        lede: ic.lede,
+        taglines: ic.taglines,
+        afterSub: ic.afterSub,
+        plans: {
+          ...base.plans,
+          plus: { ...base.plans.plus, ...ic.plus },
+          elite: { ...base.plans.elite, ...ic.elite },
+        },
+      }
+    : base;
+  const matrix = institutional ? MATRIX.filter((r) => !INST_HIDDEN_ROWS.includes(r.key)) : MATRIX;
   const sa = useCopy(STANDALONE);
   const f = FORMATS[useLocale()];
   const [amountIdx, setAmountIdx] = useState(institutional ? 3 : 6);
@@ -853,7 +890,7 @@ export function PricingSection({
                   </tr>
                 </thead>
                 <tbody>
-                  {MATRIX.map((row) => (
+                  {matrix.map((row) => (
                     <tr key={row.key} className="border-t border-border">
                       <th scope="row" className="px-5 py-3 text-body font-normal text-text-secondary">
                         {(() => {
