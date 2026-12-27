@@ -126,8 +126,21 @@ const INST_COPY = {
     lede: "Sin porcentajes sobre el importe suscrito.",
     taglines: ["Tu primera emisión", "Para crecer", "Grandes proyectos", "Grandes proyectos"],
     afterSub: "Mensual, para gestionar a tus inversores hasta el vencimiento.",
-    plus: { pitch: "Información periódica y gestión del vehículo.", features: ["Reporting periódico a inversores", "Gestión de la SPV (en su caso)"] },
+    plus: {
+      pitch: "Tus inversores, informados y cuidados.",
+      features: [
+        "1 pieza de fidelización al mes, para mantener a los inversores al tanto de todo",
+        "1 pieza de información financiera al trimestre (reporting periódico a inversores)",
+        "Portal del inversor personalizado, con opción de conceder privilegios o beneficios a los inversores",
+        "Gestión de la SPV (en su caso)",
+      ],
+    },
     elite: { pitch: "Todo Ownex, también lo que viene.", features: ["Múltiples emisiones simultáneas|star", "Mercado secundario|soon"] },
+    matrix: {
+      partners: "Portal del inversor personalizado, con privilegios o beneficios",
+      loyalty: "1 pieza de fidelización al mes",
+      reporting: "1 pieza de información financiera al trimestre",
+    },
     addon: "Campaña de lanzamiento a medida::Te ayudamos a diseñar la estrategia, los materiales y la página de la emisión para que tu empresa capte por sí misma la inversión de sus inversores.|addon",
   },
   en: {
@@ -135,12 +148,25 @@ const INST_COPY = {
     lede: "No percentage of the amount subscribed.",
     taglines: ["Your first issuance", "To grow", "Large projects", "Large projects"],
     afterSub: "Monthly, to manage your investors until maturity.",
-    plus: { pitch: "Periodic reporting and vehicle management.", features: ["Periodic investor reporting", "SPV management (where applicable)"] },
+    plus: {
+      pitch: "Your investors, informed and looked after.",
+      features: [
+        "1 loyalty piece a month, to keep investors up to date",
+        "1 financial reporting piece a quarter (periodic investor reporting)",
+        "Customised investor portal, with the option to grant privileges or benefits to investors",
+        "SPV management (where applicable)",
+      ],
+    },
     elite: { pitch: "All of Ownex, including what comes next.", features: ["Multiple simultaneous issuances|star", "Secondary market|soon"] },
+    matrix: {
+      partners: "Customised investor portal, with privileges or benefits",
+      loyalty: "1 loyalty piece a month",
+      reporting: "1 financial reporting piece a quarter",
+    },
     addon: "Tailored launch campaign::We help you design the strategy, materials and issuance page so your company raises the investment from investors itself.|addon",
   },
 };
-const INST_HIDDEN_ROWS = ["partners", "loyalty", "clv", "listing"];
+const INST_HIDDEN_ROWS = ["clv", "listing"];
 
 const STANDALONE = {
   es: {
@@ -446,6 +472,7 @@ export function PricingSection({
         lede: ic.lede,
         taglines: ic.taglines,
         afterSub: ic.afterSub,
+        matrix: { ...base.matrix, ...ic.matrix },
         includedList: base.includedList.map((item) => (item.endsWith("|addon") ? ic.addon : item)),
         legal: [base.legal[0]],
         plans: {
