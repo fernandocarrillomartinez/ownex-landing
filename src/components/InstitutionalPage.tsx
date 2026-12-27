@@ -488,9 +488,11 @@ function InstitutionalHeader({ t }: { t: Copy["header"] }) {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E2E7EE] bg-[#F8FAFC]/90 backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        <a href={home} aria-label={t.home} className="inline-flex min-h-touch items-center gap-[10px] text-[#0B1F3A]">
-          <OwnexLogo height={22} ink={NAVY} slice={ACCENT} />
-          <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2C5784] sm:inline">Institutional</span>
+        {/* En movil "Institutional" va bajo el logo para que quepa junto al idioma y el boton. */}
+        <a href={home} aria-label={t.home} className="inline-flex min-h-touch shrink-0 flex-col items-start justify-center gap-[3px] text-[#0B1F3A] sm:flex-row sm:items-center sm:gap-[10px]">
+          <OwnexLogo height={20} ink={NAVY} slice={ACCENT} className="sm:hidden" />
+          <OwnexLogo height={22} ink={NAVY} slice={ACCENT} className="hidden sm:block" />
+          <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.26em] text-[#2C5784] sm:text-[11px] sm:tracking-[0.18em]">Institutional</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
           <a href={home} className="hidden min-h-touch items-center gap-2 px-2 text-caption text-[#5F6B7A] hover:text-[#0B1F3A] md:inline-flex">
@@ -913,11 +915,7 @@ export function InstitutionalPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             {/* En movil: titulo, boton y, enseguida, la emision de ejemplo; despues el texto y las cifras. */}
             <div className="flex flex-col">
-              <Reveal as="p" className="order-1 inline-flex self-start items-center gap-2 rounded-full bg-white px-3 py-[6px] text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE]">
-                <OwnexMark size={16} ink={NAVY} slice={ACCENT} />
-                {t.hero.eyebrow}
-              </Reveal>
-              <Reveal as="h1" delay={60} className="order-2 mt-5 text-[34px] font-medium sm:mt-6 leading-[1.04] tracking-tight text-[#0B1F3A] sm:text-[60px]">
+              <Reveal as="h1" delay={60} className="order-2 text-[34px] font-medium leading-[1.04] tracking-tight text-[#0B1F3A] sm:text-[60px]">
                 {t.hero.title} <span className="inst-accent-text">{t.hero.titleAccent}</span>
               </Reveal>
               <Reveal as="p" delay={120} className="order-6 mt-8 max-w-[560px] text-[16px] lg:order-3 lg:mt-6 lg:text-[18px] leading-relaxed text-[#475263] sm:text-[18px]">
