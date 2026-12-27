@@ -177,8 +177,8 @@ const COPY = {
     },
     how: {
       eyebrow: "Proceso",
-      title: "Un solo interlocutor,",
-      titleMuted: "de la primera reunión al último pago.",
+      title: "Ownex te acompaña",
+      titleMuted: "desde la primera reunión al último pago.",
       weeksLabel: "Semanas",
       ownexLabel: "Lo que hace Ownex",
       partiesLabel: "Intervienen",
@@ -188,6 +188,7 @@ const COPY = {
           when: "Semanas 1 y 2",
           range: [1, 2],
           body: "Estudiamos el activo, sus flujos de caja y el importe, y te proponemos el instrumento.",
+          highlight: "",
           ownex: ["Revisión del activo y de la sociedad", "Propuesta de instrumento, plazo y calendario", "Estimación de costes de la emisión"],
           parties: ["Ownex"],
         },
@@ -196,6 +197,7 @@ const COPY = {
           when: "Semanas 3 a 6",
           range: [3, 6],
           body: "Coordinamos a todas las partes para preparar la emisión.",
+          highlight: "",
           ownex: ["Constitución de la sociedad vehículo, si procede", "Documentación de la emisión con el despacho", "Alta en la ESI y en la ERIR"],
           parties: ["Ramón y Cajal", "ESI", "ERIR", "Notaría"],
         },
@@ -203,16 +205,18 @@ const COPY = {
           title: "Emisión",
           when: "Semanas 7 a 12",
           range: [7, 12],
-          body: "Tu empresa presenta la emisión en su nombre. La ESI verifica y admite a cada inversor.",
-          ownex: ["Acompañamiento durante todo el periodo de suscripción", "Diseño contigo de los materiales, revisados por la ESI", "Plataforma de suscripción y registro en tiempo real"],
+          body: "Tu empresa presenta la emisión en su nombre y capta la inversión de sus inversores. La ESI verifica y admite a cada uno.",
+          highlight: "Preparamos contigo un plan de lanzamiento completo para que tu empresa capte la inversión: estrategia, calendario, mensajes y materiales.",
+          ownex: ["Plan de lanzamiento a medida, de la preventa al cierre", "Página de la emisión y materiales, revisados por la ESI", "Acompañamiento durante todo el periodo de suscripción", "Seguimiento de las suscripciones en tiempo real"],
           parties: ["ESI", "ERIR"],
         },
         {
           title: "Gestión",
           when: "Hasta el vencimiento",
           range: [13, 13],
-          body: "Pagos, información y registro durante toda la vida de la emisión.",
-          ownex: ["Cálculo de cada pago de intereses y capital", "Informes periódicos a los inversores", "Registro de transmisiones"],
+          body: "Tu empresa gestiona a sus inversores desde la plataforma de Ownex durante toda la vida de la emisión.",
+          highlight: "Un canal propio con tus inversores: tú decides qué comunicar y Ownex pone la plataforma.",
+          ownex: ["Portal del emisor: titulares, documentación y comunicaciones", "Portal del inversor: posición, documentos y avisos de cada pago", "Canal directo para comunicarte con tus inversores"],
           parties: ["ERIR", "Entidad de pago"],
         },
       ],
@@ -226,7 +230,7 @@ const COPY = {
         },
         {
           q: "¿Hace falta folleto?",
-          a: "Depende del importe y de a quién se dirige la oferta. Las ofertas al público de hasta 8\u00a0M€ en doce meses pueden acogerse a la exención de folleto del Reglamento (UE) 2017/1129; también hay exenciones por número o tipo de inversores. Por encima, la emisión requiere un folleto aprobado por la CNMV. El despacho analiza cada caso antes de estructurar.",
+          a: "No, para emisiones de hasta 12\u00a0M€. Desde el 5 de junio de 2026, las ofertas al público de menos de 12\u00a0M€ en doce meses están exentas de folleto, conforme al Reglamento (UE) 2017/1129, modificado por el Reglamento (UE) 2024/2809. Por encima de ese importe, la emisión requiere un folleto aprobado por la CNMV. El despacho revisa cada caso antes de estructurar.",
         },
         {
           q: "¿Qué pasa si no se suscribe todo el importe?",
@@ -242,7 +246,7 @@ const COPY = {
         },
         {
           q: "¿Se pueden transmitir los valores?",
-          a: "Sí. Son valores negociables y cada transmisión se anota en el registro de la ERIR, en las condiciones que fije la emisión. Hoy no existe un mercado secundario organizado para estos valores, por lo que la liquidez es limitada: el inversor debe contar con mantener la inversión hasta su vencimiento.",
+          a: "Sí. Son valores negociables y cada transmisión se anota en el registro de la ERIR, en las condiciones que fije la emisión. Todavía no existe un mercado secundario para estos valores, por lo que hoy la liquidez es limitada. Ownex está preparando un mercado secundario, a través de entidades autorizadas, en el que los inversores podrán comprar y vender sus valores.",
         },
       ],
       note: "Información general. No constituye asesoramiento jurídico, fiscal ni de inversión.",
@@ -360,7 +364,7 @@ const COPY = {
     },
     how: {
       eyebrow: "Process",
-      title: "A single point of contact,",
+      title: "Ownex supports you",
       titleMuted: "from the first meeting to the last payment.",
       weeksLabel: "Weeks",
       ownexLabel: "What Ownex does",
@@ -371,6 +375,7 @@ const COPY = {
           when: "Weeks 1 and 2",
           range: [1, 2],
           body: "We review the asset, its cash flows and the amount, and propose the instrument.",
+          highlight: "",
           ownex: ["Review of the asset and the company", "Proposed instrument, term and schedule", "Estimate of issuance costs"],
           parties: ["Ownex"],
         },
@@ -379,6 +384,7 @@ const COPY = {
           when: "Weeks 3 to 6",
           range: [3, 6],
           body: "We coordinate every party to prepare the issuance.",
+          highlight: "",
           ownex: ["Special purpose vehicle, where applicable", "Issuance documents with the law firm", "Onboarding with the ESI and the ERIR"],
           parties: ["Ramón y Cajal", "ESI", "ERIR", "Notary"],
         },
@@ -386,16 +392,18 @@ const COPY = {
           title: "Issuance",
           when: "Weeks 7 to 12",
           range: [7, 12],
-          body: "Your company presents the issuance in its own name. The ESI verifies and admits each investor.",
-          ownex: ["Support throughout the subscription period", "Materials designed with you and reviewed by the ESI", "Subscription platform and real-time register"],
+          body: "Your company presents the issuance in its own name and raises the investment from its investors. The ESI verifies and admits each one.",
+          highlight: "We prepare a complete launch plan with you so your company can raise the investment: strategy, timeline, messaging and materials.",
+          ownex: ["Tailored launch plan, from pre-launch to close", "Issuance page and materials, reviewed by the ESI", "Support throughout the subscription period", "Real-time tracking of subscriptions"],
           parties: ["ESI", "ERIR"],
         },
         {
           title: "Management",
           when: "Until maturity",
           range: [13, 13],
-          body: "Payments, reporting and registry for the whole life of the issuance.",
-          ownex: ["Calculation of each interest and principal payment", "Periodic investor reports", "Registry of transfers"],
+          body: "Your company manages its investors from the Ownex platform for the whole life of the issuance.",
+          highlight: "Your own channel with your investors: you decide what to say and Ownex provides the platform.",
+          ownex: ["Issuer portal: holders, documents and communications", "Investor portal: holdings, documents and notice of each payment", "A direct channel to communicate with your investors"],
           parties: ["ERIR", "Payment institution"],
         },
       ],
@@ -409,7 +417,7 @@ const COPY = {
         },
         {
           q: "Is a prospectus required?",
-          a: "It depends on the amount and on who the offer is addressed to. Public offers of up to €8M over twelve months can use the prospectus exemption in Regulation (EU) 2017/1129; there are also exemptions based on the number or type of investors. Above that, the issuance requires a prospectus approved by the CNMV. The law firm reviews each case before structuring.",
+          a: "No, for issuances of up to €12M. Since 5 June 2026, public offers of less than €12M over twelve months are exempt from the prospectus requirement under Regulation (EU) 2017/1129, as amended by Regulation (EU) 2024/2809. Above that amount, the issuance requires a prospectus approved by the CNMV. The law firm reviews each case before structuring.",
         },
         {
           q: "What happens if the full amount is not subscribed?",
@@ -425,7 +433,7 @@ const COPY = {
         },
         {
           q: "Can the securities be transferred?",
-          a: "Yes. They are transferable securities and each transfer is recorded in the ERIR register, under the terms of the issuance. There is currently no organised secondary market for these securities, so liquidity is limited: investors should expect to hold the investment until maturity.",
+          a: "Yes. They are transferable securities and each transfer is recorded in the ERIR register, under the terms of the issuance. There is not yet a secondary market for these securities, so liquidity is limited for now. Ownex is preparing a secondary market, through authorised entities, where investors will be able to buy and sell their securities.",
         },
       ],
       note: "General information. It does not constitute legal, tax or investment advice.",
@@ -773,6 +781,9 @@ function HowSteps({ t }: { t: Copy["how"] }) {
               </p>
               <h3 className="mt-2 text-[24px] font-medium tracking-tight text-[#0B1F3A] sm:text-[30px]">{step.title}</h3>
               <p className="mt-3 max-w-[480px] text-[15px] leading-relaxed text-[#5F6B7A]">{step.body}</p>
+              {step.highlight && (
+                <p className="mt-4 rounded-xl bg-[#0B1F3A] px-4 py-3 text-[14px] font-medium leading-relaxed text-white sm:text-[15px]">{step.highlight}</p>
+              )}
               <p className="mt-5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2C5784] sm:mt-6">
                 <OwnexMark size={14} ink={NAVY} slice={ACCENT} />
                 {t.ownexLabel}
@@ -796,7 +807,7 @@ function HowSteps({ t }: { t: Copy["how"] }) {
                 ))}
               </div>
             </div>
-            <div className="mt-6 border-t border-[#E9EDF2] pt-4 sm:mt-8 sm:pt-5" aria-hidden="true">
+            <div className="mt-6 hidden border-t border-[#E9EDF2] pt-4 sm:mt-8 sm:block sm:pt-5 [@media(max-height:800px)]:hidden" aria-hidden="true">
               <p className="mb-3 text-[11px] uppercase tracking-[0.12em] text-[#7D8794]">{t.weeksLabel}</p>
               <div className="grid grid-cols-12 gap-1">
                 {Array.from({ length: 12 }, (_, w) => {
