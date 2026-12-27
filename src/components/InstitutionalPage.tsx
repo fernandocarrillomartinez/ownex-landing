@@ -40,8 +40,8 @@ import { track } from "../lib/analytics";
 const ph = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
 const PHOTO = {
   residential: ph("1731611537659-93d113df0ac0"),
-  crane: ph("1678740386174-5b267bbf258b"),
-  industry: ph("1678981224120-60761b1811db"),
+  crane: ph("1794818068635-565d5e66d24e"),
+  industry: ph("1787039467622-ddec5c24320c"),
   solar: ph("1592263904934-b00851dc93eb"),
   hotel: ph("1793455047451-a76361a76da2"),
   warehouse: ph("1684695749267-233af13276d0", 1600),
@@ -73,7 +73,7 @@ const COPY = {
       titleAccent: "para grandes proyectos.",
       lede: "Emite acciones, deuda o instrumentos híbridos conforme a la ley española (Ley 6/2023) para levantar capital de miles de inversores. Ownex aporta la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
       disclaimer: "Ownex no presta servicios financieros ni de inversión.",
-      primary: "Hablemos de tu proyecto",
+      primary: "Contactar",
       secondary: "Ver el marco regulatorio",
       stats: [
         { value: "De 1 a 12\u00a0M€", label: "Importe por emisión" },
@@ -180,6 +180,8 @@ const COPY = {
       title: "Ownex te acompaña",
       titleMuted: "desde la primera reunión al último pago.",
       weeksLabel: "Semanas",
+      stepLabel: "Paso",
+      ofLabel: "de",
       ownexLabel: "Lo que hace Ownex",
       partiesLabel: "Intervienen",
       steps: [
@@ -260,7 +262,7 @@ const COPY = {
       titleAccent: "for large projects.",
       lede: "Issue shares, debt or hybrid instruments under Spanish law (Law 6/2023) to raise capital from thousands of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance from start to finish.",
       disclaimer: "Ownex does not provide financial or investment services.",
-      primary: "Talk to us about your project",
+      primary: "Contact",
       secondary: "See the regulatory framework",
       stats: [
         { value: "€1M to €12M", label: "Amount per issuance" },
@@ -367,6 +369,8 @@ const COPY = {
       title: "Ownex supports you",
       titleMuted: "from the first meeting to the last payment.",
       weeksLabel: "Weeks",
+      stepLabel: "Step",
+      ofLabel: "of",
       ownexLabel: "What Ownex does",
       partiesLabel: "Involved",
       steps: [
@@ -744,7 +748,29 @@ function HowSteps({ t }: { t: Copy["how"] }) {
     <div ref={wrap} style={{ height: `${n * 70 + 30}vh` }}>
       <div className="sticky top-[76px] sm:top-[96px] lg:top-[max(96px,calc(50vh-290px))]">
         <div className="grid gap-3 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
-          <div className="grid grid-cols-4 gap-2 lg:grid-cols-1 lg:content-start" role="tablist" aria-label={t.eyebrow}>
+          {/* Movil: barra de cuatro tramos, sin circulos ni tarjetas. */}
+          <div className="lg:hidden">
+            <div className="flex items-baseline justify-between text-[13px]">
+              <span className="font-semibold text-[#0B1F3A]">
+                {t.stepLabel} {active + 1} {t.ofLabel} {n}
+              </span>
+              <span className="text-[#7D8794]">{step.when}</span>
+            </div>
+            <div className="mt-1 grid grid-cols-4 gap-[6px]">
+              {t.steps.map((s, i) => {
+                const fill = i < active ? 100 : i === active ? Math.min(100, Math.max(8, (progress * n - active) * 100)) : 0;
+                return (
+                  <button key={s.title} type="button" onClick={() => go(i)} aria-label={s.title} className="py-3">
+                    <span className="block h-[4px] overflow-hidden rounded-full bg-[#DCE3EC]">
+                      <span className="block h-full rounded-full bg-[#3A6EA5] transition-[width] duration-150" style={{ width: `${fill}%` }} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="hidden content-start gap-2 lg:grid" role="tablist" aria-label={t.eyebrow}>
             {t.steps.map((s, i) => {
               const on = i === active;
               const done = i < active;
@@ -755,31 +781,31 @@ function HowSteps({ t }: { t: Copy["how"] }) {
                   role="tab"
                   aria-selected={on}
                   onClick={() => go(i)}
-                  className={`flex w-full flex-col items-center gap-2 rounded-2xl px-2 py-3 text-center transition-colors duration-300 lg:flex-row lg:gap-4 lg:px-5 lg:py-4 lg:text-left ${on ? "bg-[#0B1F3A] text-white" : "bg-white text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE] hover:bg-[#F2F4F7]"}`}
+                  className={`flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left transition-colors duration-300 ${on ? "bg-[#0B1F3A] text-white" : "bg-white text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE] hover:bg-[#F2F4F7]"}`}
                 >
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular transition-colors duration-300 lg:h-9 lg:w-9 lg:text-[13px] ${on ? "bg-[#3A6EA5] text-white" : done ? "bg-[#9BB8D8] text-[#0B1F3A]" : "bg-[#E7EDF4] text-[#2C5784]"}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular transition-colors duration-300 ${on ? "bg-[#3A6EA5] text-white" : done ? "bg-[#9BB8D8] text-[#0B1F3A]" : "bg-[#E7EDF4] text-[#2C5784]"}`}
                   >
                     {done ? <Check aria-hidden="true" size={14} strokeWidth={2.5} /> : String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="lg:flex-1">
-                    <span className="block text-[12px] font-semibold leading-tight sm:text-[14px] lg:text-[16px]">{s.title}</span>
-                    <span className={`hidden text-[13px] lg:block ${on ? "text-white/65" : "text-[#7D8794]"}`}>{s.when}</span>
+                  <span className="flex-1">
+                    <span className="block text-[16px] font-semibold">{s.title}</span>
+                    <span className={`block text-[13px] ${on ? "text-white/65" : "text-[#7D8794]"}`}>{s.when}</span>
                   </span>
                 </button>
               );
             })}
-            <div className="col-span-4 hidden h-[3px] overflow-hidden rounded-full bg-[#E2E7EE] lg:col-span-1 lg:mt-2 lg:block" aria-hidden="true">
+            <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-[#E2E7EE]" aria-hidden="true">
               <span className="block h-full rounded-full bg-[#3A6EA5] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
             </div>
           </div>
 
           <div className="inst-card relative overflow-hidden rounded-2xl bg-white p-5 sm:p-8" role="tabpanel">
             <div key={active} className="inst-fade">
-              <p className="text-[13px] font-semibold text-[#3A6EA5] tabular">
+              <p className="hidden text-[13px] font-semibold text-[#3A6EA5] tabular lg:block">
                 {String(active + 1).padStart(2, "0")} · {step.when}
               </p>
-              <h3 className="mt-2 text-[24px] font-medium tracking-tight text-[#0B1F3A] sm:text-[30px]">{step.title}</h3>
+              <h3 className="text-[24px] lg:mt-2 font-medium tracking-tight text-[#0B1F3A] sm:text-[30px]">{step.title}</h3>
               <p className="mt-3 max-w-[480px] text-[15px] leading-relaxed text-[#5F6B7A]">{step.body}</p>
               {step.highlight && (
                 <p className="mt-4 rounded-xl bg-[#0B1F3A] px-4 py-3 text-[14px] font-medium leading-relaxed text-white sm:text-[15px]">{step.highlight}</p>
@@ -881,21 +907,22 @@ export function InstitutionalPage() {
       <FloatingContact label={t.header.contact} />
 
       {/* 1. Portada */}
-      <section id="hero" className="inst-hero relative overflow-hidden pb-16 pt-12 sm:pb-20 sm:pt-20">
+      <section id="hero" className="inst-hero relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-20">
         <div className="shell">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-            <div>
-              <Reveal as="p" className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-[6px] text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE]">
+            {/* En movil: titulo, boton y, enseguida, la emision de ejemplo; despues el texto y las cifras. */}
+            <div className="flex flex-col">
+              <Reveal as="p" className="order-1 inline-flex self-start items-center gap-2 rounded-full bg-white px-3 py-[6px] text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE]">
                 <OwnexMark size={16} ink={NAVY} slice={ACCENT} />
                 {t.hero.eyebrow}
               </Reveal>
-              <Reveal as="h1" delay={60} className="mt-6 text-[40px] font-medium leading-[1.04] tracking-tight text-[#0B1F3A] sm:text-[60px]">
+              <Reveal as="h1" delay={60} className="order-2 mt-5 text-[34px] font-medium sm:mt-6 leading-[1.04] tracking-tight text-[#0B1F3A] sm:text-[60px]">
                 {t.hero.title} <span className="inst-accent-text">{t.hero.titleAccent}</span>
               </Reveal>
-              <Reveal as="p" delay={120} className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-[#475263] sm:text-[18px]">
+              <Reveal as="p" delay={120} className="order-5 mt-8 max-w-[560px] text-[16px] lg:order-3 lg:mt-6 lg:text-[18px] leading-relaxed text-[#475263] sm:text-[18px]">
                 {t.hero.lede}
               </Reveal>
-              <Reveal delay={180} className="mt-8 flex flex-wrap gap-3">
+              <Reveal delay={180} className="order-3 mt-6 flex flex-wrap gap-3 lg:order-4 lg:mt-8">
                 <a
                   href="#contact"
                   onClick={() => track("cta_click", { location: "institutional_hero", label: t.hero.primary })}
@@ -904,11 +931,11 @@ export function InstitutionalPage() {
                   {t.hero.primary}
                   <ArrowRight aria-hidden="true" size={16} />
                 </a>
-                <a href="#inst-legal" className="inst-btn inst-btn-outline h-12 px-6 text-[15px]">
+                <a href="#inst-legal" className="inst-btn inst-btn-outline hidden h-12 px-6 text-[15px] sm:inline-flex">
                   {t.hero.secondary}
                 </a>
               </Reveal>
-              <Reveal as="dl" delay={240} className="mt-10 grid grid-cols-3 gap-4 border-t border-[#E2E7EE] pt-6">
+              <Reveal as="dl" delay={240} className="order-6 mt-8 grid grid-cols-3 lg:mt-10 gap-4 border-t border-[#E2E7EE] pt-6">
                 {t.hero.stats.map((s) => (
                   <div key={s.label} className="flex flex-col">
                     <dt className="order-2 mt-1 text-[12px] leading-snug text-[#7D8794] sm:text-[13px]">{s.label}</dt>
@@ -916,11 +943,14 @@ export function InstitutionalPage() {
                   </div>
                 ))}
               </Reveal>
-              <Reveal as="p" delay={280} className="mt-5 text-[12px] text-[#7D8794]">
+              <Reveal as="p" delay={280} className="order-7 mt-5 text-[12px] text-[#7D8794]">
                 {t.hero.disclaimer}
               </Reveal>
+              <Reveal delay={200} className="order-4 mt-8 lg:hidden">
+                <IssuancePanel t={t.panel} />
+              </Reveal>
             </div>
-            <Reveal delay={120}>
+            <Reveal delay={120} className="hidden lg:block">
               <IssuancePanel t={t.panel} />
             </Reveal>
           </div>

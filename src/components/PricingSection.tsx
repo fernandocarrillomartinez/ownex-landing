@@ -129,7 +129,6 @@ const INST_COPY = {
     plus: { pitch: "Información periódica y gestión del vehículo.", features: ["Reporting periódico a inversores", "Gestión de la SPV (en su caso)"] },
     elite: { pitch: "Todo Ownex, también lo que viene.", features: ["Múltiples emisiones simultáneas|star", "Mercado secundario|soon"] },
     addon: "Campaña de lanzamiento a medida::Te ayudamos a diseñar la estrategia, los materiales y la página de la emisión para que tu empresa capte por sí misma la inversión de sus inversores.|addon",
-    addonLegal: "Los servicios marcados como «Pronto» aún no están disponibles. La campaña de lanzamiento se contrata aparte.",
   },
   en: {
     titleMuted: "A subscription to manage your investors afterwards.",
@@ -139,7 +138,6 @@ const INST_COPY = {
     plus: { pitch: "Periodic reporting and vehicle management.", features: ["Periodic investor reporting", "SPV management (where applicable)"] },
     elite: { pitch: "All of Ownex, including what comes next.", features: ["Multiple simultaneous issuances|star", "Secondary market|soon"] },
     addon: "Tailored launch campaign::We help you design the strategy, materials and issuance page so your company raises the investment from investors itself.|addon",
-    addonLegal: "Services marked \u201cSoon\u201d are not yet available. The launch campaign is contracted separately.",
   },
 };
 const INST_HIDDEN_ROWS = ["partners", "loyalty", "clv", "listing"];
@@ -449,7 +447,7 @@ export function PricingSection({
         taglines: ic.taglines,
         afterSub: ic.afterSub,
         includedList: base.includedList.map((item) => (item.endsWith("|addon") ? ic.addon : item)),
-        legal: [base.legal[0], ic.addonLegal],
+        legal: [base.legal[0]],
         plans: {
           ...base.plans,
           plus: { ...base.plans.plus, ...ic.plus },
