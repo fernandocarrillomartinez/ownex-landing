@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,15 +45,15 @@ const PHOTO = {
   warehouse: ph("1684695749267-233af13276d0", 1600),
 };
 
-/* Ejemplo del centro logistico: diez mil euros invertidos, cupon semestral al seis
-   por ciento anual (Euribor 12 meses al dos mas cuatro puntos), un año de carencia
-   y amortizacion lineal en ocho semestres. Intereses: tres por ciento del capital
-   vivo de cada semestre. */
+/* Ejemplo del centro logistico: diez mil euros invertidos, cupon semestral al siete
+   por ciento anual (Euribor 12 meses al dos mas cinco puntos), un año de carencia
+   y amortizacion lineal en ocho semestres. Intereses: tres y medio por ciento del
+   capital vivo de cada semestre. */
 const SCHEDULE = (() => {
   const rows: { interest: number; capital: number }[] = [];
   let live = 10_000;
   for (let s = 1; s <= 10; s++) {
-    const interest = Math.round(live * 0.03);
+    const interest = Math.round(live * 0.035);
     const capital = s <= 2 ? 0 : 1_250;
     rows.push({ interest, capital });
     live -= capital;
@@ -155,8 +155,8 @@ const COPY = {
       summary: "Deuda emitida por la sociedad vehículo propietaria de un centro logístico arrendado. Los intereses y el capital se pagan con las rentas del arrendamiento.",
       facts: [
         { label: "Importe", value: "6.000.000\u00a0€" },
-        { label: "Interés", value: "Euríbor 12 meses + 4\u00a0%" },
-        { label: "Rentabilidad estimada", value: "6\u00a0% anual" },
+        { label: "Interés", value: "Euríbor 12 meses + 5\u00a0%" },
+        { label: "Rentabilidad estimada", value: "7\u00a0% anual" },
         { label: "Plazo", value: "5 años" },
         { label: "Cupón", value: "Semestral" },
         { label: "Amortización", value: "Lineal, tras 1 año de carencia" },
@@ -306,8 +306,8 @@ const COPY = {
       summary: "Debt issued by the special purpose vehicle that owns a leased logistics centre. Interest and principal are paid from the lease income.",
       facts: [
         { label: "Amount", value: "€6,000,000" },
-        { label: "Interest", value: "12-month Euribor + 4\u00a0%" },
-        { label: "Estimated return", value: "6\u00a0% a year" },
+        { label: "Interest", value: "12-month Euribor + 5\u00a0%" },
+        { label: "Estimated return", value: "7\u00a0% a year" },
         { label: "Term", value: "5 years" },
         { label: "Coupon", value: "Half-yearly" },
         { label: "Repayment", value: "Straight-line, after a 1-year grace period" },
@@ -372,14 +372,6 @@ type Copy = (typeof COPY)["es"];
 const NAVY = "#0B1F3A";
 const ACCENT = "#3A6EA5";
 const BAR = "linear-gradient(90deg,#9BB8D8,#3A6EA5)";
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-  return reduced;
-}
 
 /* Miles con punto (es) o coma (en), tambien en cifras de cuatro digitos. */
 const group = (n: number, sep: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
@@ -630,96 +622,126 @@ function ExampleIssuance({ t, en }: { t: Copy["example"]; en: boolean }) {
   );
 }
 
-/* Proceso interactivo: pestañas que avanzan solas, lo que hace Ownex y quien interviene. */
+/* Proceso: avanza con el desplazamiento. El bloque queda fijo (sticky) mientras se
+   recorre un contenedor alto; cada tramo de scroll activa un paso. Al pulsar un paso
+   se desplaza la pagina hasta su tramo. */
 function HowSteps({ t }: { t: Copy["how"] }) {
+  const n = t.steps.length;
+  const wrap = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const reduced = usePrefersReducedMotion();
+  const [progress, setProgress] = useState(0);
   useEffect(() => {
-    if (!auto || reduced) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % t.steps.length), 4500);
-    return () => window.clearInterval(id);
-  }, [auto, reduced, t.steps.length]);
-  const step = t.steps[active];
-  const pick = (i: number) => {
-    setAuto(false);
-    setActive(i);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = wrap.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      setProgress(p);
+      setActive(Math.min(n - 1, Math.floor(p * n)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [n]);
+  const go = (i: number) => {
+    const el = wrap.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const total = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (total * (i + 0.5)) / n, behavior: "smooth" });
   };
+  const step = t.steps[active];
   return (
-    <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
-      <div className="grid content-start gap-2" role="tablist" aria-label={t.eyebrow}>
-        {t.steps.map((s, i) => {
-          const on = i === active;
-          return (
-            <button
-              key={s.title}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => pick(i)}
-              className={`flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left transition-colors ${on ? "bg-[#0B1F3A] text-white" : "bg-white text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE] hover:bg-[#F2F4F7]"}`}
-            >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular ${on ? "bg-[#3A6EA5] text-white" : "bg-[#E7EDF4] text-[#2C5784]"}`}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="flex-1">
-                <span className="block text-[16px] font-semibold">{s.title}</span>
-                <span className={`block text-[13px] ${on ? "text-white/65" : "text-[#7D8794]"}`}>{s.when}</span>
-              </span>
-              {on && auto && !reduced && (
-                <span aria-hidden="true" className="relative h-[3px] w-12 overflow-hidden rounded-full bg-white/15">
-                  <span key={active} className="inst-step-timer absolute inset-y-0 left-0 rounded-full bg-[#9BB8D8]" />
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="inst-card relative overflow-hidden rounded-2xl bg-white p-6 sm:p-8" role="tabpanel">
-        <div key={active} className="inst-fade">
-          <p className="text-[13px] font-semibold text-[#3A6EA5] tabular">
-            {String(active + 1).padStart(2, "0")} · {step.when}
-          </p>
-          <h3 className="mt-2 text-[26px] font-medium tracking-tight text-[#0B1F3A] sm:text-[30px]">{step.title}</h3>
-          <p className="mt-3 max-w-[480px] text-[15px] leading-relaxed text-[#5F6B7A]">{step.body}</p>
-          <p className="mt-6 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2C5784]">
-            <OwnexMark size={14} ink={NAVY} slice={ACCENT} />
-            {t.ownexLabel}
-          </p>
-          <ul className="mt-3 grid gap-3">
-            {step.ownex.map((d) => (
-              <li key={d} className="flex items-center gap-3 text-[15px] text-[#0B1F3A]">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7EDF4] text-[#2C5784]">
-                  <Check aria-hidden="true" size={14} strokeWidth={2.5} />
-                </span>
-                {d}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="text-[12px] text-[#7D8794]">{t.partiesLabel}:</span>
-            {step.parties.map((p) => (
-              <span key={p} className="rounded-full bg-[#F2F4F7] px-3 py-1 text-[12px] font-medium text-[#0B1F3A]">
-                {p}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="mt-8 border-t border-[#E9EDF2] pt-5" aria-hidden="true">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.12em] text-[#7D8794]">{t.weeksLabel}</p>
-          <div className="grid grid-cols-12 gap-1">
-            {Array.from({ length: 12 }, (_, w) => {
-              const n = w + 1;
-              const inStep = n >= step.range[0] && n <= step.range[1];
-              const done = n < step.range[0];
+    <div ref={wrap} style={{ height: `${n * 70 + 30}vh` }}>
+      <div className="sticky top-[76px] sm:top-[96px] lg:top-[max(96px,calc(50vh-290px))]">
+        <div className="grid gap-3 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
+          <div className="grid grid-cols-4 gap-2 lg:grid-cols-1 lg:content-start" role="tablist" aria-label={t.eyebrow}>
+            {t.steps.map((s, i) => {
+              const on = i === active;
+              const done = i < active;
               return (
-                <span key={n} className="flex flex-col items-center gap-[6px]">
-                  <span className="h-2 w-full rounded-full transition-colors duration-500" style={{ background: inStep ? ACCENT : done ? "#9BB8D8" : "#E9EDF2" }} />
-                  <span className={`text-[10px] tabular ${inStep ? "font-semibold text-[#0B1F3A]" : "text-[#9AA3AF]"}`}>{n}</span>
-                </span>
+                <button
+                  key={s.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  onClick={() => go(i)}
+                  className={`flex w-full flex-col items-center gap-2 rounded-2xl px-2 py-3 text-center transition-colors duration-300 lg:flex-row lg:gap-4 lg:px-5 lg:py-4 lg:text-left ${on ? "bg-[#0B1F3A] text-white" : "bg-white text-[#0B1F3A] shadow-[inset_0_0_0_1px_#E2E7EE] hover:bg-[#F2F4F7]"}`}
+                >
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular transition-colors duration-300 lg:h-9 lg:w-9 lg:text-[13px] ${on ? "bg-[#3A6EA5] text-white" : done ? "bg-[#9BB8D8] text-[#0B1F3A]" : "bg-[#E7EDF4] text-[#2C5784]"}`}
+                  >
+                    {done ? <Check aria-hidden="true" size={14} strokeWidth={2.5} /> : String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="lg:flex-1">
+                    <span className="block text-[12px] font-semibold leading-tight sm:text-[14px] lg:text-[16px]">{s.title}</span>
+                    <span className={`hidden text-[13px] lg:block ${on ? "text-white/65" : "text-[#7D8794]"}`}>{s.when}</span>
+                  </span>
+                </button>
               );
             })}
+            <div className="col-span-4 hidden h-[3px] overflow-hidden rounded-full bg-[#E2E7EE] lg:col-span-1 lg:mt-2 lg:block" aria-hidden="true">
+              <span className="block h-full rounded-full bg-[#3A6EA5] transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+            </div>
+          </div>
+
+          <div className="inst-card relative overflow-hidden rounded-2xl bg-white p-5 sm:p-8" role="tabpanel">
+            <div key={active} className="inst-fade">
+              <p className="text-[13px] font-semibold text-[#3A6EA5] tabular">
+                {String(active + 1).padStart(2, "0")} · {step.when}
+              </p>
+              <h3 className="mt-2 text-[24px] font-medium tracking-tight text-[#0B1F3A] sm:text-[30px]">{step.title}</h3>
+              <p className="mt-3 max-w-[480px] text-[15px] leading-relaxed text-[#5F6B7A]">{step.body}</p>
+              <p className="mt-5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2C5784] sm:mt-6">
+                <OwnexMark size={14} ink={NAVY} slice={ACCENT} />
+                {t.ownexLabel}
+              </p>
+              <ul className="mt-3 grid gap-3">
+                {step.ownex.map((d) => (
+                  <li key={d} className="flex items-center gap-3 text-[14px] text-[#0B1F3A] sm:text-[15px]">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7EDF4] text-[#2C5784]">
+                      <Check aria-hidden="true" size={14} strokeWidth={2.5} />
+                    </span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6">
+                <span className="text-[12px] text-[#7D8794]">{t.partiesLabel}:</span>
+                {step.parties.map((p) => (
+                  <span key={p} className="rounded-full bg-[#F2F4F7] px-3 py-1 text-[12px] font-medium text-[#0B1F3A]">
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="mt-6 border-t border-[#E9EDF2] pt-4 sm:mt-8 sm:pt-5" aria-hidden="true">
+              <p className="mb-3 text-[11px] uppercase tracking-[0.12em] text-[#7D8794]">{t.weeksLabel}</p>
+              <div className="grid grid-cols-12 gap-1">
+                {Array.from({ length: 12 }, (_, w) => {
+                  const k = w + 1;
+                  const inStep = k >= step.range[0] && k <= step.range[1];
+                  const past = k < step.range[0];
+                  return (
+                    <span key={k} className="flex flex-col items-center gap-[6px]">
+                      <span className="h-2 w-full rounded-full transition-colors duration-500" style={{ background: inStep ? ACCENT : past ? "#9BB8D8" : "#E9EDF2" }} />
+                      <span className={`text-[10px] tabular ${inStep ? "font-semibold text-[#0B1F3A]" : "text-[#9AA3AF]"}`}>{k}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -824,9 +846,7 @@ export function InstitutionalPage() {
       <section id="inst-how" className="bg-[#F2F4F7] py-16 sm:py-20">
         <div className="shell">
           <Heading eyebrow={t.how.eyebrow} title={t.how.title} muted={t.how.titleMuted} />
-          <Reveal>
-            <HowSteps t={t.how} />
-          </Reveal>
+          <HowSteps t={t.how} />
         </div>
       </section>
     </div>
