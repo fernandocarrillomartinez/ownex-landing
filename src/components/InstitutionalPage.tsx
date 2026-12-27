@@ -3,6 +3,9 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Banknote,
+  CalendarClock,
+  Coins,
   Building2,
   Check,
   Info,
@@ -72,7 +75,7 @@ const COPY = {
       eyebrow: "Ownex Institutional",
       title: "Financiación tokenizada",
       titleAccent: "para grandes proyectos.",
-      lede: "Emite acciones, deuda o instrumentos híbridos conforme a la ley española (Ley 6/2023) para levantar capital de miles de inversores. Ownex aporta la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
+      lede: "Emite **acciones, deuda o instrumentos híbridos** conforme a la ley española (**Ley 6/2023**) para levantar capital de **miles de inversores**. Ownex aporta la estructura, **coordina a las entidades reguladas** y gestiona la emisión **de principio a fin**.",
       disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
       primary: "Contactar",
       secondary: "Ver el marco regulatorio",
@@ -261,7 +264,7 @@ const COPY = {
       eyebrow: "Ownex Institutional",
       title: "Tokenised financing",
       titleAccent: "for large projects.",
-      lede: "Issue shares, debt or hybrid instruments under Spanish law (Law 6/2023) to raise capital from thousands of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance from start to finish.",
+      lede: "Issue **shares, debt or hybrid instruments** under Spanish law (**Law 6/2023**) to raise capital from **thousands of investors**. Ownex provides the structure, **coordinates the regulated entities** and runs the issuance **from start to finish**.",
       disclaimer: "Ownex does not provide financial services or investment services.",
       primary: "Contact",
       secondary: "See the regulatory framework",
@@ -455,6 +458,23 @@ const BAR = "linear-gradient(90deg,#9BB8D8,#3A6EA5)";
 /* Miles con punto (es) o coma (en), tambien en cifras de cuatro digitos. */
 const group = (n: number, sep: string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 const euro = (n: number, en: boolean) => (en ? `€${group(n, ",")}` : `${group(n, ".")}\u00a0€`);
+
+/* Texto con **negritas**: los tramos entre dobles asteriscos se destacan en azul tinta. */
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 ? (
+          <strong key={i} className="font-semibold text-[#0B1F3A]">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
 
 /* Foto con respaldo: si no carga, se oculta y queda el color de fondo. */
 function Photo({ src, eager = false }: { src: string; eager?: boolean }) {
@@ -940,7 +960,7 @@ export function InstitutionalPage() {
                 {t.hero.title} <span className="inst-accent-text">{t.hero.titleAccent}</span>
               </Reveal>
               <Reveal as="p" delay={120} className="order-6 mt-8 max-w-[560px] text-[16px] lg:order-3 lg:mt-6 lg:text-[18px] leading-relaxed text-[#475263] sm:text-[18px]">
-                {t.hero.lede}
+                <Rich text={t.hero.lede} />
               </Reveal>
               <Reveal delay={180} className="order-3 mt-6 flex flex-wrap gap-3 lg:order-4 lg:mt-8">
                 <a
@@ -960,13 +980,19 @@ export function InstitutionalPage() {
                 <Info aria-hidden="true" size={14} className="mt-[3px] shrink-0" />
                 <span>{t.hero.disclaimer}</span>
               </Reveal>
-              <Reveal as="dl" delay={240} className="order-7 mt-8 grid grid-cols-3 lg:order-6 lg:mt-10 gap-4 border-t border-[#E2E7EE] pt-6">
-                {t.hero.stats.map((s) => (
-                  <div key={s.label} className="flex flex-col">
-                    <dt className="order-2 mt-1 text-[12px] leading-snug text-[#7D8794] sm:text-[13px]">{s.label}</dt>
-                    <dd className="order-1 text-[16px] font-semibold tracking-tight text-[#0B1F3A] tabular sm:text-[19px]">{s.value}</dd>
-                  </div>
-                ))}
+              <Reveal as="dl" delay={240} className="order-7 mt-8 grid grid-cols-3 gap-2 sm:gap-3 lg:order-6 lg:mt-10">
+                {t.hero.stats.map((s, i) => {
+                  const Icon = [Banknote, Coins, CalendarClock][i];
+                  return (
+                    <div key={s.label} className="flex flex-col rounded-2xl bg-white p-3 shadow-[inset_0_0_0_1px_#E2E7EE,0_8px_24px_-18px_rgba(11,31,58,0.35)] sm:p-4">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E7EDF4] text-[#2C5784] sm:h-9 sm:w-9">
+                        <Icon aria-hidden="true" size={16} strokeWidth={1.9} />
+                      </span>
+                      <dd className="mt-3 text-[14px] font-semibold leading-tight tracking-tight text-[#0B1F3A] tabular sm:text-[18px]">{s.value}</dd>
+                      <dt className="mt-1 text-[11px] leading-snug text-[#7D8794] sm:text-[12px]">{s.label}</dt>
+                    </div>
+                  );
+                })}
               </Reveal>
               <Reveal delay={200} className="order-5 mt-8 lg:hidden">
                 <IssuancePanel t={t.panel} />
