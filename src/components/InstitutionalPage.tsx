@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Building2,
   Check,
   Landmark,
   MapPin,
+  Plus,
   MessageSquare,
   ShieldCheck,
   Users,
@@ -93,7 +95,7 @@ const COPY = {
         { label: "Inversores", value: "585" },
         { label: "Ticket medio", value: "8.000\u00a0€" },
       ],
-      note: "Emisión ilustrativa",
+      note: "Emisión ilustrativa. Rentabilidad no garantizada; invertir conlleva riesgo de pérdida del capital.",
     },
     legal: {
       eyebrow: "Marco regulatorio",
@@ -170,6 +172,7 @@ const COPY = {
       totalLabel: "Total a cobrar",
       totalInterestLabel: "Intereses",
       assumption: "Con el Euríbor a 12 meses al 2\u00a0%. El tipo se revisa cada año. Emisión ilustrativa: cifras de ejemplo.",
+      risk: "Rentabilidad estimada, no garantizada. Invertir conlleva riesgo de pérdida del capital invertido.",
     },
     how: {
       eyebrow: "Proceso",
@@ -213,6 +216,38 @@ const COPY = {
         },
       ],
     },
+    faq: {
+      eyebrow: "Preguntas frecuentes",
+      title: "Lo que preguntan",
+      titleMuted: "los directores financieros.",
+      items: [
+        {
+          q: "¿Cuánto cuesta una emisión en total?",
+          a: "Una cuota fija de Ownex según el importe de la emisión, más los gastos de terceros (ESI, ERIR, notaría, registro y, si procede, la sociedad vehículo), que se pagan directamente a cada entidad. No cobramos porcentajes sobre lo suscrito. La calculadora de los planes estima el coste total de tu emisión.",
+        },
+        {
+          q: "¿Hace falta folleto?",
+          a: "Depende del importe y de a quién se dirige la oferta. Las ofertas al público de hasta 8\u00a0M€ en doce meses pueden acogerse a la exención de folleto del Reglamento (UE) 2017/1129; también hay exenciones por número o tipo de inversores. Por encima, la emisión requiere un folleto aprobado por la CNMV. El despacho analiza cada caso antes de estructurar.",
+        },
+        {
+          q: "¿Qué pasa si no se suscribe todo el importe?",
+          a: "Lo fija la documentación de la emisión. Puede establecerse un importe mínimo: si no se alcanza, la emisión se cancela y se devuelven los fondos a los inversores. O puede admitirse la suscripción incompleta y emitirse solo lo suscrito.",
+        },
+        {
+          q: "¿Quién responde ante los inversores?",
+          a: "La sociedad emisora, normalmente la sociedad vehículo del proyecto, es quien se obliga a pagar los intereses y a devolver el capital. Ownex no es parte de la emisión ni garantiza su resultado. La ESI y la ERIR responden de los servicios que cada una presta.",
+        },
+        {
+          q: "¿Cómo tributa el inversor?",
+          a: "Para un particular residente en España, los intereses son rendimientos del capital mobiliario y tributan en la base del ahorro del IRPF, entre el 19\u00a0% y el 30\u00a0% según el importe. El emisor practica una retención del 19\u00a0% al pagar cada cupón. Cada inversor debe consultar su caso con su asesor fiscal.",
+        },
+        {
+          q: "¿Se pueden transmitir los valores?",
+          a: "Sí. Son valores negociables y cada transmisión se anota en el registro de la ERIR, en las condiciones que fije la emisión. Hoy no existe un mercado secundario organizado para estos valores, por lo que la liquidez es limitada: el inversor debe contar con mantener la inversión hasta su vencimiento.",
+        },
+      ],
+      note: "Información general. No constituye asesoramiento jurídico, fiscal ni de inversión.",
+    },
   },
   en: {
     header: { back: "Back to Ownex", contact: "Contact", home: "Ownex, home" },
@@ -244,7 +279,7 @@ const COPY = {
         { label: "Investors", value: "585" },
         { label: "Average ticket", value: "€8,000" },
       ],
-      note: "Illustrative issuance",
+      note: "Illustrative issuance. Return not guaranteed; investing involves the risk of capital loss.",
     },
     legal: {
       eyebrow: "Regulatory framework",
@@ -321,6 +356,7 @@ const COPY = {
       totalLabel: "Total to receive",
       totalInterestLabel: "Interest",
       assumption: "Assumes 12-month Euribor at 2\u00a0%. The rate resets every year. Illustrative issuance: sample figures.",
+      risk: "Estimated return, not guaranteed. Investing involves the risk of losing the capital invested.",
     },
     how: {
       eyebrow: "Process",
@@ -363,6 +399,38 @@ const COPY = {
           parties: ["ERIR", "Payment institution"],
         },
       ],
+    },
+    faq: {
+      eyebrow: "Frequently asked questions",
+      title: "What finance directors",
+      titleMuted: "usually ask.",
+      items: [
+        {
+          q: "What does an issuance cost in total?",
+          a: "A fixed Ownex fee based on the size of the issuance, plus third-party costs (ESI, ERIR, notary, registry and, where applicable, the special purpose vehicle), paid directly to each entity. We charge no percentage of the amount subscribed. The calculator in the plans estimates the total cost of your issuance.",
+        },
+        {
+          q: "Is a prospectus required?",
+          a: "It depends on the amount and on who the offer is addressed to. Public offers of up to €8M over twelve months can use the prospectus exemption in Regulation (EU) 2017/1129; there are also exemptions based on the number or type of investors. Above that, the issuance requires a prospectus approved by the CNMV. The law firm reviews each case before structuring.",
+        },
+        {
+          q: "What happens if the full amount is not subscribed?",
+          a: "The issuance documents set this out. A minimum amount can be set: if it is not reached, the issuance is cancelled and the funds are returned to investors. Alternatively, partial subscription can be allowed and only the amount subscribed is issued.",
+        },
+        {
+          q: "Who is liable to investors?",
+          a: "The issuing company, usually the project's special purpose vehicle, is the party obliged to pay interest and repay principal. Ownex is not a party to the issuance and does not guarantee its outcome. The ESI and the ERIR are each responsible for the services they provide.",
+        },
+        {
+          q: "How are investors taxed?",
+          a: "For an individual resident in Spain, interest is income from movable capital and is taxed in the savings base of personal income tax, at between 19\u00a0% and 30\u00a0% depending on the amount. The issuer withholds 19\u00a0% when paying each coupon. Each investor should check their case with a tax adviser.",
+        },
+        {
+          q: "Can the securities be transferred?",
+          a: "Yes. They are transferable securities and each transfer is recorded in the ERIR register, under the terms of the issuance. There is currently no organised secondary market for these securities, so liquidity is limited: investors should expect to hold the investment until maturity.",
+        },
+      ],
+      note: "General information. It does not constitute legal, tax or investment advice.",
     },
   },
 };
@@ -471,7 +539,7 @@ function IssuancePanel({ t }: { t: Copy["panel"] }) {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-right text-[11px] text-[#9AA3AF]">{t.note}</p>
+        <p className="mt-3 text-[11px] leading-snug text-[#7D8794]">{t.note}</p>
       </div>
     </div>
   );
@@ -614,7 +682,11 @@ function ExampleIssuance({ t, en }: { t: Copy["example"]; en: boolean }) {
                 <p className="mt-1 text-[17px] font-semibold tabular">{euro(10_000 + TOTAL_INTEREST, en)}</p>
               </div>
             </div>
-            <p className="mt-3 text-[12px] leading-relaxed text-[#7D8794]">{t.assumption}</p>
+            <p className="mt-3 flex items-start gap-2 rounded-lg bg-[#FFF7E6] px-3 py-2 text-[12px] font-medium leading-relaxed text-[#7A4B00]">
+              <AlertTriangle aria-hidden="true" size={14} strokeWidth={2} className="mt-[2px] shrink-0" />
+              {t.risk}
+            </p>
+            <p className="mt-2 text-[12px] leading-relaxed text-[#7D8794]">{t.assumption}</p>
           </div>
         </div>
       </div>
@@ -749,6 +821,30 @@ function HowSteps({ t }: { t: Copy["how"] }) {
   );
 }
 
+/* Preguntas frecuentes: acordeon nativo (details), accesible sin JavaScript. */
+function Faq({ t }: { t: Copy["faq"] }) {
+  return (
+    <div className="mx-auto max-w-[860px]">
+      <ul className="grid gap-3">
+        {t.items.map((it) => (
+          <li key={it.q}>
+            <details className="inst-faq group rounded-2xl bg-white shadow-[inset_0_0_0_1px_#E2E7EE] open:shadow-[inset_0_0_0_1px_#C9D6E5]">
+              <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[16px] font-semibold text-[#0B1F3A] sm:px-6 sm:py-5 sm:text-[17px] [&::-webkit-details-marker]:hidden">
+                {it.q}
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E7EDF4] text-[#2C5784] transition-transform duration-200 group-open:rotate-45">
+                  <Plus aria-hidden="true" size={16} strokeWidth={2.25} />
+                </span>
+              </summary>
+              <p className="px-5 pb-5 text-[15px] leading-relaxed text-[#5F6B7A] sm:px-6 sm:pb-6">{it.a}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-center text-[12px] text-[#7D8794]">{t.note}</p>
+    </div>
+  );
+}
+
 /* Boton de contacto flotante: siempre a mano. */
 function FloatingContact({ label }: { label: string }) {
   return (
@@ -847,6 +943,16 @@ export function InstitutionalPage() {
         <div className="shell">
           <Heading eyebrow={t.how.eyebrow} title={t.how.title} muted={t.how.titleMuted} />
           <HowSteps t={t.how} />
+        </div>
+      </section>
+
+      {/* 5. Preguntas frecuentes */}
+      <section id="inst-faq" className="py-16 sm:py-20">
+        <div className="shell">
+          <div className="mx-auto max-w-[860px]">
+            <Heading eyebrow={t.faq.eyebrow} title={t.faq.title} muted={t.faq.titleMuted} />
+          </div>
+          <Faq t={t.faq} />
         </div>
       </section>
     </div>
