@@ -936,8 +936,8 @@ export function InstitutionalPage() {
                   {t.hero.secondary}
                 </a>
               </Reveal>
-              {/* Aviso en la primera pantalla, mismo formato que la portada de Ownex. */}
-              <Reveal as="p" delay={200} className="order-4 mt-5 flex max-w-md items-start gap-2 border-t border-[#E2E7EE] pt-4 text-[13px] text-[#5F6B7A] lg:order-5">
+              {/* Aviso con el mismo formato que la portada de Ownex: en escritorio bajo los botones; en movil, al final de la portada. */}
+              <Reveal as="p" delay={200} className="order-8 mt-6 flex max-w-md items-start gap-2 border-t border-[#E2E7EE] pt-4 text-[13px] text-[#5F6B7A] lg:order-5 lg:mt-5">
                 <Info aria-hidden="true" size={14} className="mt-[3px] shrink-0" />
                 <span>{t.hero.disclaimer}</span>
               </Reveal>
