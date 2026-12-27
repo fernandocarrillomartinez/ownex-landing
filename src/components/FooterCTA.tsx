@@ -45,7 +45,7 @@ const COPY = {
     contact: "Contacto",
     cookies: "Preferencias de cookies",
     disclaimer:
-      "Esta web tiene carácter informativo y no constituye una oferta de valores, asesoramiento financiero ni recomendación de inversión.",
+      "Ownex es un software de Ownex Solutions, S.L. No presta servicios de inversión ni asesoramiento jurídico o financiero, no busca ni coloca inversores, no custodia valores ni fondos y no es ESI, EAF, ERIR, entidad de crédito ni plataforma de financiación participativa. Las funciones reguladas las ejercen las entidades autorizadas que intervienen en cada emisión. Esta web es informativa y no constituye una oferta de valores ni una recomendación de inversión.",
     rights: "© 2026 Ownex. Todos los derechos reservados.",
     legalLabels: {
       notice: "Aviso legal",
@@ -70,7 +70,7 @@ const COPY = {
       no adjetivos, asi que se nombran una a una igual que en espanol.
     */
     disclaimer:
-      "This website is for information purposes only and does not constitute an offer of securities, financial advice or an investment recommendation.",
+      "Ownex is software by Ownex Solutions, S.L. It does not provide investment services or legal or financial advice, does not seek or place investors, does not hold securities or funds in custody, and is not an investment firm (ESI), a financial advisory firm (EAF), a registration entity (ERIR), a credit institution or a crowdfunding platform. Regulated functions are carried out by the authorised entities involved in each issuance. This website is for information only and is not an offer of securities or an investment recommendation.",
     rights: "© 2026 Ownex. All rights reserved.",
     legalLabels: {
       notice: "Legal notice",

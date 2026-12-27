@@ -72,6 +72,7 @@ const COPY = {
       title: "Financiación tokenizada",
       titleAccent: "para grandes proyectos.",
       lede: "Emite acciones, deuda o instrumentos híbridos conforme a la ley española (Ley 6/2023) para levantar capital de miles de inversores. Ownex aporta la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
+      disclaimer: "Ownex no presta servicios financieros ni de inversión.",
       primary: "Hablemos de tu proyecto",
       secondary: "Ver el marco regulatorio",
       stats: [
@@ -217,9 +218,7 @@ const COPY = {
       ],
     },
     faq: {
-      eyebrow: "Preguntas frecuentes",
-      title: "Lo que preguntan",
-      titleMuted: "los directores financieros.",
+      title: "Preguntas frecuentes",
       items: [
         {
           q: "¿Cuánto cuesta una emisión en total?",
@@ -256,6 +255,7 @@ const COPY = {
       title: "Tokenised financing",
       titleAccent: "for large projects.",
       lede: "Issue shares, debt or hybrid instruments under Spanish law (Law 6/2023) to raise capital from thousands of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance from start to finish.",
+      disclaimer: "Ownex does not provide financial or investment services.",
       primary: "Talk to us about your project",
       secondary: "See the regulatory framework",
       stats: [
@@ -401,9 +401,7 @@ const COPY = {
       ],
     },
     faq: {
-      eyebrow: "Frequently asked questions",
-      title: "What finance directors",
-      titleMuted: "usually ask.",
+      title: "Frequently asked questions",
       items: [
         {
           q: "What does an issuance cost in total?",
@@ -907,6 +905,9 @@ export function InstitutionalPage() {
                   </div>
                 ))}
               </Reveal>
+              <Reveal as="p" delay={280} className="mt-5 text-[12px] text-[#7D8794]">
+                {t.hero.disclaimer}
+              </Reveal>
             </div>
             <Reveal delay={120}>
               <IssuancePanel t={t.panel} />
@@ -945,17 +946,24 @@ export function InstitutionalPage() {
           <HowSteps t={t.how} />
         </div>
       </section>
-
-      {/* 5. Preguntas frecuentes */}
-      <section id="inst-faq" className="py-16 sm:py-20">
-        <div className="shell">
-          <div className="mx-auto max-w-[860px]">
-            <Heading eyebrow={t.faq.eyebrow} title={t.faq.title} muted={t.faq.titleMuted} />
-          </div>
-          <Faq t={t.faq} />
-        </div>
-      </section>
     </div>
+  );
+}
+
+/* Preguntas frecuentes: va despues de los planes (App.tsx). */
+export function InstitutionalFaq() {
+  const t = useCopy(COPY).faq;
+  return (
+    <section id="inst-faq" className="bg-[#F8FAFC] py-16 sm:py-20">
+      <div className="shell">
+        <div className="mx-auto mb-8 max-w-[860px] sm:mb-10">
+          <Reveal as="h2" className="text-[30px] font-medium leading-[1.08] tracking-tight text-[#0B1F3A] sm:text-[42px]">
+            {t.title}
+          </Reveal>
+        </div>
+        <Faq t={t} />
+      </div>
+    </section>
   );
 }
 
