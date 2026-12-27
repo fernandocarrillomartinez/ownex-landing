@@ -10,6 +10,26 @@ import { OwnexLogo } from "./OwnexLogo";
 
 /* El hub, con su URL real: es la unica via por la que el buscador llega a los
    diez articulos desde la portada, y cada idioma enlaza el suyo. */
+/* Pie de Ownex Institutional (27/12/2026): enlaces a sus propias secciones. */
+const instLinks: Localized<{ href: string; label: string }[]> = {
+  es: [
+    { href: "#inst-legal", label: "Marco regulatorio" },
+    { href: "#inst-sectors", label: "Sectores" },
+    { href: "#inst-how", label: "Proceso" },
+    { href: "#pricing", label: "Planes" },
+    { href: "#inst-faq", label: "Preguntas frecuentes" },
+    { href: HOME.es, label: "Volver a Ownex" },
+  ],
+  en: [
+    { href: "#inst-legal", label: "Regulatory framework" },
+    { href: "#inst-sectors", label: "Sectors" },
+    { href: "#inst-how", label: "Process" },
+    { href: "#pricing", label: "Plans" },
+    { href: "#inst-faq", label: "FAQ" },
+    { href: HOME.en, label: "Back to Ownex" },
+  ],
+};
+
 const navLinks: Localized<{ href: string; label: string }[]> = {
   es: [
     { href: "#legal", label: "Regulación" },
@@ -189,7 +209,9 @@ export function FooterCTA() {
   /* En la pagina de la calculadora las anclas de la landing no existen: se
      enlazan con su ruta delante para volver a la portada. */
   const prefix = page !== "home" ? home : "";
-  const links = useCopy(navLinks).map((l) => (l.href.startsWith("#") ? { ...l, href: prefix + l.href } : l));
+  const homeLinks = useCopy(navLinks).map((l) => (l.href.startsWith("#") ? { ...l, href: prefix + l.href } : l));
+  const institutionalLinks = useCopy(instLinks);
+  const links = page === "institutional" ? institutionalLinks : homeLinks;
   const legalPaths = useCopy(LEGAL);
 
   const legalLinks = [
@@ -205,7 +227,7 @@ export function FooterCTA() {
         <div className="shell py-12">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="flex items-center gap-4">
-              <a href={page !== "home" ? home : "#hero"} className="inline-flex min-h-touch items-center" aria-label={t.home}>
+              <a href={page === "home" || page === "institutional" ? "#hero" : home} className="inline-flex min-h-touch items-center" aria-label={t.home}>
                 <OwnexLogo height={22} ink="#F4F5F1" slice={page === "institutional" ? "#9BB8D8" : "#10B981"} />
                 {page === "institutional" && (
                   <span className="ml-[10px] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9BB8D8]">Institutional</span>

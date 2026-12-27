@@ -1009,7 +1009,7 @@ export function InstitutionalPage() {
       <LegalSection t={t.legal} />
 
       {/* 3. Sectores, con un ejemplo detallado */}
-      <section className="py-16 sm:py-20">
+      <section id="inst-sectors" className="py-16 sm:py-20">
         <div className="shell">
           <Heading eyebrow={t.sectors.eyebrow} title={t.sectors.title} muted={t.sectors.titleMuted} />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
