@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Building2,
   Check,
+  Info,
   Landmark,
   MapPin,
   Plus,
@@ -41,7 +42,7 @@ const ph = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?au
 const PHOTO = {
   residential: ph("1731611537659-93d113df0ac0"),
   crane: ph("1794818068635-565d5e66d24e"),
-  industry: ph("1787039467622-ddec5c24320c"),
+  industry: ph("1783196720583-6dd73808acda"),
   solar: ph("1592263904934-b00851dc93eb"),
   hotel: ph("1793455047451-a76361a76da2"),
   warehouse: ph("1684695749267-233af13276d0", 1600),
@@ -72,7 +73,7 @@ const COPY = {
       title: "Financiación tokenizada",
       titleAccent: "para grandes proyectos.",
       lede: "Emite acciones, deuda o instrumentos híbridos conforme a la ley española (Ley 6/2023) para levantar capital de miles de inversores. Ownex aporta la estructura, coordina a las entidades reguladas y gestiona la emisión de principio a fin.",
-      disclaimer: "Ownex no presta servicios financieros ni de inversión.",
+      disclaimer: "Ownex no presta servicios financieros ni servicios de inversión.",
       primary: "Contactar",
       secondary: "Ver el marco regulatorio",
       stats: [
@@ -261,7 +262,7 @@ const COPY = {
       title: "Tokenised financing",
       titleAccent: "for large projects.",
       lede: "Issue shares, debt or hybrid instruments under Spanish law (Law 6/2023) to raise capital from thousands of investors. Ownex provides the structure, coordinates the regulated entities and runs the issuance from start to finish.",
-      disclaimer: "Ownex does not provide financial or investment services.",
+      disclaimer: "Ownex does not provide financial services or investment services.",
       primary: "Contact",
       secondary: "See the regulatory framework",
       stats: [
@@ -919,7 +920,7 @@ export function InstitutionalPage() {
               <Reveal as="h1" delay={60} className="order-2 mt-5 text-[34px] font-medium sm:mt-6 leading-[1.04] tracking-tight text-[#0B1F3A] sm:text-[60px]">
                 {t.hero.title} <span className="inst-accent-text">{t.hero.titleAccent}</span>
               </Reveal>
-              <Reveal as="p" delay={120} className="order-5 mt-8 max-w-[560px] text-[16px] lg:order-3 lg:mt-6 lg:text-[18px] leading-relaxed text-[#475263] sm:text-[18px]">
+              <Reveal as="p" delay={120} className="order-6 mt-8 max-w-[560px] text-[16px] lg:order-3 lg:mt-6 lg:text-[18px] leading-relaxed text-[#475263] sm:text-[18px]">
                 {t.hero.lede}
               </Reveal>
               <Reveal delay={180} className="order-3 mt-6 flex flex-wrap gap-3 lg:order-4 lg:mt-8">
@@ -931,11 +932,16 @@ export function InstitutionalPage() {
                   {t.hero.primary}
                   <ArrowRight aria-hidden="true" size={16} />
                 </a>
-                <a href="#inst-legal" className="inst-btn inst-btn-outline hidden h-12 px-6 text-[15px] sm:inline-flex">
+                <a href="#inst-legal" className="inst-btn inst-btn-outline !hidden h-12 px-6 text-[15px] sm:!inline-flex">
                   {t.hero.secondary}
                 </a>
               </Reveal>
-              <Reveal as="dl" delay={240} className="order-6 mt-8 grid grid-cols-3 lg:mt-10 gap-4 border-t border-[#E2E7EE] pt-6">
+              {/* Aviso en la primera pantalla, mismo formato que la portada de Ownex. */}
+              <Reveal as="p" delay={200} className="order-4 mt-5 flex max-w-md items-start gap-2 border-t border-[#E2E7EE] pt-4 text-[13px] text-[#5F6B7A] lg:order-5">
+                <Info aria-hidden="true" size={14} className="mt-[3px] shrink-0" />
+                <span>{t.hero.disclaimer}</span>
+              </Reveal>
+              <Reveal as="dl" delay={240} className="order-7 mt-8 grid grid-cols-3 lg:order-6 lg:mt-10 gap-4 border-t border-[#E2E7EE] pt-6">
                 {t.hero.stats.map((s) => (
                   <div key={s.label} className="flex flex-col">
                     <dt className="order-2 mt-1 text-[12px] leading-snug text-[#7D8794] sm:text-[13px]">{s.label}</dt>
@@ -943,10 +949,7 @@ export function InstitutionalPage() {
                   </div>
                 ))}
               </Reveal>
-              <Reveal as="p" delay={280} className="order-7 mt-5 text-[12px] text-[#7D8794]">
-                {t.hero.disclaimer}
-              </Reveal>
-              <Reveal delay={200} className="order-4 mt-8 lg:hidden">
+              <Reveal delay={200} className="order-5 mt-8 lg:hidden">
                 <IssuancePanel t={t.panel} />
               </Reveal>
             </div>
