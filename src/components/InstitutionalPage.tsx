@@ -483,16 +483,37 @@ function Heading({ eyebrow, title, muted, dark = false }: { eyebrow: string; tit
   );
 }
 
+/* Logotipo de Institutional en movil: "INSTITUTIONAL" bajo la palabra "Ownex",
+   con su mismo ancho exacto (alineado a izquierda y derecha con la palabra; el
+   isotipo queda a la izquierda, centrado en el conjunto). */
+function MobileLockup() {
+  const h = 22; // alto del logo
+  const w = (h * 9211.2) / 1584.2; // ancho total del logo
+  const wordX = (w * (2533.5 - 149.4)) / 9211.2; // donde empieza "Ownex"
+  const wordW = w - wordX - 1;
+  return (
+    <span className="relative block sm:hidden" style={{ width: w, height: h + 13 }}>
+      <OwnexLogo height={h} ink={NAVY} slice={ACCENT} className="absolute left-0 top-[2px]" />
+      <svg aria-hidden="true" width={wordW} height={9} className="absolute" style={{ left: wordX, top: h + 4 }}>
+        <text x={0} y={8} textLength={wordW} lengthAdjust="spacing" fontSize={8.5} fontWeight={600} fill="#2C5784" style={{ fontFamily: "inherit" }}>
+          INSTITUTIONAL
+        </text>
+      </svg>
+    </span>
+  );
+}
+
 function InstitutionalHeader({ t }: { t: Copy["header"] }) {
   const home = useCopy(HOME);
   return (
     <header className="sticky top-0 z-50 border-b border-[#E2E7EE] bg-[#F8FAFC]/90 backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        {/* En movil "Institutional" va bajo el logo para que quepa junto al idioma y el boton. */}
-        <a href={home} aria-label={t.home} className="inline-flex min-h-touch shrink-0 flex-col items-start justify-center gap-[3px] text-[#0B1F3A] sm:flex-row sm:items-center sm:gap-[10px]">
-          <OwnexLogo height={20} ink={NAVY} slice={ACCENT} className="sm:hidden" />
-          <OwnexLogo height={22} ink={NAVY} slice={ACCENT} className="hidden sm:block" />
-          <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.26em] text-[#2C5784] sm:text-[11px] sm:tracking-[0.18em]">Institutional</span>
+        <a href={home} aria-label={t.home} className="inline-flex min-h-touch shrink-0 items-center gap-[10px] text-[#0B1F3A]">
+          <MobileLockup />
+          <span className="hidden items-center gap-[10px] sm:inline-flex">
+            <OwnexLogo height={22} ink={NAVY} slice={ACCENT} />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2C5784]">Institutional</span>
+          </span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
           <a href={home} className="hidden min-h-touch items-center gap-2 px-2 text-caption text-[#5F6B7A] hover:text-[#0B1F3A] md:inline-flex">
